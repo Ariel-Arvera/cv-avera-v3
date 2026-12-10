@@ -36,7 +36,7 @@
   opacity: 0;
   pointer-events: none;
   transform-origin: top right;
-  transform: translate(0, calc(180px + var(--h, 276px) + 16px + 16px));
+  transform: translate(0, calc(180px + var(--t, 0px) + var(--h, 276px) + 16px + 16px));
   transition:
     transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
     opacity 0.2s ease; /* salida rapida */
@@ -49,7 +49,7 @@
     transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
     opacity 0.8s ease 0.25s;
   pointer-events: auto;
-  transform: translate(0, calc(180px + var(--h, 276px) + 16px));
+  transform: translate(0, calc(180px + var(--t, 0px) + var(--h, 276px) + 16px));
 }
 
 /* Al lado de la foto reducida (80px + 12px de separacion), alineado con su base */
@@ -61,7 +61,7 @@
   pointer-events: auto;
   width: 40px;
   transform: translate(
-    calc(-1 * max(0px, 100cqw - 1000px) - 92px),
+    -92px,
     calc(24px + var(--h, 276px) * 0.4 - 40px)
   );
 }
@@ -166,4 +166,70 @@
 @keyframes bajar {
   0%, 100% { transform: translateY(-2px); }
   50% { transform: translateY(2px); }
+}
+
+/* "O tambien...": texto y boton de LinkedIn debajo del boton de descarga. Solo en el estado lateral;
+   la posicion es fija (siempre bajo el boton) y solo cambia la opacidad. */
+.mas-cv {
+  position: absolute;
+  top: 0;
+  right: 0;
+  box-sizing: border-box;
+  width: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(0, calc(180px + var(--t, 0px) + var(--h, 276px) + 16px + 40px + 14px));
+  transition: opacity 0.2s ease; /* salida rapida */
+}
+
+.mas-cv.lateral {
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 0.8s ease 0.25s;
+}
+
+.o-tambien {
+  margin: 0;
+  text-align: center;
+  font-family: system-ui, sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  color: var(--texto-base);
+}
+
+/* Boton con los colores propios de LinkedIn: no cambia con el tema. */
+.linkedin {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  font-family: system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #fff;
+  background: #0a66c2;
+  box-shadow: 0 0 12px rgba(10, 102, 194, 0.5);
+  transition: background-color 0.2s ease;
+}
+
+.linkedin:hover,
+.linkedin:focus-visible {
+  background: #1a7ad8;
+  outline: none;
+}
+
+.linkedin svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  fill: #fff;
 }

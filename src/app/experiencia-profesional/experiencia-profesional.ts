@@ -5,6 +5,8 @@ import { CopiarDatos } from '../copiar-datos/copiar-datos';
 interface Puesto {
   cargo: string;
   empresa: string;
+  /** Pagina de la empresa (LinkedIn). */
+  url: string;
   sector: string;
   pais: string;
   periodo: string;
@@ -66,6 +68,7 @@ export class ExperienciaProfesional implements AfterViewInit, OnDestroy {
     {
       cargo: 'DESARROLLADOR DE SOFTWARE',
       empresa: 'INDRA',
+      url: 'https://www.linkedin.com/company/indragroupglobal/posts/?feedView=all',
       sector: 'Transporte Metropolitano de Barcelona',
       pais: 'España',
       periodo: '04/2026 – Actualmente',
@@ -83,6 +86,7 @@ export class ExperienciaProfesional implements AfterViewInit, OnDestroy {
     {
       cargo: 'DESARROLLADOR WEB — FRONTEND / BACKEND',
       empresa: 'AZETA Mandatos y Servicios',
+      url: 'https://www.linkedin.com/company/somosazeta/posts/?feedView=all',
       sector: 'Servicios Corporativos',
       pais: 'Paraguay',
       periodo: '02/2022 – 03/2026',
@@ -105,6 +109,7 @@ export class ExperienciaProfesional implements AfterViewInit, OnDestroy {
     {
       cargo: 'NETWORKING / DESARROLLO',
       empresa: 'MAAHSA',
+      url: 'https://www.linkedin.com/company/maahsa/posts/?feedView=all',
       sector: 'Industria Manufacturera',
       pais: 'Paraguay',
       periodo: '05/2019 – 02/2022',

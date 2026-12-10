@@ -5,7 +5,7 @@
 .botonera {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 14px;
   opacity: 0;
   transform: translateY(16px);
   pointer-events: none;
@@ -29,11 +29,14 @@
 
 .fila {
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
 }
 
 .boton {
+  box-sizing: border-box;
+  min-width: 280px;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -125,4 +128,16 @@
 @keyframes birrete {
   0%, 100% { transform: translateY(0) rotate(0); }
   50% { transform: translateY(-2px) rotate(-4deg); }
+}
+
+/* Pantallas bajas: botones algo mas compactos para que la columna quepa. */
+@media (min-width: 769px) and (max-height: 860px) {
+  .botonera,
+  .fila {
+    gap: 8px;
+  }
+
+  .boton {
+    padding: 7px 18px;
+  }
 }

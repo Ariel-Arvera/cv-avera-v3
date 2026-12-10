@@ -7,6 +7,8 @@ export interface TemaColor {
   medio2: string;
   claroRgb: string;
   medioRgb: string;
+  /** Color base del fondo; si falta, el azul por defecto. */
+  fondo?: string;
 }
 
 export const TEMAS: TemaColor[] = [
@@ -14,21 +16,26 @@ export const TEMAS: TemaColor[] = [
   { nombre: 'Cian', claro: '#4dd8ff', medio: '#1b9ac8', medio2: '#2bb8e6', claroRgb: '77, 216, 255', medioRgb: '27, 154, 200' },
   { nombre: 'Magenta', claro: '#ff4dd8', medio: '#c81b9a', medio2: '#e62bb8', claroRgb: '255, 77, 216', medioRgb: '200, 27, 154' },
   { nombre: 'Naranja', claro: '#ffb04d', medio: '#c87a1b', medio2: '#e6962b', claroRgb: '255, 176, 77', medioRgb: '200, 122, 27' },
+  // Blanco: acentos blancos y bordes gris claro, sobre fondo oscuro (el unico tema que cambia el fondo).
+  { nombre: 'Blanco', claro: '#ffffff', medio: '#d9d9d9', medio2: '#f0f0f0', claroRgb: '255, 255, 255', medioRgb: '217, 217, 217', fondo: '#0b0b12' },
+  // Negro: bordes y sombras negros; el texto de acento queda en gris muy claro para poder leerse sobre el fondo oscuro.
+  { nombre: 'Negro', claro: '#e6e6e6', medio: '#000000', medio2: '#1a1a1a', claroRgb: '230, 230, 230', medioRgb: '0, 0, 0' },
 ];
 
-const CLAVE = 'tema-color';
-/** Desfase para que diciembre (mes 11) caiga en Cian (indice 1): (11 + 2) % 4 = 1. */
-const DESFASE_MES = 2;
+const CLAVE = 'tema-anterior';
+/** Mismo valor que --bg-color en styles.css. */
+const FONDO_POR_DEFECTO = '#000080';
 
 /**
- * Tema de color de la web. Cada mes rota entre verde, cian, magenta y naranja; si la persona
- * elige uno a mano con las flechas, se recuerda hasta que cambie el mes.
+ * Tema de color de la web. En cada carga (F5) se elige al azar uno distinto del anterior; las
+ * flechas superiores permiten cambiarlo a mano durante la visita.
  */
 @Injectable({ providedIn: 'root' })
 export class Tema {
-  readonly indice = signal(this.inicial());
+  readonly indice = signal(this.elegirAlAzar());
 
   constructor() {
+    this.recordar();
     this.aplicar();
   }
 
@@ -42,29 +49,28 @@ export class Tema {
 
   private fijar(i: number): void {
     this.indice.set((i + TEMAS.length) % TEMAS.length);
-    try {
-      localStorage.setItem(CLAVE, JSON.stringify({ mes: this.claveMes(), indice: this.indice() }));
-    } catch {
-      /* almacenamiento no disponible: el cambio vale solo para esta visita */
-    }
+    this.recordar();
     this.aplicar();
   }
 
-  private inicial(): number {
+  /** Elige un tema al azar, distinto del de la carga anterior. */
+  private elegirAlAzar(): number {
+    let anterior = -1;
     try {
-      const guardado = JSON.parse(localStorage.getItem(CLAVE) ?? 'null');
-      if (guardado?.mes === this.claveMes() && guardado.indice >= 0 && guardado.indice < TEMAS.length) {
-        return guardado.indice;
-      }
+      anterior = Number(localStorage.getItem(CLAVE) ?? -1);
     } catch {
-      /* se ignora y se usa el tema del mes */
+      /* almacenamiento no disponible: puede repetirse */
     }
-    return (new Date().getMonth() + DESFASE_MES) % TEMAS.length;
+    const candidatos = TEMAS.map((_, i) => i).filter((i) => i !== anterior);
+    return candidatos[Math.floor(Math.random() * candidatos.length)];
   }
 
-  private claveMes(): string {
-    const hoy = new Date();
-    return `${hoy.getFullYear()}-${hoy.getMonth()}`;
+  private recordar(): void {
+    try {
+      localStorage.setItem(CLAVE, String(this.indice()));
+    } catch {
+      /* se ignora */
+    }
   }
 
   private aplicar(): void {
@@ -75,5 +81,6 @@ export class Tema {
     s.setProperty('--c-medio2', t.medio2);
     s.setProperty('--c-claro-rgb', t.claroRgb);
     s.setProperty('--c-medio-rgb', t.medioRgb);
+    s.setProperty('--bg-color', t.fondo ?? FONDO_POR_DEFECTO);
   }
 }

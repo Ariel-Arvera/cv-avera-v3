@@ -127,7 +127,7 @@ h4 {
   text-shadow: var(--brillo-cian);
 }
 
-@media (max-width: 700px) {
+@media (max-width: 768px) {
   .puesto {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -136,4 +136,21 @@ h4 {
 /* Ya pasó: sale hacia arriba */
 .experiencia.pasado {
   transform: translateY(-16px);
+}
+
+/* Empresa y puesto enlazan a la pagina de la empresa; conservan el color de su texto. */
+.empresa a,
+h3 a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s ease;
+}
+
+.empresa a:hover,
+.empresa a:focus-visible,
+h3 a:hover,
+h3 a:focus-visible {
+  border-bottom-color: currentColor;
+  outline: none;
 }

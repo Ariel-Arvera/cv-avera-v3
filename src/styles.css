@@ -159,15 +159,15 @@ app-foto-perfil .foto::before {
   position: relative;
 }
 
-.title::before { animation-duration: 6s; animation-delay: 0s; }
-.resumen::before { animation-duration: 7s; animation-delay: -1s; }
-.competencias::before { animation-duration: 8s; animation-delay: -2s; }
-.experiencia::before { animation-duration: 6.5s; animation-delay: -3s; }
-.formacion::before { animation-duration: 7.5s; animation-delay: -4s; }
-.contactos::before { animation-duration: 9s; animation-delay: -5s; }
-.disponibilidad::before { animation-duration: 8.5s; animation-delay: -2.5s; }
-.mas-sobre-mi::before { animation-duration: 7.5s; animation-delay: -1.5s; }
-app-foto-perfil .foto::before { animation-duration: 7s; animation-delay: -3.5s; }
+.title::before { animation-duration: 11s; animation-delay: 0s; }
+.resumen::before { animation-duration: 12s; animation-delay: -1s; }
+.competencias::before { animation-duration: 13s; animation-delay: -2s; }
+.experiencia::before { animation-duration: 11.5s; animation-delay: -3s; }
+.formacion::before { animation-duration: 12.5s; animation-delay: -4s; }
+.contactos::before { animation-duration: 14s; animation-delay: -5s; }
+.disponibilidad::before { animation-duration: 13.5s; animation-delay: -2.5s; }
+.mas-sobre-mi::before { animation-duration: 12.5s; animation-delay: -1.5s; }
+app-foto-perfil .foto::before { animation-duration: 12s; animation-delay: -3.5s; }
 
 .resumen:not(.visible)::before,
 .competencias:not(.visible)::before,
@@ -204,15 +204,15 @@ app-foto-perfil .foto::before { animation-duration: 7s; animation-delay: -3.5s; 
 
 /* Glitch de la sombra solida, coordinado con el glitch del borde: misma duracion y desfase que
    la capa ::before de cada componente, asi la sombra se descoloca justo cuando el borde parpadea. */
-.title { animation: glitch-sombra 6s steps(1, end) 0s infinite; }
-.resumen { animation: glitch-sombra 7s steps(1, end) -1s infinite; }
-.competencias { animation: glitch-sombra 8s steps(1, end) -2s infinite; }
-.experiencia { animation: glitch-sombra 6.5s steps(1, end) -3s infinite; }
-.formacion { animation: glitch-sombra 7.5s steps(1, end) -4s infinite; }
-.contactos { animation: glitch-sombra 9s steps(1, end) -5s infinite; }
-.disponibilidad { animation: glitch-sombra 8.5s steps(1, end) -2.5s infinite; }
-.mas-sobre-mi { animation: glitch-sombra 7.5s steps(1, end) -1.5s infinite; }
-app-foto-perfil .foto { animation: glitch-sombra 7s steps(1, end) -3.5s infinite; }
+.title { animation: glitch-sombra 11s steps(1, end) 0s infinite; }
+.resumen { animation: glitch-sombra 12s steps(1, end) -1s infinite; }
+.competencias { animation: glitch-sombra 13s steps(1, end) -2s infinite; }
+.experiencia { animation: glitch-sombra 11.5s steps(1, end) -3s infinite; }
+.formacion { animation: glitch-sombra 12.5s steps(1, end) -4s infinite; }
+.contactos { animation: glitch-sombra 14s steps(1, end) -5s infinite; }
+.disponibilidad { animation: glitch-sombra 13.5s steps(1, end) -2.5s infinite; }
+.mas-sobre-mi { animation: glitch-sombra 12.5s steps(1, end) -1.5s infinite; }
+app-foto-perfil .foto { animation: glitch-sombra 12s steps(1, end) -3.5s infinite; }
 
 .resumen:not(.visible),
 .competencias:not(.visible),
@@ -240,5 +240,190 @@ app-foto-perfil .foto { animation: glitch-sombra 7s steps(1, end) -3.5s infinite
   }
   98.5% {
     box-shadow: 0 0 16px rgba(var(--c-medio-rgb), 0.5), 8px 8px 0 var(--c-medio);
+  }
+}
+
+/* ---------------------------------------------------------------------------------------------
+   Movil (hasta 768px): sin pasos de scroll. Todas las secciones se apilan en una columna a todo
+   el ancho y la pagina se desplaza con normalidad. Debe coincidir con MOVIL_QUERY en
+   scroll-state.ts. Los componentes llevan estilos de escritorio (fijos, ocultos hasta su paso),
+   por eso aqui se anulan con !important.
+   --------------------------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  html,
+  body {
+    height: auto !important;
+    min-height: 100%;
+    overflow-x: clip !important;
+  }
+
+  .scroll-space,
+  app-indice {
+    display: none !important;
+  }
+
+  /* Titulo de inicio: arriba, en flujo normal, sin pasar a la esquina. */
+  .viewport {
+    position: static !important;
+    container-type: normal !important;
+    padding: 60px 16px 0;
+  }
+
+  .title {
+    position: relative !important;
+    box-sizing: border-box !important;
+    transform: none !important;
+    padding: 20px 16px !important;
+    text-align: center !important;
+    width: 100%;
+  }
+
+  .name {
+    font-size: clamp(1.6rem, 9vw, 2.4rem) !important;
+    letter-spacing: 0.08em !important;
+  }
+
+  .role {
+    font-size: 0.7rem !important;
+    letter-spacing: 0.1em !important;
+    overflow-wrap: anywhere;
+  }
+
+  /* Citas bajo el titulo. */
+  .citas {
+    position: static !important;
+    width: auto !important;
+    margin: 16px 16px 0 !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  /* Foto y boton de descarga: centrados, en columna, antes de las secciones. */
+  app-foto-perfil .contenedor,
+  app-descargar-cv .contenedor {
+    position: static !important;
+    height: auto !important;
+    container-type: normal !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 16px 0;
+  }
+
+  app-foto-perfil .foto {
+    position: relative !important;
+    width: 160px !important;
+    height: auto !important;
+    aspect-ratio: 689 / 854;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  app-descargar-cv .descargar {
+    position: relative !important;
+    opacity: 1 !important;
+    transform: none !important;
+    pointer-events: auto !important;
+  }
+
+  /* Secciones apiladas, siempre visibles. */
+  .stage {
+    position: static !important;
+    display: flex !important;
+    flex-direction: column;
+    align-items: stretch !important;
+    gap: 16px;
+    box-sizing: border-box;
+    padding: 20px 16px 32px;
+    pointer-events: auto !important;
+  }
+
+  .paso-perfil,
+  .paso-contactos {
+    align-self: auto !important;
+    min-width: 0;
+  }
+
+  .stage > *,
+  .paso-perfil > *,
+  .paso-contactos > * {
+    min-width: 0;
+  }
+
+  .contactos dl {
+    grid-template-columns: max-content minmax(0, 1fr) !important;
+    gap: 10px 14px !important;
+  }
+
+  .contactos a,
+  .contactos dd,
+  .contactos span {
+    overflow-wrap: anywhere;
+  }
+
+  /* "O tambien..." + LinkedIn: bajo el boton de descarga, en flujo normal. */
+  app-descargar-cv .mas-cv {
+    position: relative !important;
+    opacity: 1 !important;
+    transform: none !important;
+    pointer-events: auto !important;
+  }
+
+  .titular {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .botonera {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    pointer-events: auto !important;
+  }
+
+  .competencias {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  .paso-contactos app-mas-sobre-mi {
+    margin-top: 0 !important;
+  }
+
+  .resumen,
+  .competencias,
+  .experiencia,
+  .formacion,
+  .contactos,
+  .disponibilidad,
+  .mas-sobre-mi {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    pointer-events: auto !important;
+  }
+
+  /* Experiencia: sin ventana fija ni desplazamiento por scroll; muestra todo el contenido. */
+  .resumen,
+  .competencias,
+  .experiencia,
+  .formacion,
+  .contactos {
+    scroll-margin-top: 56px;
+  }
+
+  .experiencia {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  .experiencia .vista {
+    overflow: visible !important;
+  }
+
+  .experiencia .contenido {
+    transform: none !important;
   }
 }

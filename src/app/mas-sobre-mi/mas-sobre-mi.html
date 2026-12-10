@@ -1,5 +1,5 @@
 <section class="mas-sobre-mi" [class.visible]="scroll.stage() >= 5">
-  <h2>MÁS SOBRE MÍ: <span>en mis ratos libres...</span></h2>
+  <h2>MÁS SOBRE MÍ...</h2>
   <ul>
     @for (a of aficiones; track a.icono) {
       <li>
@@ -27,6 +27,9 @@
             }
             @case ('musica') {
               <g class="nota"><path d="M9 18V5l11-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="17" cy="16" r="3" /></g>
+            }
+            @case ('guitarra') {
+              <g class="guitarra"><path d="M19 3l2 2-5 5" /><path d="M16.5 7.5l-3 3" /><path d="M13 8.5c-1.5-1-3.5-.5-4.5 1l-.5 1c-1-.3-2.5 0-3.5 1-1.5 1.5-1.5 4 0 5.5l1 1c1.5 1.5 4 1.5 5.5 0 1-1 1.3-2.5 1-3.500l1-.5c1.5-1 2-3 1-4.500z" /><circle cx="9" cy="15" r="1" /></g>
             }
             @case ('arte') {
               <g class="pincel"><path d="M3 21c3 0 5-1 5-4l9-9-3-3-9 9c-1 1-2 4-2 7z" /><path d="M14 6l3 3M16 4l3-1-1 3" /></g>

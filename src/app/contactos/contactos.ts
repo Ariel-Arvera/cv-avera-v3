@@ -31,8 +31,20 @@ export class Contactos {
       externo: true,
       icono: 'c-linkedin',
     },
-    { etiqueta: 'GitHub', valor: 'link pendiente', icono: 'github' },
-    { etiqueta: 'Instagram', valor: 'link pendiente', icono: 'c-instagram' },
+    {
+      etiqueta: 'GitHub',
+      valor: 'github.com/Ariel-Arvera',
+      href: 'https://github.com/Ariel-Arvera',
+      externo: true,
+      icono: 'github',
+    },
+    {
+      etiqueta: 'Instagram',
+      valor: 'instagram.com/doom__ink',
+      href: 'https://www.instagram.com/doom__ink',
+      externo: true,
+      icono: 'c-instagram',
+    },
   ];
 
   /** Datos de este componente en Markdown, para el boton "copiar datos". */

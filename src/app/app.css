@@ -10,7 +10,7 @@
   bottom: 24px;
   z-index: 1;
   display: grid;
-  grid-template-columns: minmax(0, min(960px, 100%));
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
   pointer-events: none;
 }
@@ -42,4 +42,10 @@
 /* El paso de contactos ocupa toda la altura: "Mas sobre mi" queda pegado al borde inferior. */
 .paso-contactos {
   align-self: stretch;
+}
+
+@media (min-width: 769px) and (max-height: 860px) {
+  .paso-contactos {
+    gap: 12px;
+  }
 }

@@ -39,7 +39,8 @@ export class CompetenciasTecnicas {
       items: [
         { nombre: 'Java', icono: 'openjdk' },
         { nombre: 'Spring Boot', icono: 'springboot' },
-        { nombre: 'C#', icono: 'g-hash' },
+        { nombre: 'C++', icono: 'cplusplus' },
+        { nombre: 'C#', icono: 'csharp' },
         { nombre: '.NET', icono: 'dotnet' },
         { nombre: 'Node.js', icono: 'nodedotjs' },
         { nombre: 'APIs REST', icono: 'g-api' },

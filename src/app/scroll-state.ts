@@ -15,11 +15,24 @@ const HOLD_END_PX = 100;
 const FIRST_STAGE_DWELL_MS = 900;
 /** Scroll total (px) de la pagina con todos los pasos de largo STEP_PX. */
 const BASE_TOTAL_PX = 1500;
+/** Ancho maximo (px) en el que la web usa scroll normal con secciones apiladas (movil). */
+const MOVIL_QUERY = '(max-width: 768px)';
+/** Seccion de cada paso, para navegar con scroll normal en movil. */
+const SECCION_PASO: Record<number, string> = {
+  1: '.resumen',
+  2: '.competencias',
+  3: '.experiencia',
+  4: '.formacion',
+  5: '.contactos',
+};
 
 @Injectable({ providedIn: 'root' })
 export class ScrollState {
   /** 0 = inicio; cada paso de scroll agrega un componente nuevo. */
   readonly stage = signal(0);
+
+  /** true en pantallas estrechas: scroll normal, sin pasos (el CSS apila todas las secciones). */
+  readonly movil = signal(window.matchMedia(MOVIL_QUERY).matches);
 
   /** Scroll extra (px) que necesita el paso largo para recorrer todo su contenido. */
   private extra = 0;
@@ -33,6 +46,9 @@ export class ScrollState {
     history.scrollRestoration = 'manual';
     window.scrollTo(0, 0);
     this.applyTotal();
+    if (this.movil()) {
+      this.stage.set(0);
+    }
 
     // Algunos navegadores restauran el scroll al terminar de cargar; se descarta
     // mientras el usuario no haya hecho scroll por su cuenta.
@@ -48,6 +64,13 @@ export class ScrollState {
     });
 
     window.addEventListener('scroll', () => this.onScroll(), { passive: true });
+
+    // Al cruzar el punto de corte (girar el movil, redimensionar) se cambia de modelo de scroll.
+    window.matchMedia(MOVIL_QUERY).addEventListener('change', (e) => {
+      this.movil.set(e.matches);
+      this.applyTotal();
+      this.stage.set(e.matches ? 0 : this.stageFor(window.scrollY));
+    });
   }
 
   /**
@@ -55,6 +78,9 @@ export class ScrollState {
    * scroll o se pulse FIN: mientras no se haya mostrado, el scroll se limita al final de ese paso.
    */
   private onScroll(): void {
+    if (this.movil()) {
+      return;
+    }
     let y = window.scrollY;
 
     if (!this.unlocked) {
@@ -78,12 +104,12 @@ export class ScrollState {
   setExtra(px: number): void {
     this.extra = Math.max(0, Math.round(px));
     this.applyTotal();
-    this.stage.set(this.stageFor(window.scrollY));
+    this.stage.set(this.movil() ? 0 : this.stageFor(window.scrollY));
   }
 
   /** Avance (0 a 1) del desplazamiento del contenido del paso largo, segun el scroll. */
   longStageProgress(y: number = window.scrollY): number {
-    if (this.extra <= 0) {
+    if (this.movil() || this.extra <= 0) {
       return 0;
     }
     const start = this.stageStart(LONG_STAGE) + HOLD_START_PX;
@@ -92,6 +118,15 @@ export class ScrollState {
 
   /** Desplaza la pagina (con animacion) hasta el paso indicado. */
   goTo(stage: number): void {
+    if (this.movil()) {
+      const seccion = SECCION_PASO[stage] && document.querySelector(SECCION_PASO[stage]);
+      if (seccion) {
+        seccion.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      return;
+    }
     // Navegar a proposito (boton o punto del indice) no se limita al primer paso.
     this.unlocked = true;
     clearTimeout(this.unlockTimer);
@@ -126,7 +161,7 @@ export class ScrollState {
 
   /** Alto del espacio de scroll: la suma de los tramos mas el margen del ultimo paso. */
   private applyTotal(): void {
-    const total = BASE_TOTAL_PX + (this.stageLength(LONG_STAGE) - STEP_PX);
+    const total = this.movil() ? 0 : BASE_TOTAL_PX + (this.stageLength(LONG_STAGE) - STEP_PX);
     document.documentElement.style.setProperty('--scroll-total', `${total}px`);
   }
 }

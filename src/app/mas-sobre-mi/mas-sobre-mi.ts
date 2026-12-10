@@ -3,7 +3,7 @@ import { ScrollState } from '../scroll-state';
 
 interface Afición {
   /** Clase del icono (ver mas-sobre-mi.html). */
-  icono: 'joystick' | 'cocina' | 'musica' | 'arte';
+  icono: 'joystick' | 'cocina' | 'musica' | 'arte' | 'guitarra';
   texto: string;
 }
 
@@ -17,9 +17,10 @@ export class MasSobreMi {
   protected readonly scroll = inject(ScrollState);
 
   protected readonly aficiones: Afición[] = [
-    { icono: 'joystick', texto: 'Me gusta jugar' },
+    { icono: 'arte', texto: 'Amo ilustrar' },
+    { icono: 'guitarra', texto: 'Me apasiona componer' },
     { icono: 'cocina', texto: 'Me gusta crear' },
-    { icono: 'musica', texto: 'Me gusta descubrir' },
-    { icono: 'arte', texto: 'Me apasiona ilustrar' },
+    { icono: 'joystick', texto: 'Adoro explorar' },
+    { icono: 'musica', texto: 'Me encanta redescubrir' },
   ];
 }

@@ -76,6 +76,33 @@ li {
   padding: 4px 0;
   font-size: 0.85rem;
   border-bottom: 1px solid rgba(var(--c-medio-rgb), 0.5);
+  transition:
+    color 0.2s ease,
+    text-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+/* Al pasar el raton: la tecnologia brilla con el color actual de la web, con un latido de luz. */
+li:hover {
+  color: var(--c-claro);
+  text-shadow: 0 0 8px rgba(var(--c-claro-rgb), 0.9);
+  border-bottom-color: var(--c-claro);
+}
+
+li:hover .icono {
+  background: var(--c-claro);
+  animation: brillo-tecnologia 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes brillo-tecnologia {
+  from {
+    filter: drop-shadow(0 0 2px rgba(var(--c-claro-rgb), 0.5));
+    transform: scale(1);
+  }
+  to {
+    filter: drop-shadow(0 0 7px rgba(var(--c-claro-rgb), 1));
+    transform: scale(1.18);
+  }
 }
 
 /* Icono SVG usado como mascara para pintarlo con el color del tema. */
@@ -84,6 +111,7 @@ li {
   width: 18px;
   height: 18px;
   background: #fff;
+  transition: background-color 0.2s ease;
   -webkit-mask: var(--icono) center / contain no-repeat;
   mask: var(--icono) center / contain no-repeat;
 }
@@ -93,7 +121,7 @@ li {
   transform: translateY(-16px);
 }
 
-@media (max-width: 700px) {
+@media (max-width: 768px) {
   .grupo {
     grid-template-columns: minmax(0, 1fr);
   }

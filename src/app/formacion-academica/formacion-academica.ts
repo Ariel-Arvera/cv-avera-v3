@@ -61,7 +61,7 @@ export class FormacionAcademica {
 
   protected readonly idiomas: Idioma[] = [
     { idioma: 'Español', nivel: 'Nativo' },
-    { idioma: 'Inglés', nivel: 'B' },
+    { idioma: 'Inglés', nivel: 'B1' },
   ];
 
   /** Datos de este componente en Markdown, para el boton "copiar datos". */

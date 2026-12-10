@@ -7,7 +7,7 @@
   position: fixed;
   z-index: 1;
   left: 50%;
-  top: calc(50% + var(--alto-inicio, 180px) / 2 + 28px);
+  top: calc(50% + var(--alto-inicio, 180px) / 2 + 64px);
   width: min(640px, calc(100vw - 48px));
   margin-left: calc(min(640px, calc(100vw - 48px)) / -2);
   text-align: center;

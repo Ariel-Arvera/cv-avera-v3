@@ -45,6 +45,8 @@ p {
   margin: 0 0 12px;
   font-size: 0.95rem;
   text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
 }
 
 p:last-child {
@@ -53,5 +55,34 @@ p:last-child {
 
 /* Ya pasó: sale hacia arriba */
 .resumen.pasado {
+  transform: translateY(-16px);
+}
+
+/* Titular sobre el recuadro: texto suelto, sin borde ni fondo. Aparece y sale con el perfil. */
+.titular {
+  margin-bottom: 12px; /* TITULAR_SEPARACION en resumen-perfil.ts */
+  color: var(--texto-cian);
+  font-family: system-ui, sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+  text-shadow: var(--brillo-cian);
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.45s ease,
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.titular.visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.8s ease 0.25s,
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+}
+
+.titular.pasado {
   transform: translateY(-16px);
 }

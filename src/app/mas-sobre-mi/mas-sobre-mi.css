@@ -6,7 +6,7 @@
   position: relative;
   box-sizing: border-box;
   width: 100%;
-  padding: 16px 24px 20px;
+  padding: 12px 24px 12px;
   color: var(--texto-base);
   font-family: system-ui, sans-serif;
   background: rgba(0, 0, 40, 0.55);
@@ -31,42 +31,38 @@
     transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.65s;
 }
 
+/* Titulo en la esquina superior izquierda, como el de "contactos". */
 h2 {
-  margin: 0 0 16px;
-  text-align: center;
-  font-size: 1.05rem;
+  margin: 0 0 8px;
+  text-align: left;
+  font-size: 1.1rem;
   letter-spacing: 0.15em;
   color: var(--texto-cian);
   text-shadow: var(--brillo-cian);
 }
 
-h2 span {
-  font-weight: 400;
-  letter-spacing: 0.05em;
-  color: var(--texto-base);
-  text-shadow: none;
-}
-
 ul {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 16px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+/* Icono a la izquierda del texto: una sola fila, mas delgada. */
 li {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
-  gap: 8px;
-  text-align: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: left;
 }
 
 .icono {
-  width: 40px;
-  height: 40px;
+  width: 28px;
+  height: 28px;
   overflow: visible;
   color: var(--texto-cian);
   filter: drop-shadow(0 0 4px rgba(var(--c-claro-rgb), 0.6));
@@ -78,8 +74,8 @@ li {
 }
 
 .texto {
-  font-size: 0.85rem;
-  letter-spacing: 0.06em;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
 }
 
 /* Un movimiento propio por icono, solo transform (se pausa si el panel no se ve). */
@@ -92,6 +88,9 @@ li {
 }
 .musica .nota {
   animation: nota 1.8s ease-in-out infinite;
+}
+.guitarra .guitarra {
+  animation: guitarra 2s ease-in-out infinite;
 }
 .arte .pincel {
   animation: pincel 2.6s ease-in-out infinite;
@@ -114,13 +113,19 @@ li {
   0%, 100% { transform: translateY(0) rotate(0); }
   50% { transform: translateY(-2px) rotate(-4deg); }
 }
+@keyframes guitarra {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-6deg); }
+  75% { transform: rotate(6deg); }
+}
 @keyframes pincel {
   0%, 100% { transform: rotate(0); }
   50% { transform: rotate(-8deg) translateY(-1px); }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   ul {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+

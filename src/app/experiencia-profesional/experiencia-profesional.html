@@ -10,13 +10,17 @@
       @for (puesto of puestos; track puesto.empresa) {
         <article class="puesto">
           <div class="contexto">
-            <p class="empresa">{{ puesto.empresa }}</p>
+            <p class="empresa">
+              <a [href]="puesto.url" target="_blank" rel="noopener noreferrer">{{ puesto.empresa }}</a>
+            </p>
             <p class="sector">{{ puesto.sector }}</p>
             <p class="pais">{{ puesto.pais }}</p>
             <p class="periodo">{{ puesto.periodo }}</p>
           </div>
           <div class="detalle">
-            <h3>{{ puesto.cargo }}</h3>
+            <h3>
+              <a [href]="puesto.url" target="_blank" rel="noopener noreferrer">{{ puesto.cargo }}</a>
+            </h3>
             <ul class="tareas">
               @for (tarea of puesto.tareas; track tarea) {
                 <li>{{ tarea }}</li>

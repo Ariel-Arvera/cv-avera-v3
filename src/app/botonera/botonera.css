@@ -46,7 +46,7 @@
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #fff;
-  background: rgba(0, 0, 40, 0.55);
+  background: var(--panel-bg);
   border: 1px solid var(--c-medio);
   box-shadow: 0 0 10px rgba(var(--c-medio-rgb), 0.4);
   cursor: pointer;

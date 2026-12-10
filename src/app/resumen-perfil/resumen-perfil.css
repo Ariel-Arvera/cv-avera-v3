@@ -11,7 +11,7 @@
   color: var(--texto-base);
   font-family: system-ui, sans-serif;
   line-height: 1.6;
-  background: rgba(0, 0, 40, 0.55);
+  background: var(--panel-bg);
   border: 1px solid var(--c-medio);
   box-shadow:
     0 0 16px rgba(var(--c-medio-rgb), 0.5),
@@ -61,7 +61,7 @@ p:last-child {
 /* Titular sobre el recuadro: texto suelto, sin borde ni fondo. Aparece y sale con el perfil. */
 .titular {
   margin-bottom: 12px; /* TITULAR_SEPARACION en resumen-perfil.ts */
-  color: var(--texto-cian);
+  color: var(--acento-ext);
   font-family: system-ui, sans-serif;
   font-size: 1rem;
   font-weight: 600;

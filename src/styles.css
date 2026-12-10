@@ -11,6 +11,10 @@
   --sombra-solida: 8px 8px 0 var(--c-medio); /* sombra solida del color del borde, desplazada abajo a la derecha */
   --brillo-cian: 0 0 6px rgba(var(--c-claro-rgb), 0.55);
   --texto-base: #f4f6ff;
+  /* Fondo de los paneles y colores de texto fuera de paneles; el tema Negro los cambia (fondo blanco). */
+  --panel-bg: rgba(0, 0, 40, 0.55);
+  --texto-ext: var(--texto-base);
+  --acento-ext: var(--c-claro);
   --grid-size: 32px;
   --grid-color: var(--c-medio);
   --bg-color: #000080;

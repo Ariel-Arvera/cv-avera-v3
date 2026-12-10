@@ -15,7 +15,7 @@
   text-align: center;
   color: var(--texto-base);
   font-family: system-ui, sans-serif;
-  background: rgba(0, 0, 40, 0.55);
+  background: var(--panel-bg);
   border: 1px solid var(--c-medio);
   box-shadow:
     0 0 16px rgba(var(--c-medio-rgb), 0.5),
@@ -86,7 +86,7 @@
   color: var(--texto-base);
   text-decoration: none;
   border: 1px solid var(--c-medio);
-  background: rgba(0, 0, 40, 0.55);
+  background: var(--panel-bg);
   transition: background-color 0.2s ease;
 }
 

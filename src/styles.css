@@ -434,4 +434,16 @@ app-foto-perfil .foto { animation: glitch-sombra 12s steps(1, end) -3.5s infinit
     grid-template-columns: repeat(5, 1fr) !important;
     justify-items: center;
   }
+
+  /* Formacion academica: una pantalla por bloque (data-p); el scroll/flecha cambia data-pagina. */
+  .formacion [data-p] {
+    display: none !important;
+  }
+
+  .formacion[data-pagina='0'] [data-p~='0'],
+  .formacion[data-pagina='1'] [data-p~='1'],
+  .formacion[data-pagina='2'] [data-p~='2'],
+  .formacion[data-pagina='3'] [data-p~='3'] {
+    display: block !important;
+  }
 }

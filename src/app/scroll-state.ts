@@ -13,6 +13,11 @@ const HOLD_START_PX = 260;
 const HOLD_END_PX = 100;
 /** Tiempo (ms) que se retiene al usuario en el primer paso antes de dejarle avanzar mas. */
 const FIRST_STAGE_DWELL_MS = 900;
+/** Paso de formacion academica: en telefono se reparte en varias pantallas (ver paginas). */
+const FORMACION_STAGE = 4;
+const FORMACION_PAGES = 4;
+/** Ancho maximo (px) considerado telefono. */
+const MOVIL_QUERY = '(max-width: 768px)';
 /** Scroll total (px) de la pagina con todos los pasos de largo STEP_PX. */
 const BASE_TOTAL_PX = 1500;
 
@@ -20,6 +25,10 @@ const BASE_TOTAL_PX = 1500;
 export class ScrollState {
   /** 0 = inicio; cada paso de scroll agrega un componente nuevo. */
   readonly stage = signal(0);
+
+  /** Pantalla actual dentro de formacion academica (solo telefono; 0 en el resto de casos). */
+  readonly pagina = signal(0);
+  private readonly movil = window.matchMedia(MOVIL_QUERY);
 
   /** Scroll extra (px) que necesita el paso largo para recorrer todo su contenido. */
   private extra = 0;
@@ -47,6 +56,10 @@ export class ScrollState {
     });
 
     window.addEventListener('scroll', () => this.onScroll(), { passive: true });
+    this.movil.addEventListener('change', () => {
+      this.applyTotal();
+      this.publish(window.scrollY);
+    });
   }
 
   /**
@@ -70,14 +83,14 @@ export class ScrollState {
       }
     }
 
-    this.stage.set(this.stageFor(y));
+    this.publish(y);
   }
 
   /** El paso largo informa cuanto contenido le sobra; ajusta los tramos y el alto de la pagina. */
   setExtra(px: number): void {
     this.extra = Math.max(0, Math.round(px));
     this.applyTotal();
-    this.stage.set(this.stageFor(window.scrollY));
+    this.publish(window.scrollY);
   }
 
   /** Avance (0 a 1) del desplazamiento del contenido del paso largo, segun el scroll. */
@@ -87,6 +100,30 @@ export class ScrollState {
     }
     const start = this.stageStart(LONG_STAGE) + HOLD_START_PX;
     return Math.min(1, Math.max(0, (y - start) / this.extra));
+  }
+
+  /**
+   * Avanza al siguiente componente; dentro de formacion academica (telefono) antes pasa por
+   * sus pantallas internas.
+   */
+  next(): void {
+    if (this.stage() === FORMACION_STAGE && this.movil.matches && this.pagina() < FORMACION_PAGES - 1) {
+      const top = this.stageStart(FORMACION_STAGE) + (this.pagina() + 1) * STEP_PX + 10;
+      window.scrollTo({ top, behavior: 'smooth' });
+      return;
+    }
+    this.goTo(this.stage() + 1);
+  }
+
+  private publish(y: number): void {
+    const stage = this.stageFor(y);
+    this.stage.set(stage);
+    const dentro = y - this.stageStart(FORMACION_STAGE);
+    this.pagina.set(
+      stage === FORMACION_STAGE && this.movil.matches
+        ? Math.min(FORMACION_PAGES - 1, Math.max(0, Math.floor(dentro / STEP_PX)))
+        : 0,
+    );
   }
 
   /** Desplaza la pagina (con animacion) hasta el paso indicado. */
@@ -99,6 +136,9 @@ export class ScrollState {
   }
 
   private stageLength(stage: number): number {
+    if (stage === FORMACION_STAGE && this.movil.matches) {
+      return FORMACION_PAGES * STEP_PX;
+    }
     return stage === LONG_STAGE ? HOLD_START_PX + this.extra + HOLD_END_PX : STEP_PX;
   }
 
@@ -125,7 +165,10 @@ export class ScrollState {
 
   /** Alto del espacio de scroll: la suma de los tramos mas el margen del ultimo paso. */
   private applyTotal(): void {
-    const total = BASE_TOTAL_PX + (this.stageLength(LONG_STAGE) - STEP_PX);
+    const total =
+      BASE_TOTAL_PX +
+      (this.stageLength(LONG_STAGE) - STEP_PX) +
+      (this.stageLength(FORMACION_STAGE) - STEP_PX);
     document.documentElement.style.setProperty('--scroll-total', `${total}px`);
   }
 }

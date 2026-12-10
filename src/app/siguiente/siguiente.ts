@@ -20,6 +20,6 @@ export class Siguiente {
   protected readonly visible = computed(() => this.scroll.stage() < ULTIMO_PASO);
 
   protected avanzar(): void {
-    this.scroll.goTo(this.scroll.stage() + 1);
+    this.scroll.next();
   }
 }

@@ -1,13 +1,20 @@
-<section class="formacion" [class.visible]="scroll.stage() === 4" [class.pasado]="scroll.stage() > 4">
+<section
+  class="formacion"
+  [class.visible]="scroll.stage() === 4"
+  [class.pasado]="scroll.stage() > 4"
+  [attr.data-pagina]="scroll.pagina()"
+>
   <app-copiar-datos [texto]="markdown" />
-  <h2>FORMACIÓN ACADÉMICA</h2>
-  <p class="titulo">{{ titulo }}</p>
-  <p class="institucion">{{ institucion }}</p>
+  <div data-p="0">
+    <h2>FORMACIÓN ACADÉMICA</h2>
+    <p class="titulo">{{ titulo }}</p>
+    <p class="institucion">{{ institucion }}</p>
+  </div>
 
-  <h2>CERTIFICACIONES Y FORMACIÓN COMPLEMENTARIA</h2>
+  <h2 data-p="1 2 3">CERTIFICACIONES Y FORMACIÓN COMPLEMENTARIA</h2>
   <div class="grupos">
-    @for (grupo of certificaciones; track grupo.categoria) {
-      <div class="grupo">
+    @for (grupo of certificaciones; track grupo.categoria; let i = $index) {
+      <div class="grupo" [attr.data-p]="i === 0 ? 1 : i === 1 ? 2 : 3">
         <h3>{{ grupo.categoria }}</h3>
         <ul>
           @for (item of grupo.items; track item.nombre) {
@@ -21,10 +28,12 @@
     }
   </div>
 
-  <h2>IDIOMAS</h2>
-  <ul class="idiomas">
-    @for (i of idiomas; track i.idioma) {
-      <li>{{ i.idioma }}: {{ i.nivel }}</li>
-    }
-  </ul>
+  <div data-p="3">
+    <h2>IDIOMAS</h2>
+    <ul class="idiomas">
+      @for (i of idiomas; track i.idioma) {
+        <li>{{ i.idioma }}: {{ i.nivel }}</li>
+      }
+    </ul>
+  </div>
 </section>

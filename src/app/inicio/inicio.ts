@@ -15,7 +15,7 @@ const NOMBRE = 'ARIEL VERA';
 /** Caracteres que "llueven" al estilo Matrix mientras la letra no esta resuelta. */
 const MATRIX = 'ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄ0123456789ABCDEFXYZ<>/#$%=+*';
 /** Duracion de un cuadro de la animacion (ms), pausa inicial y retardo entre letras (en cuadros). */
-const TICK_MS = 50;
+const TICK_MS = 100;
 /** Cada cuanto (ms) se repite el efecto mientras se esta en la pantalla de inicio. */
 const REPETIR_MS = 20000;
 /** Factor con el que se reduce la foto al ir a la esquina (ver foto-perfil.css). */

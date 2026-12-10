@@ -1,0 +1,45 @@
+:host {
+  display: contents;
+}
+
+/* Solo en telefono; en escritorio se navega con la rueda y el indice. */
+.siguiente {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .siguiente {
+    position: fixed;
+    z-index: 30;
+    left: 50%;
+    bottom: 8px;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 36px;
+    padding: 0;
+    cursor: pointer;
+    color: var(--c-claro);
+    background: var(--panel-bg);
+    border: 1px solid var(--c-medio);
+    box-shadow: 0 0 12px rgba(var(--c-medio-rgb), 0.5);
+    animation: rebote 1.6s ease-in-out infinite;
+  }
+
+  .siguiente svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+@keyframes rebote {
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, 4px); }
+}

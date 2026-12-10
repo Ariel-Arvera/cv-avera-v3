@@ -18,6 +18,8 @@ const MATRIX = 'ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄ0123
 const TICK_MS = 50;
 /** Cada cuanto (ms) se repite el efecto mientras se esta en la pantalla de inicio. */
 const REPETIR_MS = 20000;
+/** Factor con el que se reduce la foto al ir a la esquina (ver foto-perfil.css). */
+const FACTOR_FOTO_ESQUINA = 0.4;
 const ESPERA_CUADROS = 1;
 const ENTRE_LETRAS_CUADROS = 1;
 
@@ -54,6 +56,10 @@ export class Inicio implements AfterViewInit, OnDestroy {
   constructor() {
     // Al volver a la pantalla de inicio se repite el efecto; al salir se resuelve de golpe.
     effect(() => {
+      this.layout.resumenHeight();
+      queueMicrotask(() => this.igualarAlturaFoto());
+    });
+    effect(() => {
       const etapa = this.scroll.stage();
       if (this.listo) {
         if (etapa === 0 && this.anterior !== 0) {
@@ -68,8 +74,12 @@ export class Inicio implements AfterViewInit, OnDestroy {
 
   async ngAfterViewInit(): Promise<void> {
     const el = this.titulo().nativeElement;
-    this.observer = new ResizeObserver(() => this.layout.inicioHeight.set(el.offsetHeight));
+    this.observer = new ResizeObserver(() => {
+      this.layout.inicioHeight.set(el.offsetHeight);
+      this.igualarAlturaFoto();
+    });
     this.observer.observe(el);
+    window.addEventListener('resize', this.alRedimensionar);
 
     // Se miden las letras finales (con la fuente ya cargada) y se fijan sus anchos.
     await document.fonts?.ready;
@@ -84,6 +94,22 @@ export class Inicio implements AfterViewInit, OnDestroy {
     if (this.scroll.stage() === 0) {
       this.animar();
     }
+  }
+
+  private readonly alRedimensionar = () => this.igualarAlturaFoto();
+
+  /**
+   * Al quedar arriba, el titulo debe tener la misma altura que la foto reducida: se calcula la
+   * escala (--escala-compacta) a partir del alto de la foto y el factor con el que esta se reduce.
+   */
+  private igualarAlturaFoto(): void {
+    const el = this.titulo().nativeElement;
+    const foto = document.querySelector<HTMLElement>('app-foto-perfil .foto');
+    if (!foto || !el.offsetHeight) {
+      return;
+    }
+    const alto = foto.offsetHeight * FACTOR_FOTO_ESQUINA;
+    el.style.setProperty('--escala-compacta', String(alto / el.offsetHeight));
   }
 
   /** Escala aplicada al titulo (1 centrado, 0.5 en la esquina) para medir en px de diseño. */
@@ -126,6 +152,7 @@ export class Inicio implements AfterViewInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.observer?.disconnect();
+    window.removeEventListener('resize', this.alRedimensionar);
     clearInterval(this.timer);
     clearInterval(this.repeticion);
   }

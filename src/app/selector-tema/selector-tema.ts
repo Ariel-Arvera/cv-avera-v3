@@ -1,4 +1,5 @@
 import { Component, inject } from '@angular/core';
+import { ScrollState } from '../scroll-state';
 import { TEMAS, Tema } from '../tema';
 
 /** Flechas superiores para cambiar el color de la web manualmente. */
@@ -9,5 +10,6 @@ import { TEMAS, Tema } from '../tema';
 })
 export class SelectorTema {
   protected readonly tema = inject(Tema);
+  protected readonly scroll = inject(ScrollState);
   protected readonly temas = TEMAS;
 }

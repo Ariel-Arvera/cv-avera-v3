@@ -33,7 +33,7 @@
 
 .title.compact {
   text-align: left;
-  transform: translate(56px, 24px) scale(0.5);
+  transform: translate(56px, 24px) scale(var(--escala-compacta, 0.5));
 }
 
 .name {

@@ -1,4 +1,4 @@
-<div class="selector" role="group" aria-label="Color de la web">
+<div class="selector" [class.oculto]="scroll.stage() > 0" role="group" aria-label="Color de la web">
   <button type="button" (click)="tema.anterior()" aria-label="Color anterior">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
   </button>

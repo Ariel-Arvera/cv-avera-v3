@@ -38,3 +38,10 @@
   overflow: hidden;
   clip-path: inset(50%);
 }
+
+/* El icono solo se muestra en telefono (ver styles.css). */
+.icono-copiar {
+  display: none;
+  width: 18px;
+  height: 18px;
+}

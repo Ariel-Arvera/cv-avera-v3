@@ -1,4 +1,15 @@
-<button type="button" class="copiar" [class.ok]="estado() === 'copiado'" (click)="copiar()">
+<button
+  type="button"
+  class="copiar"
+  [class.ok]="estado() === 'copiado'"
+  [attr.aria-label]="'Copiar datos'"
+  (click)="copiar()"
+>
+  <svg class="icono-copiar" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="9" y="9" width="12" height="12" rx="2" />
+    <path d="M5 15V5a2 2 0 0 1 2-2h10" />
+  </svg>
+  <span class="etiqueta">
   @switch (estado()) {
     @case ('copiado') {
       Copiado
@@ -10,5 +21,6 @@
       Copiar datos
     }
   }
+  </span>
 </button>
 <span class="sr-only" aria-live="polite">{{ estado() === 'copiado' ? 'Datos copiados' : '' }}</span>

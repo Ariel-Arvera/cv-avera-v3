@@ -265,7 +265,7 @@ app-foto-perfil .foto { animation: glitch-sombra 12s steps(1, end) -3.5s infinit
   }
 
   .title.compact {
-    transform: translate(12px, 12px) scale(0.5) !important;
+    transform: translate(12px, 12px) scale(var(--escala-compacta, 0.5)) !important;
   }
 
   .name {
@@ -296,27 +296,33 @@ app-foto-perfil .foto { animation: glitch-sombra 12s steps(1, end) -3.5s infinit
     height: 276px !important;
   }
 
-  app-foto-perfil .foto.lateral {
+  app-foto-perfil .foto.lateral,
+  app-foto-perfil .foto.esquina {
     transform: translate(0, 12px) scale(0.4) !important;
   }
 
-  app-descargar-cv .descargar.lateral {
+  app-descargar-cv .descargar.lateral,
+  app-descargar-cv .descargar.esquina {
     width: 40px;
     transform: translate(-92px, calc(12px + 276px * 0.4 - 40px)) !important;
   }
 
-  app-descargar-cv .descargar.lateral .fondo {
+  app-descargar-cv .descargar.lateral .fondo,
+  app-descargar-cv .descargar.esquina .fondo {
     transform: scaleX(0.2);
   }
 
-  app-descargar-cv .descargar.lateral .contenido {
+  app-descargar-cv .descargar.lateral .contenido,
+  app-descargar-cv .descargar.esquina .contenido {
     flex-direction: row-reverse;
     justify-content: flex-start;
     padding-right: 11px;
   }
 
   app-descargar-cv .descargar.lateral .texto,
-  app-descargar-cv .descargar.lateral .corto {
+  app-descargar-cv .descargar.lateral .corto,
+  app-descargar-cv .descargar.esquina .texto,
+  app-descargar-cv .descargar.esquina .corto {
     display: none;
   }
 
@@ -337,10 +343,35 @@ app-foto-perfil .foto { animation: glitch-sombra 12s steps(1, end) -3.5s infinit
     min-width: 0;
   }
 
-  /* Selector de color abajo, para no pisar el titulo ni la foto. */
+  /* Selector de color arriba, en el hueco entre el titulo y la foto. */
   .selector {
-    top: auto !important;
-    bottom: 10px !important;
+    top: 14px !important;
+    bottom: auto !important;
+    left: 192px !important;
+    transform: translateX(-50%) scale(0.65) !important;
+  }
+
+  /* El selector de color solo se ve en inicio. */
+  .selector.oculto {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .selector {
+    transition: opacity 0.3s ease;
+  }
+
+  /* "Copiar datos": solo el icono. */
+  .copiar .etiqueta {
+    display: none !important;
+  }
+
+  .copiar .icono-copiar {
+    display: block !important;
+  }
+
+  .copiar {
+    padding: 8px 10px !important;
   }
 
   /* Perfil: texto y titular mas compactos; botonera en 2 columnas. */
@@ -392,5 +423,15 @@ app-foto-perfil .foto { animation: glitch-sombra 12s steps(1, end) -3.5s infinit
   .experiencia {
     max-height: calc(100vh - 132px - 52px) !important;
     padding: 14px 16px !important;
+  }
+
+  /* "Mas sobre mi": solo iconos, en una fila. */
+  .mas-sobre-mi .texto {
+    display: none !important;
+  }
+
+  .mas-sobre-mi ul {
+    grid-template-columns: repeat(5, 1fr) !important;
+    justify-items: center;
   }
 }

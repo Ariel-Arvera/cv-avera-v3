@@ -1,5 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { AvisoBloqueo } from './aviso-bloqueo/aviso-bloqueo';
+import { Siguiente } from './siguiente/siguiente';
 import { SelectorTema } from './selector-tema/selector-tema';
 import { Botonera } from './botonera/botonera';
 import { CompetenciasTecnicas } from './competencias-tecnicas/competencias-tecnicas';
@@ -24,6 +25,7 @@ import { ScrollState } from './scroll-state';
     ResumenPerfil,
     Botonera,
     SelectorTema,
+    Siguiente,
     AvisoBloqueo,
     Disponibilidad,
     MasSobreMi,

@@ -154,3 +154,17 @@ h3 a:focus-visible {
   border-bottom-color: currentColor;
   outline: none;
 }
+
+/* Vineta: logo de LinkedIn a la izquierda del nombre, con el mismo color que el nombre de la empresa. */
+.empresa {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.vineta {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}

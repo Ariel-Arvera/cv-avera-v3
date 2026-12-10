@@ -84,7 +84,7 @@ export const TEMAS: TemaColor[] = [
     compRgb: '255, 159, 26',
     compTexto: '#00001f',
   },
-  crearTema('Verde v2', '#00ff66', '#ff0099', '#061510'),
+  crearTema('Verde v2', '#00ff66', '#cc0000', '#061510'),
   crearTema('Cian', '#00e5ff', '#ff6a00', '#06141e'),
   crearTema('Magenta', '#ff00cc', '#00ff33', '#190b20'),
   crearTema('Naranja', '#ff9e00', '#0061ff', '#191109'),

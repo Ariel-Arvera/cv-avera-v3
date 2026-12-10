@@ -3,7 +3,8 @@
 }
 
 /* Solo en telefono; en escritorio se navega con la rueda y el indice. */
-.siguiente {
+.siguiente,
+.home {
   display: none;
 }
 
@@ -26,6 +27,24 @@
     border: 1px solid var(--c-medio);
     box-shadow: 0 0 12px rgba(var(--c-medio-rgb), 0.5);
     animation: rebote 1.6s ease-in-out infinite;
+  }
+
+  .home {
+    position: fixed;
+    z-index: 30;
+    right: 12px;
+    bottom: 8px;
+    display: block;
+    height: 36px;
+    padding: 0 14px;
+    cursor: pointer;
+    font-family: Consolas, monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    color: var(--c-claro);
+    background: var(--panel-bg);
+    border: 1px solid var(--c-medio);
+    box-shadow: 0 0 12px rgba(var(--c-medio-rgb), 0.5);
   }
 
   .siguiente svg {

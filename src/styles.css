@@ -248,38 +248,24 @@ app-foto-perfil .foto { animation: glitch-sombra 12s steps(1, end) -3.5s infinit
 }
 
 /* ---------------------------------------------------------------------------------------------
-   Movil (hasta 768px): sin pasos de scroll. Todas las secciones se apilan en una columna a todo
-   el ancho y la pagina se desplaza con normalidad. Debe coincidir con MOVIL_QUERY en
-   scroll-state.ts. Los componentes llevan estilos de escritorio (fijos, ocultos hasta su paso),
-   por eso aqui se anulan con !important.
+   Telefono (hasta 768px): mismo scroll por pasos que en escritorio (deslizar el dedo hacia arriba
+   equivale al scroll). Al entrar solo se ve "inicio"; cada paso muestra un panel. Aqui solo se
+   adapta la geometria a una pantalla estrecha. Los componentes llevan estilos de escritorio,
+   por eso algunas reglas usan !important.
    --------------------------------------------------------------------------------------------- */
 @media (max-width: 768px) {
-  html,
-  body {
-    height: auto !important;
-    min-height: 100%;
-    overflow-x: clip !important;
-  }
-
-  .scroll-space,
+  /* Sin indice lateral: no hay sitio. */
   app-indice {
     display: none !important;
   }
 
-  /* Titulo de inicio: arriba, en flujo normal, sin pasar a la esquina. */
-  .viewport {
-    position: static !important;
-    container-type: normal !important;
-    padding: 60px 16px 0;
+  /* Titulo de inicio mas pequeno para que quepa en 375px, tambien al pasar a la esquina. */
+  .title {
+    padding: 18px 22px !important;
   }
 
-  .title {
-    position: relative !important;
-    box-sizing: border-box !important;
-    transform: none !important;
-    padding: 20px 16px !important;
-    text-align: center !important;
-    width: 100%;
+  .title.compact {
+    transform: translate(12px, 12px) scale(0.5) !important;
   }
 
   .name {
@@ -290,144 +276,121 @@ app-foto-perfil .foto { animation: glitch-sombra 12s steps(1, end) -3.5s infinit
   .role {
     font-size: 0.7rem !important;
     letter-spacing: 0.1em !important;
-    overflow-wrap: anywhere;
   }
 
   /* Citas bajo el titulo. */
   .citas {
-    position: static !important;
-    width: auto !important;
-    margin: 16px 16px 0 !important;
-    opacity: 1 !important;
-    transform: none !important;
+    width: calc(100vw - 32px) !important;
+    margin-left: calc((100vw - 32px) / -2) !important;
   }
 
-  /* Foto y boton de descarga: centrados, en columna, antes de las secciones. */
+  /* Foto y boton de descarga: desde el perfil en adelante van en la esquina superior derecha,
+     reducidos (en escritorio van al lado del perfil). El "O tambien... LinkedIn" no se muestra. */
   app-foto-perfil .contenedor,
   app-descargar-cv .contenedor {
-    position: static !important;
-    height: auto !important;
-    container-type: normal !important;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-    margin: 20px 16px 0;
+    left: 12px !important;
+    right: 12px !important;
   }
 
   app-foto-perfil .foto {
-    position: relative !important;
-    width: 160px !important;
-    height: auto !important;
-    aspect-ratio: 689 / 854;
-    opacity: 1 !important;
-    transform: none !important;
+    height: 276px !important;
   }
 
-  app-descargar-cv .descargar {
-    position: relative !important;
-    opacity: 1 !important;
-    transform: none !important;
-    pointer-events: auto !important;
+  app-foto-perfil .foto.lateral {
+    transform: translate(0, 12px) scale(0.4) !important;
   }
 
-  /* Secciones apiladas, siempre visibles. */
-  .stage {
-    position: static !important;
-    display: flex !important;
-    flex-direction: column;
-    align-items: stretch !important;
-    gap: 16px;
-    box-sizing: border-box;
-    padding: 20px 16px 32px;
-    pointer-events: auto !important;
+  app-descargar-cv .descargar.lateral {
+    width: 40px;
+    transform: translate(-92px, calc(12px + 276px * 0.4 - 40px)) !important;
   }
 
-  .paso-perfil,
-  .paso-contactos {
-    align-self: auto !important;
-    min-width: 0;
+  app-descargar-cv .descargar.lateral .fondo {
+    transform: scaleX(0.2);
   }
 
-  .stage > *,
-  .paso-perfil > *,
-  .paso-contactos > * {
-    min-width: 0;
+  app-descargar-cv .descargar.lateral .contenido {
+    flex-direction: row-reverse;
+    justify-content: flex-start;
+    padding-right: 11px;
   }
 
-  .contactos dl {
-    grid-template-columns: max-content minmax(0, 1fr) !important;
-    gap: 10px 14px !important;
+  app-descargar-cv .descargar.lateral .texto,
+  app-descargar-cv .descargar.lateral .corto {
+    display: none;
   }
 
-  .contactos a,
-  .contactos dd,
-  .contactos span {
-    overflow-wrap: anywhere;
-  }
-
-  /* "O tambien..." + LinkedIn: bajo el boton de descarga, en flujo normal. */
   app-descargar-cv .mas-cv {
-    position: relative !important;
-    opacity: 1 !important;
-    transform: none !important;
-    pointer-events: auto !important;
+    display: none !important;
   }
 
+  /* Zona de paneles: bajo el titulo y la foto reducida, ancho completo, sin tocar el selector inferior. */
+  .stage,
+  .stage.con-foto {
+    top: 132px !important;
+    left: 12px !important;
+    right: 12px !important;
+    bottom: 52px !important;
+  }
+
+  .stage > * {
+    min-width: 0;
+  }
+
+  /* Selector de color abajo, para no pisar el titulo ni la foto. */
+  .selector {
+    top: auto !important;
+    bottom: 10px !important;
+  }
+
+  /* Perfil: texto y titular mas compactos; botonera en 2 columnas. */
   .titular {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
+    font-size: 0.8rem !important;
+    line-height: 1.35 !important;
   }
 
-  .botonera {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-    pointer-events: auto !important;
+  .resumen {
+    padding: 14px 16px !important;
+    line-height: 1.45 !important;
+    max-height: calc(100vh - 132px - 52px - 150px) !important;
   }
 
-  .competencias {
-    max-height: none !important;
-    overflow: visible !important;
+  .resumen p {
+    font-size: 0.82rem !important;
   }
 
-  .paso-contactos app-mas-sobre-mi {
-    margin-top: 0 !important;
+  .botonera,
+  .botonera .fila {
+    gap: 8px !important;
   }
 
-  .resumen,
+  .botonera .fila {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .botonera .boton {
+    min-width: 0 !important;
+    justify-content: center;
+    padding: 8px 8px !important;
+    font-size: 0.66rem !important;
+    letter-spacing: 0.04em !important;
+    text-align: left;
+  }
+
+  .botonera .boton.principal {
+    grid-column: 1 / -1;
+  }
+
+  /* Paneles con scroll propio: caben en la zona disponible. */
   .competencias,
-  .experiencia,
-  .formacion,
-  .contactos,
-  .disponibilidad,
-  .mas-sobre-mi {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-    pointer-events: auto !important;
-  }
-
-  /* Experiencia: sin ventana fija ni desplazamiento por scroll; muestra todo el contenido. */
-  .resumen,
-  .competencias,
-  .experiencia,
-  .formacion,
-  .contactos {
-    scroll-margin-top: 56px;
+  .formacion {
+    max-height: calc(100vh - 132px - 52px) !important;
+    padding: 14px 16px !important;
   }
 
   .experiencia {
-    max-height: none !important;
-    overflow: visible !important;
-  }
-
-  .experiencia .vista {
-    overflow: visible !important;
-  }
-
-  .experiencia .contenido {
-    transform: none !important;
+    max-height: calc(100vh - 132px - 52px) !important;
+    padding: 14px 16px !important;
   }
 }

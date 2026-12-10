@@ -1,21 +1,57 @@
-<div class="calaveras" [class.visible]="proteccion.aviso()" aria-hidden="true">
-  @for (c of calaveras(); track c.id) {
-    <svg
-      class="calavera"
-      [style.left.%]="c.x"
-      [style.top.%]="c.y"
-      [style.width.px]="c.tam"
-      [style.transform]="'rotate(' + c.giro + 'deg)'"
-      [style.--opacidad]="c.opacidad"
-      [style.animation-delay.s]="c.retraso"
-      [attr.viewBox]="'0 0 10 ' + c.alto"
-      shape-rendering="crispEdges"
-    >
-      <path [attr.d]="c.d" fill="currentColor" />
-    </svg>
-  }
-</div>
-<div class="aviso" [class.visible]="proteccion.aviso()" role="alert" [attr.aria-hidden]="!proteccion.aviso()">
-  <p class="codigo">[ ERROR ] ACCESS DENIED</p>
-  <p class="mensaje">{{ mensaje }}</p>
+<div
+  class="modal"
+  [class.visible]="visible()"
+  role="alertdialog"
+  aria-modal="true"
+  aria-labelledby="aviso-titulo"
+  [attr.aria-hidden]="!visible()"
+  [attr.inert]="visible() ? null : ''"
+>
+  <div class="ruido" aria-hidden="true"></div>
+  <div class="scan" aria-hidden="true"></div>
+
+  <div class="marco">
+    <div class="franja" aria-hidden="true"></div>
+
+    <header class="cabecera">
+      <span>SYS.SECURITY // ALERT_403</span>
+      <span class="activo">[ ACTIVE ]</span>
+    </header>
+
+    <section class="panel">
+      <span class="esquina e1" aria-hidden="true"></span>
+      <span class="esquina e2" aria-hidden="true"></span>
+      <span class="esquina e3" aria-hidden="true"></span>
+      <span class="esquina e4" aria-hidden="true"></span>
+
+      <svg class="icono" viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M24 6 L44 41 H4 Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="miter" />
+        <path d="M24 18 V30" stroke="currentColor" stroke-width="3" />
+        <rect x="22.5" y="33" width="3" height="3.5" fill="currentColor" />
+      </svg>
+
+      <h1 id="aviso-titulo" class="titulo" data-texto="ACCESS RESTRICTED">ACCESS RESTRICTED</h1>
+      <p class="subtitulo">DEVELOPER TOOLS DETECTED</p>
+      <hr class="linea" />
+
+      <p class="mensaje">Developer tools detected.</p>
+      <p class="mensaje">System interface temporarily suspended.</p>
+      <p class="mensaje">Close DevTools to restore normal operation.</p>
+
+      <ul class="estado" aria-live="polite">
+        @for (l of lineas; track l.texto; let i = $index) {
+          <li [class.alerta]="l.tipo === 'alerta'" [class.aviso]="l.tipo === 'aviso'" [style.--i]="i">
+            <span class="escritura">{{ l.texto }}</span>@if ($last) {<span class="cursor" aria-hidden="true">_</span>}
+          </li>
+        }
+      </ul>
+    </section>
+
+    <footer class="pie">
+      <span>SECURITY_PROTOCOL // 01</span>
+      <span>STATUS: LOCKED</span>
+    </footer>
+
+    <div class="franja franja-pie" aria-hidden="true"></div>
+  </div>
 </div>

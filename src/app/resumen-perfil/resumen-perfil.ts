@@ -22,6 +22,11 @@ export class ResumenPerfil implements OnInit, OnDestroy {
     const section = this.host.nativeElement.querySelector('section') as HTMLElement;
     const titular = this.host.nativeElement.querySelector('.titular') as HTMLElement;
     this.observer = new ResizeObserver(() => {
+      // Pasado el perfil el recuadro se ensancha y se acorta: la medida de referencia (la foto y el
+      // titulo de inicio la comparten) es la del paso del perfil, para que ambos midan lo mismo.
+      if (this.scroll.stage() > 1) {
+        return;
+      }
       this.layout.resumenHeight.set(section.offsetHeight);
       this.layout.titularHeight.set(titular.offsetHeight + TITULAR_SEPARACION);
     });

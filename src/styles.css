@@ -361,7 +361,7 @@ app-foto-perfil .foto { animation: glitch-sombra 12s steps(1, end) -3.5s infinit
   /* Zona de paneles: bajo el titulo y la foto reducida, ancho completo, sin tocar el selector inferior. */
   .stage,
   .stage.con-foto {
-    top: 132px !important;
+    top: 160px !important;
     left: 12px !important;
     right: 12px !important;
     bottom: 52px !important;
@@ -408,18 +408,21 @@ app-foto-perfil .foto { animation: glitch-sombra 12s steps(1, end) -3.5s infinit
   }
 
   .resumen {
-    padding: 14px 16px !important;
-    line-height: 1.45 !important;
-    max-height: calc(100vh - 132px - 52px - 150px) !important;
+    padding: 10px 16px !important;
+    line-height: 1.4 !important;
+    max-height: calc(100vh - 160px - 52px - 150px) !important;
   }
 
   .resumen p {
     font-size: 0.82rem !important;
   }
 
-  .botonera,
+  .botonera {
+    gap: 6px !important;
+  }
+
   .botonera .fila {
-    gap: 8px !important;
+    gap: 6px !important;
   }
 
   .botonera .fila {
@@ -443,12 +446,12 @@ app-foto-perfil .foto { animation: glitch-sombra 12s steps(1, end) -3.5s infinit
   /* Paneles con scroll propio: caben en la zona disponible. */
   .competencias,
   .formacion {
-    max-height: calc(100vh - 132px - 52px) !important;
+    max-height: calc(100vh - 160px - 52px) !important;
     padding: 14px 16px !important;
   }
 
   .experiencia {
-    max-height: calc(100vh - 132px - 52px) !important;
+    max-height: calc(100vh - 160px - 52px) !important;
     padding: 14px 16px !important;
   }
 

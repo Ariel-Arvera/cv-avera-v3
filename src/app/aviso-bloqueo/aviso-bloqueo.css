@@ -2,94 +2,399 @@
   display: contents;
 }
 
-/* Centrado en pantalla, por encima de todo. Rojo/magenta; el glitch (temblor) afecta al componente entero, no a las letras. */
-.aviso {
+/* Paleta fija, independiente del tema. Las variaciones se obtienen solo con opacidad. */
+.modal {
+  --alerta: #ff4545;
+  --alerta-rgb: 255, 69, 69;
+  --aviso: #ffb000;
+  --aviso-rgb: 255, 176, 0;
+  --fondo: #0d0808;
+
   position: fixed;
-  z-index: 1000;
-  top: 50%;
-  left: 50%;
+  inset: 0;
+  z-index: 2147483000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   box-sizing: border-box;
-  width: min(560px, calc(100vw - 48px));
-  padding: 24px 32px;
-  text-align: center;
-  color: #ff2d78;
-  font-family: system-ui, sans-serif;
-  background: rgba(40, 0, 20, 0.92);
-  border: 2px solid #ff2d78;
-  box-shadow:
-    0 0 24px rgba(255, 45, 120, 0.7),
-    8px 8px 0 #b3003c;
+  padding: clamp(8px, 1.5vw, 24px);
+  overflow: hidden;
+  color: var(--alerta);
+  font-family: 'JetBrains Mono', Consolas, 'Courier New', monospace;
+  background: var(--fondo);
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
-  transform: translate(-50%, -50%) scale(0.96);
+  /* Salida: se desvanece y despues deja de ser visible */
   transition:
-    opacity 0.15s ease,
-    transform 0.15s ease;
+    opacity 0.3s ease,
+    visibility 0s linear 0.3s;
 }
 
-.aviso.visible {
+.modal.visible {
   opacity: 1;
-  transform: translate(-50%, -50%) scale(1);
-  animation: glitch-aviso 0.9s steps(1, end) infinite;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 0.05s linear;
+  animation: entrada 0.3s steps(1, end) both;
+}
+
+/* Entrada: 300 ms de desplazamientos discretos, sin parpadeos rapidos de brillo */
+@keyframes entrada {
+  0% { transform: translateX(-8px); clip-path: inset(40% 0 40% 0); }
+  25% { transform: translateX(6px); clip-path: inset(10% 0 55% 0); }
+  50% { transform: translateX(-3px); clip-path: inset(0 0 20% 0); }
+  75% { transform: translateX(2px); clip-path: inset(0); }
+  100% { transform: none; clip-path: inset(0); }
+}
+
+/* Ruido digital: puntos tenues que cambian de posicion despacio (3 pasos cada 1,2 s) */
+.ruido {
+  position: absolute;
+  inset: -40px;
+  opacity: 0.07;
+  pointer-events: none;
+  background-image:
+    radial-gradient(rgba(var(--alerta-rgb), 1) 0.6px, transparent 0.8px),
+    radial-gradient(rgba(var(--aviso-rgb), 1) 0.5px, transparent 0.7px);
+  background-size: 5px 5px, 7px 7px;
+  background-position: 0 0, 2px 3px;
+}
+
+.visible .ruido {
+  animation: ruido 1.2s steps(3, end) infinite;
+}
+
+@keyframes ruido {
+  to { transform: translate(-13px, 9px); }
+}
+
+/* Lineas de escaneo CRT: trama fija + barra brillante que recorre la pantalla */
+.scan {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.28) 0,
+    rgba(0, 0, 0, 0.28) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+.scan::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -20%;
+  height: 18%;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(var(--alerta-rgb), 0.07),
+    transparent
+  );
+}
+
+.visible .scan::after {
+  animation: barrido 6s linear infinite;
+}
+
+@keyframes barrido {
+  to { transform: translateY(650%); }
+}
+
+/* Marco principal */
+.marco {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  overflow: hidden auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 2vh, 14px);
+  padding-bottom: 10px;
+  background: rgba(var(--alerta-rgb), 0.03);
+}
+
+/* Franjas diagonales amarillas y negras, en movimiento continuo (solo transform) */
+.franja {
+  position: relative;
+  flex: none;
+  height: 12px;
+  overflow: hidden;
+}
+
+.franja::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -40px;
+  right: 0;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--aviso) 0 14px,
+    var(--fondo) 14px 28px
+  );
+}
+
+.visible .franja::before {
+  animation: franjas 1.6s linear infinite;
+}
+
+/* 28 px de periodo en diagonal = 28 * raiz(2) en horizontal */
+@keyframes franjas {
+  to { transform: translateX(39.6px); }
+}
+
+.franja-pie {
+  margin-top: auto;
+}
+
+.cabecera,
+.pie {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding: 0 4px;
+  font-size: clamp(0.7rem, 2.6vw, 1rem);
+  letter-spacing: 0.04em;
+}
+
+.activo {
+  animation: none;
+}
+
+.visible .activo {
+  animation: parpadeo 2.4s ease-in-out infinite;
+}
+
+@keyframes parpadeo {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+/* Panel central con borde rojo de neon y lineas decorativas de HUD */
+.panel {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-height: 0;
+  padding: clamp(14px, 3.5vh, 40px) clamp(14px, 4vw, 48px);
+  text-align: center;
+  border: 1px solid rgba(var(--alerta-rgb), 0.75);
+}
+
+/* El resplandor vive en una capa propia: solo cambia su opacidad */
+.panel::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  box-shadow:
+    0 0 14px rgba(var(--alerta-rgb), 0.55),
+    inset 0 0 18px rgba(var(--alerta-rgb), 0.18);
+}
+
+.visible .panel::before {
+  animation: resplandor 3.2s ease-in-out infinite;
+}
+
+@keyframes resplandor {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+.esquina {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 0 solid var(--aviso);
+}
+
+.e1 { top: -3px; left: -3px; border-top-width: 2px; border-left-width: 2px; }
+.e2 { top: -3px; right: -3px; border-top-width: 2px; border-right-width: 2px; }
+.e3 { bottom: -3px; left: -3px; border-bottom-width: 2px; border-left-width: 2px; }
+.e4 { bottom: -3px; right: -3px; border-bottom-width: 2px; border-right-width: 2px; }
+
+.icono {
+  width: clamp(34px, 8vw, 88px);
+  height: auto;
+  margin-bottom: clamp(6px, 1.5vh, 12px);
+  color: var(--alerta);
+  filter: drop-shadow(0 0 6px rgba(var(--alerta-rgb), 0.7));
+}
+
+.visible .icono {
+  animation: pulso 2.4s ease-in-out infinite;
+}
+
+@keyframes pulso {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+.titulo {
+  position: relative;
+  margin: 0;
+  font-size: clamp(1.15rem, 5.6vw, 3rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--alerta);
+  text-shadow: 0 0 10px rgba(var(--alerta-rgb), 0.6);
+}
+
+/* Glitch intermitente: una rafaga de 0,3 s cada 7 s, con pocos cambios por segundo */
+.visible .titulo {
+  animation: glitch-titulo 7s steps(1, end) infinite;
+}
+
+@keyframes glitch-titulo {
+  0%, 94%, 100% {
+    transform: none;
+    text-shadow: 0 0 10px rgba(var(--alerta-rgb), 0.6);
+  }
+  95% {
+    transform: translateX(-3px);
+    text-shadow: 3px 0 rgba(var(--aviso-rgb), 0.8), -3px 0 rgba(var(--alerta-rgb), 0.9);
+  }
+  97% {
+    transform: translateX(3px);
+    text-shadow: -3px 0 rgba(var(--aviso-rgb), 0.8), 3px 0 rgba(var(--alerta-rgb), 0.9);
+  }
+  98.5% {
+    transform: translateX(-1px);
+    text-shadow: 1px 0 rgba(var(--aviso-rgb), 0.8);
+  }
+}
+
+.subtitulo {
+  margin: clamp(6px, 1.5vh, 12px) 0 0;
+  font-size: clamp(0.72rem, 3vw, 1.3rem);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--aviso);
+}
+
+.linea {
+  width: 100%;
+  margin: clamp(10px, 2vh, 16px) 0;
+  border: 0;
+  border-top: 1px solid rgba(var(--alerta-rgb), 0.85);
 }
 
 .mensaje {
-  position: relative;
-  margin: 0;
-  font-size: 1.15rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  line-height: 1.5;
-  text-shadow: 0 0 8px rgba(255, 45, 120, 0.8);
+  margin: 0 0 clamp(8px, 2vh, 18px);
+  font-size: clamp(0.72rem, 2.9vw, 1.15rem);
+  line-height: 1.4;
+  color: var(--aviso);
 }
 
-@keyframes glitch-aviso {
-  0% { transform: translate(-50%, -50%) translate(0, 0); }
-  20% { transform: translate(-50%, -50%) translate(-5px, 1px); }
-  40% { transform: translate(-50%, -50%) translate(4px, -2px); }
-  60% { transform: translate(-50%, -50%) translate(0, 0); }
-  75% { transform: translate(-50%, -50%) translate(-3px, 0); }
-  90% { transform: translate(-50%, -50%) translate(2px, 1px); }
+/* Panel de estado con escritura progresiva (recorte con clip-path, sin tocar el ancho) */
+.estado {
+  box-sizing: border-box;
+  width: min(100%, 720px);
+  margin: clamp(4px, 1vh, 8px) 0 0;
+  padding: 10px 14px;
+  list-style: none;
+  text-align: left;
+  font-size: clamp(0.66rem, 2.7vw, 1rem);
+  line-height: 1.7;
+  background: rgba(var(--alerta-rgb), 0.12);
 }
 
+.estado li {
+  white-space: nowrap;
+}
 
-/* Calaveras pixeladas repartidas al azar por toda la pantalla, detras del aviso. */
-.calaveras {
-  position: fixed;
-  inset: 0;
-  z-index: 999;
+.estado .alerta {
+  color: var(--alerta);
+}
+
+.estado .aviso {
+  color: var(--aviso);
+}
+
+.escritura {
+  display: inline-block;
+  vertical-align: top;
+  max-width: 100%;
   overflow: hidden;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.15s ease;
+  clip-path: inset(0 0 0 0);
 }
 
-.calaveras.visible {
-  opacity: 1;
+.visible .escritura {
+  clip-path: inset(0 100% 0 0);
+  animation: escribir 0.8s steps(28, end) calc(0.45s + var(--i) * 0.85s) forwards;
 }
 
-.calavera {
-  position: absolute;
-  height: auto;
-  color: #ff2d78;
-  opacity: var(--opacidad, 0.7);
-  filter: drop-shadow(0 0 6px rgba(255, 45, 120, 0.8));
-  animation: parpadeo-calavera 0.9s steps(1, end) infinite;
+@keyframes escribir {
+  to { clip-path: inset(0 0 0 0); }
 }
 
-@keyframes parpadeo-calavera {
-  0%, 100% { opacity: var(--opacidad, 0.7); }
-  30% { opacity: 0.15; }
-  45% { opacity: var(--opacidad, 0.7); }
-  70% { opacity: 0.3; }
+.cursor {
+  color: var(--aviso);
 }
 
-/* Codigo de error tipo consola sobre el mensaje. */
-.codigo {
-  margin: 0 0 10px;
-  font-family: Consolas, 'Courier New', monospace;
-  font-size: 0.7rem;
-  letter-spacing: 0.2em;
-  text-align: center;
-  color: #ff4d4d;
+.visible .cursor {
+  animation: cursor 1s steps(1, end) infinite;
+}
+
+@keyframes cursor {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.pie {
+  padding-top: 2px;
+  font-size: clamp(0.62rem, 2.4vw, 0.9rem);
+}
+
+.pie span:last-child {
+  color: var(--aviso);
+}
+
+/* Pantallas bajas (telefono en horizontal): se compacta el marco */
+@media (max-height: 520px) {
+  .modal {
+    padding: 8px;
+  }
+
+  .mensaje:not(:first-of-type) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal,
+  .modal.visible,
+  .visible .ruido,
+  .visible .scan::after,
+  .visible .franja::before,
+  .visible .activo,
+  .visible .panel::before,
+  .visible .icono,
+  .visible .titulo,
+  .visible .escritura,
+  .visible .cursor {
+    animation: none;
+  }
+
+  .modal,
+  .modal.visible {
+    transition: none;
+  }
+
+  .visible .escritura {
+    clip-path: none;
+  }
 }

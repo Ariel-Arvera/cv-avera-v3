@@ -304,7 +304,7 @@ app-foto-perfil .foto { animation: glitch-sombra 12s steps(1, end) -3.5s infinit
   app-descargar-cv .descargar.lateral,
   app-descargar-cv .descargar.esquina {
     width: 40px;
-    transform: translate(-92px, calc(12px + 276px * 0.4 - 40px)) !important;
+    transform: translate(-80px, calc(12px + 276px * 0.4 - 40px)) !important;
   }
 
   app-descargar-cv .descargar.lateral .fondo,

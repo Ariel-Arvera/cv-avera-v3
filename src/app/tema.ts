@@ -2,11 +2,18 @@ import { Injectable, signal } from '@angular/core';
 
 export interface TemaColor {
   nombre: string;
+  /** Color principal: titulos y acentos dentro de los paneles. */
   claro: string;
+  /** Bordes, sombras y cuadricula. */
   medio: string;
   medio2: string;
   claroRgb: string;
   medioRgb: string;
+  /** Color complementario: empresas, iconos de contacto, botones de accion e indice. */
+  comp: string;
+  compRgb: string;
+  /** Texto sobre el color complementario (oscuro o blanco segun su luminosidad). */
+  compTexto: string;
   /** Color base del fondo; si falta, el azul por defecto. */
   fondo?: string;
   /** Fondo de los paneles; si falta, azul marino semitransparente. */
@@ -16,27 +23,84 @@ export interface TemaColor {
   acentoExt?: string;
 }
 
+function rgb(hex: string): [number, number, number] {
+  const n = parseInt(hex.slice(1), 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+
+function aTexto(c: [number, number, number]): string {
+  return c.join(', ');
+}
+
+/** Oscurece un color hexadecimal multiplicando sus canales por el factor indicado. */
+function oscurecer(hex: string, factor: number): string {
+  return (
+    '#' +
+    rgb(hex)
+      .map((v) => Math.round(v * factor).toString(16).padStart(2, '0'))
+      .join('')
+  );
+}
+
+function luminosidad(hex: string): number {
+  const [r, g, b] = rgb(hex);
+  return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+}
+
+/** Tema a partir de principal / complementario / fondo; los tonos de borde se derivan del principal. */
+function crearTema(
+  nombre: string,
+  principal: string,
+  comp: string,
+  fondo: string,
+  extra: Partial<TemaColor> = {},
+): TemaColor {
+  const medio = oscurecer(principal, 0.7);
+  return {
+    nombre,
+    claro: principal,
+    medio,
+    medio2: oscurecer(principal, 0.85),
+    claroRgb: aTexto(rgb(principal)),
+    medioRgb: aTexto(rgb(medio)),
+    comp,
+    compRgb: aTexto(rgb(comp)),
+    compTexto: luminosidad(comp) > 0.35 ? '#00001f' : '#ffffff',
+    fondo,
+    panel: `rgba(${aTexto(rgb(fondo))}, 0.78)`,
+    ...extra,
+  };
+}
+
 export const TEMAS: TemaColor[] = [
-  { nombre: 'Verde', claro: '#00ff41', medio: '#008000', medio2: '#00b300', claroRgb: '0, 255, 65', medioRgb: '0, 128, 0' },
-  { nombre: 'Cian', claro: '#4dd8ff', medio: '#1b9ac8', medio2: '#2bb8e6', claroRgb: '77, 216, 255', medioRgb: '27, 154, 200' },
-  { nombre: 'Magenta', claro: '#ff4dd8', medio: '#c81b9a', medio2: '#e62bb8', claroRgb: '255, 77, 216', medioRgb: '200, 27, 154' },
-  { nombre: 'Naranja', claro: '#ffb04d', medio: '#c87a1b', medio2: '#e6962b', claroRgb: '255, 176, 77', medioRgb: '200, 122, 27' },
-  // Blanco: acentos blancos y bordes gris claro, sobre fondo oscuro (el unico tema que cambia el fondo).
-  { nombre: 'Blanco', claro: '#ffffff', medio: '#d9d9d9', medio2: '#f0f0f0', claroRgb: '255, 255, 255', medioRgb: '217, 217, 217', fondo: '#0b0b12' },
-  // Negro: bordes y sombras negros sobre fondo blanco. Los paneles se oscurecen para que su texto claro se lea,
-  // y el texto que queda fuera de ellos (citas, titular) pasa a negro.
   {
-    nombre: 'Negro',
-    claro: '#e6e6e6',
-    medio: '#000000',
-    medio2: '#1a1a1a',
-    claroRgb: '230, 230, 230',
-    medioRgb: '0, 0, 0',
-    fondo: '#ffffff',
-    panel: 'rgba(10, 10, 20, 0.92)',
-    textoExt: '#111111',
-    acentoExt: '#000000',
+    nombre: 'Verde',
+    claro: '#00ff41',
+    medio: '#008000',
+    medio2: '#00b300',
+    claroRgb: '0, 255, 65',
+    medioRgb: '0, 128, 0',
+    comp: '#ff9f1a',
+    compRgb: '255, 159, 26',
+    compTexto: '#00001f',
   },
+  crearTema('Verde v2', '#00ff66', '#ff0099', '#061510'),
+  crearTema('Cian', '#00e5ff', '#ff6a00', '#06141e'),
+  crearTema('Magenta', '#ff00cc', '#00ff33', '#190b20'),
+  crearTema('Naranja', '#ff9e00', '#0061ff', '#191109'),
+  crearTema('Blanco', '#ffffff', '#94a3b8', '#0b0b12'),
+  // Negro: bordes, sombras y texto exterior en #111111 sobre fondo claro. Los paneles se oscurecen, asi que
+  // los acentos de dentro (claro) pasan a casi blanco para leerse.
+  crearTema('Negro', '#111111', '#777777', '#f5f5f5', {
+    claro: '#f5f5f5',
+    claroRgb: '245, 245, 245',
+    medio: '#111111',
+    medioRgb: '17, 17, 17',
+    medio2: '#2a2a2a',
+    panel: 'rgba(17, 17, 17, 0.94)',
+    textoExt: '#111111',
+    acentoExt: '#111111',
+  }),
 ];
 
 const CLAVE = 'tema-anterior';
@@ -99,6 +163,9 @@ export class Tema {
     s.setProperty('--c-medio2', t.medio2);
     s.setProperty('--c-claro-rgb', t.claroRgb);
     s.setProperty('--c-medio-rgb', t.medioRgb);
+    s.setProperty('--texto-naranja', t.comp);
+    s.setProperty('--comp-rgb', t.compRgb);
+    s.setProperty('--comp-texto', t.compTexto);
     s.setProperty('--bg-color', t.fondo ?? FONDO_POR_DEFECTO);
     s.setProperty('--panel-bg', t.panel ?? PANEL_POR_DEFECTO);
     s.setProperty('--texto-ext', t.textoExt ?? 'var(--texto-base)');

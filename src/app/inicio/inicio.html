@@ -1,5 +1,14 @@
 <div class="viewport">
-  <header #titulo class="title" [class.compact]="scroll.stage() >= 1">
+  <header
+    #titulo
+    class="title"
+    [class.compact]="scroll.stage() >= 1"
+    [attr.role]="scroll.stage() >= 1 ? 'button' : null"
+    [attr.tabindex]="scroll.stage() >= 1 ? 0 : null"
+    [attr.aria-label]="scroll.stage() >= 1 ? 'Volver al inicio' : null"
+    (click)="irAInicio()"
+    (keydown.enter)="irAInicio()"
+  >
     <h1 #nombre class="name" [class.glitching]="animando()" [attr.aria-label]="nombreCompleto">
       @for (l of letras(); track $index) {
         <span class="letra" [class.matrix]="!l.ok" [style.width.px]="anchos()[$index] ?? null" aria-hidden="true">{{

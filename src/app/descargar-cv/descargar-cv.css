@@ -29,7 +29,7 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #00001f;
+  color: var(--comp-texto, #00001f);
   background: none;
   border: 0;
   cursor: pointer;
@@ -73,8 +73,8 @@
   right: 0;
   width: 200px;
   height: 100%;
-  background: #ff9f1a;
-  box-shadow: 0 0 12px rgba(255, 140, 0, 0.5);
+  background: var(--texto-naranja);
+  box-shadow: 0 0 12px rgba(var(--comp-rgb, 255, 140, 0), 0.5);
   transform-origin: right center;
   transform: scaleX(1);
   will-change: transform;
@@ -94,7 +94,7 @@
 
 .descargar:hover .fondo,
 .descargar:focus-visible .fondo {
-  background: #ffb347;
+  background: color-mix(in srgb, var(--texto-naranja) 80%, #fff);
 }
 
 .descargar:focus-visible {

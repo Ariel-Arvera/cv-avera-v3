@@ -32,6 +32,8 @@
 }
 
 .title.compact {
+  pointer-events: auto;
+  cursor: pointer;
   text-align: left;
   transform: translate(56px, 24px) scale(var(--escala-compacta, 0.5));
 }

@@ -64,16 +64,16 @@
 /* Fila principal: naranja (mismo tono que el ultimo punto del indice). */
 .boton.principal {
   font-weight: 700;
-  color: #00001f;
-  background: #ff9f1a;
-  border-color: #ff9f1a;
-  box-shadow: 0 0 12px rgba(255, 140, 0, 0.5);
+  color: var(--comp-texto, #00001f);
+  background: var(--texto-naranja);
+  border-color: var(--texto-naranja);
+  box-shadow: 0 0 12px rgba(var(--comp-rgb, 255, 140, 0), 0.5);
 }
 
 .boton.principal:hover,
 .boton.principal:focus-visible {
-  background: #ffb347;
-  border-color: #ffb347;
+  background: color-mix(in srgb, var(--texto-naranja) 80%, #fff);
+  border-color: color-mix(in srgb, var(--texto-naranja) 80%, #fff);
 }
 
 /* Iconos: solo transform/opacity, se animan mientras la botonera esta visible. */

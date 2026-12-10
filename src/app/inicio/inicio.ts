@@ -112,6 +112,13 @@ export class Inicio implements AfterViewInit, OnDestroy {
     el.style.setProperty('--escala-compacta', String(alto / el.offsetHeight));
   }
 
+  /** Con el titulo ya en la esquina, pulsarlo lleva a la pantalla de inicio. */
+  protected irAInicio(): void {
+    if (this.scroll.stage() >= 1) {
+      this.scroll.goTo(0);
+    }
+  }
+
   /** Escala aplicada al titulo (1 centrado, 0.5 en la esquina) para medir en px de diseño. */
   private escala(): number {
     const el = this.titulo().nativeElement;

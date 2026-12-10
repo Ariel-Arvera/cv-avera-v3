@@ -60,7 +60,6 @@ h2 {
   grid-template-columns: 190px minmax(0, 1fr);
   gap: 8px 24px;
   padding: 14px 0;
-  border-top: 1px solid rgba(var(--c-medio-rgb), 0.45);
 }
 
 .contexto p {

@@ -385,7 +385,7 @@ app-foto-perfil .foto { animation: glitch-sombra 12s steps(1, end) -3.5s infinit
 
   /* Perfil: texto y titular mas compactos; botonera en 2 columnas. */
   .titular {
-    font-size: 0.8rem !important;
+    font-size: 0.925rem !important;
     line-height: 1.35 !important;
   }
 

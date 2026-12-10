@@ -63,7 +63,7 @@ p:last-child {
   margin-bottom: 12px; /* TITULAR_SEPARACION en resumen-perfil.ts */
   color: var(--acento-ext);
   font-family: system-ui, sans-serif;
-  font-size: 1rem;
+  font-size: 1.3125rem;
   font-weight: 600;
   letter-spacing: 0.06em;
   line-height: 1.4;

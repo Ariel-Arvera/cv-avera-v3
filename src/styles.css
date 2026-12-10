@@ -10,6 +10,11 @@
   --texto-cian: var(--c-claro);
   --sombra-solida: 8px 8px 0 var(--c-medio); /* sombra solida del color del borde, desplazada abajo a la derecha */
   --brillo-cian: 0 0 6px rgba(var(--c-claro-rgb), 0.55);
+  /* Brillo intenso solo para los titulos de los paneles (h2). */
+  --brillo-titulo:
+    0 0 4px rgba(var(--c-claro-rgb), 0.9),
+    0 0 10px rgba(var(--c-claro-rgb), 0.75),
+    0 0 22px rgba(var(--c-claro-rgb), 0.5);
   --texto-base: #f4f6ff;
   /* Fondo de los paneles y colores de texto fuera de paneles; el tema Negro los cambia (fondo blanco). */
   --panel-bg: rgba(0, 0, 40, 0.55);
@@ -245,6 +250,19 @@ app-foto-perfil .foto { animation: glitch-sombra 12s steps(1, end) -3.5s infinit
   98.5% {
     box-shadow: 0 0 16px rgba(var(--c-medio-rgb), 0.5), 8px 8px 0 var(--c-medio);
   }
+}
+
+/* Titulos de los paneles con mas brillo. */
+.resumen h2,
+.competencias h2,
+.experiencia h2,
+.formacion h2,
+.contactos h2,
+.mas-sobre-mi h2,
+.titular,
+.title .name,
+.title .role {
+  text-shadow: var(--brillo-titulo) !important;
 }
 
 /* Referencia de posicion para el microtexto HUD de los paneles. */

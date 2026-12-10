@@ -1,0 +1,24 @@
+<section class="contactos" [class.visible]="scroll.stage() >= 5">
+  <app-copiar-datos [texto]="markdown" />
+  <h2>CONTACTOS</h2>
+  <dl>
+    @for (c of contactos; track c.etiqueta) {
+      <dt>
+        <span class="icono" [style.--icono]="'url(icons/' + c.icono + '.svg)'" aria-hidden="true"></span>
+        {{ c.etiqueta }}
+      </dt>
+      <dd>
+        @if (c.href) {
+          <a
+            [href]="c.href"
+            [attr.target]="c.externo ? '_blank' : null"
+            [attr.rel]="c.externo ? 'noopener noreferrer' : null"
+            >{{ c.valor }}</a
+          >
+        } @else {
+          <span class="pendiente">{{ c.valor }}</span>
+        }
+      </dd>
+    }
+  </dl>
+</section>

@@ -1,0 +1,11 @@
+<aside
+  class="citas"
+  [class.activo]="scroll.stage() === 0"
+  [style.--alto-inicio.px]="layout.inicioHeight()"
+  aria-live="off"
+>
+  <blockquote class="cita" [class.glitching]="glitch()">
+    <p class="texto">&laquo;{{ actual().text }}&raquo;</p>
+    <footer class="autor">&mdash; {{ actual().author }}</footer>
+  </blockquote>
+</aside>

@@ -1,0 +1,22 @@
+:host {
+  display: block;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+label {
+  font-size: 14px;
+}
+
+input[type='color'] {
+  width: 48px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid #fff;
+  background: none;
+  cursor: pointer;
+}

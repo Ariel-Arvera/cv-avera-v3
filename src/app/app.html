@@ -1,0 +1,22 @@
+<div class="scroll-space"></div>
+<app-inicio />
+<app-citas />
+<app-foto-perfil />
+<app-descargar-cv />
+<app-indice />
+<div class="stage" [class.con-foto]="scroll.stage() === 1">
+  <div class="paso-perfil">
+    <app-resumen-perfil />
+    <app-botonera />
+  </div>
+  <app-competencias-tecnicas />
+  <app-experiencia-profesional />
+  <app-formacion-academica />
+  <div class="paso-contactos">
+    <app-contactos />
+    <app-disponibilidad />
+    <app-mas-sobre-mi />
+  </div>
+</div>
+<app-selector-tema />
+<app-aviso-bloqueo />

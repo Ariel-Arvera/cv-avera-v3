@@ -1,0 +1,169 @@
+:host {
+  display: contents;
+}
+
+/* Mismo contenedor de referencia que la foto de perfil (margenes de los paneles). */
+.contenedor {
+  position: fixed;
+  z-index: 1;
+  top: 0;
+  left: 56px;
+  right: 24px;
+  height: 0;
+  container-type: inline-size;
+  pointer-events: none;
+}
+
+/* Caja del boton: transparente. Todo lo que se anima (posicion, tamaño del fondo, texto)
+   usa solo transform/opacity, para que corra en la GPU sin recalcular el diseño. */
+.descargar {
+  position: absolute;
+  top: 0;
+  right: 0;
+  box-sizing: border-box;
+  width: 200px;
+  height: 40px;
+  padding: 0;
+  font-family: system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #00001f;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform-origin: top right;
+  transform: translate(0, calc(180px + var(--h, 276px) + 16px + 16px));
+  transition:
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease; /* salida rapida */
+}
+
+/* Debajo de la foto, junto al perfil profesional */
+.descargar.lateral {
+  opacity: 1;
+  transition:
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.8s ease 0.25s;
+  pointer-events: auto;
+  transform: translate(0, calc(180px + var(--h, 276px) + 16px));
+}
+
+/* Al lado de la foto reducida (80px + 12px de separacion), alineado con su base */
+.descargar.esquina {
+  opacity: 1;
+  transition:
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.8s ease 0.25s;
+  pointer-events: auto;
+  width: 40px;
+  transform: translate(
+    calc(-1 * max(0px, 100cqw - 1000px) - 92px),
+    calc(24px + var(--h, 276px) * 0.4 - 40px)
+  );
+}
+
+/* Fondo naranja: siempre mide 200x40 y se encoge/estira con scaleX (borde derecho fijo). */
+.fondo {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 200px;
+  height: 100%;
+  background: #ff9f1a;
+  box-shadow: 0 0 12px rgba(255, 140, 0, 0.5);
+  transform-origin: right center;
+  transform: scaleX(1);
+  will-change: transform;
+  transition:
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease;
+}
+
+.descargar.esquina .fondo {
+  transform: scaleX(0.2); /* 40px */
+}
+
+.descargar.esquina:hover .fondo,
+.descargar.esquina:focus-visible .fondo {
+  transform: scaleX(0.75); /* 150px */
+}
+
+.descargar:hover .fondo,
+.descargar:focus-visible .fondo {
+  background: #ffb347;
+}
+
+.descargar:focus-visible {
+  outline: none;
+}
+
+/* Contenido: no captura el raton, para que el hover lo decida el fondo. */
+.contenido {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 200px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.descargar.esquina .contenido {
+  flex-direction: row-reverse;
+  justify-content: flex-start;
+  padding-right: 11px; /* icono (18px) centrado en los 40px */
+}
+
+.fondo {
+  pointer-events: auto;
+}
+
+.texto {
+  transition: opacity 0.2s ease;
+}
+
+.descargar.esquina .texto {
+  display: none;
+}
+
+.corto {
+  display: none;
+}
+
+.descargar.esquina .corto {
+  display: inline;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.descargar.esquina:hover .corto,
+.descargar.esquina:focus-visible .corto {
+  opacity: 1;
+  transition-delay: 0.15s;
+}
+
+.icono {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  overflow: visible;
+}
+
+.icono .flecha {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bajar 1.6s ease-in-out infinite;
+}
+
+@keyframes bajar {
+  0%, 100% { transform: translateY(-2px); }
+  50% { transform: translateY(2px); }
+}

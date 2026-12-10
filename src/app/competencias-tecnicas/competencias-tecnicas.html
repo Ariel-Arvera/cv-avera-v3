@@ -1,0 +1,16 @@
+<section class="competencias" [class.visible]="scroll.stage() === 2" [class.pasado]="scroll.stage() > 2">
+  <h2>COMPETENCIAS TÉCNICAS</h2>
+  @for (grupo of grupos; track grupo.nombre) {
+    <div class="grupo">
+      <h3>{{ grupo.nombre }}</h3>
+      <ul>
+        @for (item of grupo.items; track item.nombre) {
+          <li>
+            <span class="icono" [style.--icono]="'url(icons/' + item.icono + '.svg)'" aria-hidden="true"></span>
+            {{ item.nombre }}
+          </li>
+        }
+      </ul>
+    </div>
+  }
+</section>

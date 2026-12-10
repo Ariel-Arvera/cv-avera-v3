@@ -1,0 +1,139 @@
+:host {
+  display: block;
+}
+
+.experiencia {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-height: calc(100vh - 204px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 20px 24px;
+  color: var(--texto-base);
+  font-family: system-ui, sans-serif;
+  background: rgba(0, 0, 40, 0.55);
+  border: 1px solid var(--c-medio);
+  box-shadow:
+    0 0 16px rgba(var(--c-medio-rgb), 0.5),
+    var(--sombra-solida);
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+  transition:
+    opacity 0.45s ease,
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.experiencia.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+  transition:
+    opacity 0.8s ease 0.25s,
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+}
+
+/* Ventana fija: sin barra de scroll. El contenido sube con el scroll de la pagina. */
+.vista {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.contenido {
+  will-change: transform;
+}
+
+h2 {
+  color: var(--texto-cian);
+  text-shadow: var(--brillo-cian);
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+  letter-spacing: 0.15em;
+}
+
+/* Cada puesto es una fila: periodo y empresa a la izquierda, detalle a la derecha. */
+.puesto {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 8px 24px;
+  padding: 14px 0;
+  border-top: 1px solid rgba(var(--c-medio-rgb), 0.45);
+}
+
+.contexto p {
+  margin: 0;
+}
+
+/* Nombre de la empresa en naranja (mismo color que el ultimo punto del indice). */
+.empresa {
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--texto-naranja);
+}
+
+.sector,
+.pais {
+  font-size: 0.8rem;
+  line-height: 1.4;
+  opacity: 0.95;
+}
+
+.periodo {
+  margin-top: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--texto-cian);
+  text-shadow: var(--brillo-cian);
+  white-space: nowrap;
+}
+
+h3 {
+  color: var(--texto-cian);
+  text-shadow: var(--brillo-cian);
+  margin: 0 0 8px;
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+}
+
+ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+li + li {
+  margin-top: 2px;
+}
+
+/* Logros: bloque destacado al final de cada puesto. */
+.logros {
+  margin-top: 10px;
+  padding: 8px 12px;
+  background: rgba(var(--c-medio-rgb), 0.15);
+  border-left: 3px solid var(--c-medio2);
+}
+
+h4 {
+  margin: 0 0 4px;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--texto-cian);
+  text-shadow: var(--brillo-cian);
+}
+
+@media (max-width: 700px) {
+  .puesto {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Ya pasó: sale hacia arriba */
+.experiencia.pasado {
+  transform: translateY(-16px);
+}

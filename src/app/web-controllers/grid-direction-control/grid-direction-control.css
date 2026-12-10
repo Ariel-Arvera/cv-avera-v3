@@ -1,0 +1,34 @@
+:host {
+  display: block;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.label {
+  font-size: 14px;
+}
+
+.pad {
+  display: grid;
+  grid-template-columns: repeat(3, 48px);
+  grid-template-rows: repeat(3, 48px);
+  gap: 6px;
+  justify-content: center;
+}
+
+.pad button {
+  border: 1px solid var(--c-medio);
+  border-radius: 8px;
+  background: #000030;
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.pad button.active {
+  background: var(--c-medio);
+}

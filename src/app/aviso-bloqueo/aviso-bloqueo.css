@@ -1,0 +1,85 @@
+:host {
+  display: contents;
+}
+
+/* Centrado en pantalla, por encima de todo. Rojo/magenta; el glitch (temblor) afecta al componente entero, no a las letras. */
+.aviso {
+  position: fixed;
+  z-index: 1000;
+  top: 50%;
+  left: 50%;
+  box-sizing: border-box;
+  width: min(560px, calc(100vw - 48px));
+  padding: 24px 32px;
+  text-align: center;
+  color: #ff2d78;
+  font-family: system-ui, sans-serif;
+  background: rgba(40, 0, 20, 0.92);
+  border: 2px solid #ff2d78;
+  box-shadow:
+    0 0 24px rgba(255, 45, 120, 0.7),
+    8px 8px 0 #b3003c;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.96);
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
+}
+
+.aviso.visible {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  animation: glitch-aviso 0.9s steps(1, end) infinite;
+}
+
+.mensaje {
+  position: relative;
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  text-shadow: 0 0 8px rgba(255, 45, 120, 0.8);
+}
+
+@keyframes glitch-aviso {
+  0% { transform: translate(-50%, -50%) translate(0, 0); }
+  20% { transform: translate(-50%, -50%) translate(-5px, 1px); }
+  40% { transform: translate(-50%, -50%) translate(4px, -2px); }
+  60% { transform: translate(-50%, -50%) translate(0, 0); }
+  75% { transform: translate(-50%, -50%) translate(-3px, 0); }
+  90% { transform: translate(-50%, -50%) translate(2px, 1px); }
+}
+
+
+/* Calaveras pixeladas repartidas al azar por toda la pantalla, detras del aviso. */
+.calaveras {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.calaveras.visible {
+  opacity: 1;
+}
+
+.calavera {
+  position: absolute;
+  height: auto;
+  color: #ff2d78;
+  opacity: var(--opacidad, 0.7);
+  filter: drop-shadow(0 0 6px rgba(255, 45, 120, 0.8));
+  animation: parpadeo-calavera 0.9s steps(1, end) infinite;
+}
+
+@keyframes parpadeo-calavera {
+  0%, 100% { opacity: var(--opacidad, 0.7); }
+  30% { opacity: 0.15; }
+  45% { opacity: var(--opacidad, 0.7); }
+  70% { opacity: 0.3; }
+}

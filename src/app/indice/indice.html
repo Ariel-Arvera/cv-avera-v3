@@ -1,0 +1,16 @@
+<nav class="indice" aria-label="Índice" [style.--visibles]="scroll.stage()">
+  @for (e of entradas; track e.paso) {
+    <button
+      type="button"
+      class="punto"
+      [class.visible]="scroll.stage() >= e.paso"
+      [class.activo]="scroll.stage() === e.paso"
+      [class.final]="$last"
+      [attr.aria-label]="e.nombre"
+      [attr.aria-current]="scroll.stage() === e.paso ? 'true' : null"
+      (click)="scroll.goTo(e.paso)"
+    >
+      <span class="tooltip" role="tooltip">{{ e.nombre }}</span>
+    </button>
+  }
+</nav>

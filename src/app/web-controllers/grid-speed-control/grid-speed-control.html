@@ -1,0 +1,4 @@
+<div class="field">
+  <label for="grid-speed">Velocidad: {{ settings.speed() }}x</label>
+  <input id="grid-speed" type="range" min="0" max="5" step="0.25" [value]="settings.speed()" (input)="onInput($event)" />
+</div>

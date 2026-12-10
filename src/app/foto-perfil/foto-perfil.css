@@ -1,0 +1,64 @@
+:host {
+  display: contents;
+}
+
+/* Mismos márgenes laterales que el contenedor de paneles (.stage en app.css).
+   Es el contenedor de referencia para cqw (ancho disponible). */
+.contenedor {
+  position: fixed;
+  z-index: 1;
+  top: 0;
+  left: 56px;
+  right: 24px;
+  height: 0;
+  container-type: inline-size;
+  pointer-events: none;
+}
+
+/* Tamaño base = el del lateral (200px x alto del perfil). Los cambios de posición y
+   tamaño se hacen solo con transform (GPU), sin recalcular el diseño. */
+.foto {
+  position: absolute;
+  box-sizing: border-box;
+  top: 0;
+  right: 0;
+  width: 200px;
+  overflow: hidden;
+  line-height: 0;
+  background: rgba(0, 0, 40, 0.55);
+  border: 1px solid var(--c-medio);
+  box-shadow:
+    0 0 16px rgba(var(--c-medio-rgb), 0.5),
+    var(--sombra-solida);
+  opacity: 0;
+  transform-origin: top right;
+  transform: translate(0, 180px) scale(1);
+  transition:
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease; /* salida rapida: no se queda sobre el titulo al volver a inicio */
+}
+
+/* Junto al perfil profesional */
+.foto.lateral {
+  opacity: 1;
+  transition:
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.8s ease 0.25s;
+}
+
+/* Arriba, a la altura de "inicio", reducida y alineada al borde derecho de los paneles (máx. 960px) */
+.foto.esquina {
+  opacity: 1;
+  transition:
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.8s ease 0.25s;
+  transform: translate(calc(-1 * max(0px, 100cqw - 1000px)), 24px) scale(0.4);
+}
+
+img {
+  display: block;
+  object-position: center 15%; /* mantiene la cara visible al recortar */
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

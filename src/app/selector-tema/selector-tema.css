@@ -1,0 +1,65 @@
+:host {
+  display: contents;
+}
+
+/* Centrado en la parte superior; la capa del escenario y el titulo quedan debajo/izquierda. */
+.selector {
+  position: fixed;
+  z-index: 20;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  font-family: system-ui, sans-serif;
+  color: var(--c-claro);
+  background: rgba(0, 0, 40, 0.8);
+  border: 1px solid var(--c-medio);
+  box-shadow: 0 0 10px rgba(var(--c-medio-rgb), 0.5);
+}
+
+.nombre {
+  min-width: 72px;
+  text-align: center;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+button svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 3px rgba(var(--c-claro-rgb), 0.7));
+}
+
+button:hover:first-of-type {
+  transform: translateX(-3px);
+}
+
+button:hover:last-of-type {
+  transform: translateX(3px);
+}
+
+button:focus-visible {
+  outline: 1px solid var(--c-claro);
+}

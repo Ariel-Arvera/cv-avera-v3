@@ -1,0 +1,20 @@
+<div class="calaveras" [class.visible]="proteccion.aviso()" aria-hidden="true">
+  @for (c of calaveras(); track c.id) {
+    <svg
+      class="calavera"
+      [style.left.%]="c.x"
+      [style.top.%]="c.y"
+      [style.width.px]="c.tam"
+      [style.transform]="'rotate(' + c.giro + 'deg)'"
+      [style.--opacidad]="c.opacidad"
+      [style.animation-delay.s]="c.retraso"
+      [attr.viewBox]="'0 0 10 ' + c.alto"
+      shape-rendering="crispEdges"
+    >
+      <path [attr.d]="c.d" fill="currentColor" />
+    </svg>
+  }
+</div>
+<div class="aviso" [class.visible]="proteccion.aviso()" role="alert" [attr.aria-hidden]="!proteccion.aviso()">
+  <p class="mensaje">{{ mensaje }}</p>
+</div>

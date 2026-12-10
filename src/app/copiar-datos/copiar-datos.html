@@ -1,0 +1,14 @@
+<button type="button" class="copiar" [class.ok]="estado() === 'copiado'" (click)="copiar()">
+  @switch (estado()) {
+    @case ('copiado') {
+      Copiado
+    }
+    @case ('error') {
+      No se pudo copiar
+    }
+    @default {
+      Copiar datos
+    }
+  }
+</button>
+<span class="sr-only" aria-live="polite">{{ estado() === 'copiado' ? 'Datos copiados' : '' }}</span>

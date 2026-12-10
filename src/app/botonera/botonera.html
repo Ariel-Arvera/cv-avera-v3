@@ -1,0 +1,47 @@
+<nav
+  class="botonera"
+  [class.visible]="scroll.stage() === 1"
+  [class.pasado]="scroll.stage() > 1"
+  aria-label="Accesos rápidos"
+>
+  <div class="fila">
+    <button type="button" class="boton principal" (click)="scroll.goTo(contactos.paso)">
+      @switch (contactos.icono) {
+        @case ('contactos') {
+          <svg class="icono i-contactos" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path class="solapa" d="M3 7l9 6 9-6"/></svg>
+        }
+        @case ('competencias') {
+          <svg class="icono i-competencias" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="izq" d="M8 7l-5 5 5 5"/><path class="der" d="M16 7l5 5-5 5"/><path d="M14 5l-4 14"/></svg>
+        }
+        @case ('experiencia') {
+          <svg class="icono i-experiencia" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><g class="asa"><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></g><path d="M3 13h18"/></svg>
+        }
+        @case ('formacion') {
+          <svg class="icono i-formacion" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g class="birrete"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/></g></svg>
+        }
+      }
+      {{ contactos.nombre }}
+    </button>
+  </div>
+  <div class="fila">
+    @for (s of secciones; track s.paso) {
+      <button type="button" class="boton" (click)="scroll.goTo(s.paso)">
+    @switch (s.icono) {
+      @case ('contactos') {
+        <svg class="icono i-contactos" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path class="solapa" d="M3 7l9 6 9-6"/></svg>
+      }
+      @case ('competencias') {
+        <svg class="icono i-competencias" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="izq" d="M8 7l-5 5 5 5"/><path class="der" d="M16 7l5 5-5 5"/><path d="M14 5l-4 14"/></svg>
+      }
+      @case ('experiencia') {
+        <svg class="icono i-experiencia" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><g class="asa"><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></g><path d="M3 13h18"/></svg>
+      }
+      @case ('formacion') {
+        <svg class="icono i-formacion" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g class="birrete"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/></g></svg>
+      }
+    }
+        {{ s.nombre }}
+      </button>
+    }
+  </div>
+</nav>

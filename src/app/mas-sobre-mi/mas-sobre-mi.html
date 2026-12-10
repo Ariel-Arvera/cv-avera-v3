@@ -1,0 +1,40 @@
+<section class="mas-sobre-mi" [class.visible]="scroll.stage() >= 5">
+  <h2>MÁS SOBRE MÍ: <span>en mis ratos libres...</span></h2>
+  <ul>
+    @for (a of aficiones; track a.icono) {
+      <li>
+        <svg
+          class="icono"
+          [class]="'icono ' + a.icono"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          @switch (a.icono) {
+            @case ('joystick') {
+              <rect x="3" y="14" width="18" height="6" rx="2" />
+              <g class="palanca"><path d="M12 14V7" /><circle cx="12" cy="5" r="2" /></g>
+              <path d="M7 17h2M16 17h.01M18 17h.01" />
+            }
+            @case ('cocina') {
+              <g class="vapor"><path d="M9 3c-1 1.5 1 2.5 0 4M13 3c-1 1.5 1 2.5 0 4M17 3c-1 1.5 1 2.5 0 4" /></g>
+              <path d="M4 11h16v3a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6z" />
+              <path d="M20 12h2M2 12h2" />
+            }
+            @case ('musica') {
+              <g class="nota"><path d="M9 18V5l11-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="17" cy="16" r="3" /></g>
+            }
+            @case ('arte') {
+              <g class="pincel"><path d="M3 21c3 0 5-1 5-4l9-9-3-3-9 9c-1 1-2 4-2 7z" /><path d="M14 6l3 3M16 4l3-1-1 3" /></g>
+            }
+          }
+        </svg>
+        <span class="texto">{{ a.texto }}</span>
+      </li>
+    }
+  </ul>
+</section>

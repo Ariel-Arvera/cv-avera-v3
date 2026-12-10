@@ -1,0 +1,45 @@
+.scroll-space {
+  height: calc(100vh + var(--scroll-total, 1500px));
+}
+
+.stage {
+  position: fixed;
+  top: 180px;
+  left: 96px;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, min(960px, 100%));
+  align-items: start;
+  pointer-events: none;
+}
+
+/* Perfil profesional y su botonera van apilados, uno debajo del otro. */
+.paso-perfil,
+.paso-contactos {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* "Mas sobre mi" baja hasta el borde inferior de la pantalla (nivel del pie). */
+.paso-contactos app-mas-sobre-mi {
+  margin-top: auto;
+}
+
+/* Los componentes de cada paso comparten la misma celda: uno reemplaza al otro. */
+.stage > * {
+  grid-area: 1 / 1;
+}
+
+/* Deja espacio a la foto de perfil mientras se muestra junto al perfil profesional.
+   Sin transición: animar el ancho obligaba a recalcular el texto en cada frame. */
+.stage.con-foto {
+  right: 248px;
+}
+
+/* El paso de contactos ocupa toda la altura: "Mas sobre mi" queda pegado al borde inferior. */
+.paso-contactos {
+  align-self: stretch;
+}

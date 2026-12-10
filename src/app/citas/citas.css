@@ -1,0 +1,105 @@
+:host {
+  display: contents;
+}
+
+/* Centrada bajo el titulo de inicio (que esta centrado en la pantalla). Solo se ve en inicio. */
+.citas {
+  position: fixed;
+  z-index: 1;
+  left: 50%;
+  top: calc(50% + var(--alto-inicio, 180px) / 2 + 28px);
+  width: min(640px, calc(100vw - 48px));
+  margin-left: calc(min(640px, calc(100vw - 48px)) / -2);
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.citas.activo {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.8s ease 0.25s,
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+}
+
+.cita {
+  margin: 0;
+  font-family: 'Consolas', 'Courier New', monospace;
+}
+
+/* Transicion entre citas: glitch (desplazamientos, separacion rojo/cian y franjas recortadas). */
+.cita.glitching {
+  animation: glitch-cita 0.6s steps(1, end);
+}
+
+@keyframes glitch-cita {
+  0% {
+    transform: translate(-4px, 0) skewX(-6deg);
+    text-shadow: 4px 0 #ff3b6b, -4px 0 #00e5ff;
+    clip-path: inset(0 0 55% 0);
+  }
+  12% {
+    transform: translate(5px, 1px);
+    text-shadow: -4px 0 #ff3b6b, 4px 0 #00e5ff;
+    clip-path: inset(40% 0 10% 0);
+  }
+  25% {
+    transform: translate(-3px, -1px) skewX(5deg);
+    text-shadow: 3px 0 #ff3b6b, -3px 0 #00e5ff;
+    clip-path: inset(5% 0 60% 0);
+    opacity: 0.6;
+  }
+  38% {
+    transform: translate(4px, 0);
+    text-shadow: -5px 0 #ff3b6b, 5px 0 #00e5ff;
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+  50% {
+    transform: translate(-5px, 1px) skewX(-4deg);
+    text-shadow: 5px 0 #ff3b6b, -5px 0 #00e5ff;
+    clip-path: inset(55% 0 0 0);
+  }
+  63% {
+    transform: translate(3px, 0);
+    text-shadow: -3px 0 #ff3b6b, 3px 0 #00e5ff;
+    clip-path: inset(15% 0 35% 0);
+    opacity: 0.7;
+  }
+  78% {
+    transform: translate(-2px, 0) skewX(3deg);
+    text-shadow: 2px 0 #ff3b6b, -2px 0 #00e5ff;
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+  90% {
+    transform: translate(1px, 0);
+    text-shadow: -1px 0 #ff3b6b, 1px 0 #00e5ff;
+  }
+  100% {
+    transform: none;
+    text-shadow: none;
+    clip-path: none;
+    opacity: 1;
+  }
+}
+
+.texto {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--texto-base);
+}
+
+.autor {
+  margin-top: 10px;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  color: var(--texto-cian);
+  text-shadow: var(--brillo-cian);
+}

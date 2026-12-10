@@ -1,0 +1,14 @@
+<div class="field">
+  <span class="label">Direccion</span>
+  <div class="pad" role="group" aria-label="Direccion de movimiento">
+    <button type="button" [class.active]="settings.direction() === 'up-left'" (click)="set('up-left')" aria-label="Arriba izquierda">&#8598;</button>
+    <button type="button" [class.active]="settings.direction() === 'up'" (click)="set('up')" aria-label="Arriba">&#8593;</button>
+    <button type="button" [class.active]="settings.direction() === 'up-right'" (click)="set('up-right')" aria-label="Arriba derecha">&#8599;</button>
+    <button type="button" [class.active]="settings.direction() === 'left'" (click)="set('left')" aria-label="Izquierda">&#8592;</button>
+    <span class="pad-center"></span>
+    <button type="button" [class.active]="settings.direction() === 'right'" (click)="set('right')" aria-label="Derecha">&#8594;</button>
+    <button type="button" [class.active]="settings.direction() === 'down-left'" (click)="set('down-left')" aria-label="Abajo izquierda">&#8601;</button>
+    <button type="button" [class.active]="settings.direction() === 'down'" (click)="set('down')" aria-label="Abajo">&#8595;</button>
+    <button type="button" [class.active]="settings.direction() === 'down-right'" (click)="set('down-right')" aria-label="Abajo derecha">&#8600;</button>
+  </div>
+</div>

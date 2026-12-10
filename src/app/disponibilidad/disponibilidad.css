@@ -1,0 +1,114 @@
+:host {
+  display: block;
+}
+
+.disponibilidad {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 14px 24px;
+  color: var(--texto-base);
+  font-family: system-ui, sans-serif;
+  background: rgba(0, 0, 40, 0.55);
+  border: 1px solid var(--c-medio);
+  box-shadow:
+    0 0 16px rgba(var(--c-medio-rgb), 0.5),
+    var(--sombra-solida);
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+  transition:
+    opacity 0.45s ease,
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.disponibilidad.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+  transition:
+    opacity 0.8s ease 0.45s,
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.45s;
+}
+
+/* Foto de perfil 1:1 */
+.foto {
+  flex: none;
+  width: 72px;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  image-rendering: pixelated; /* conserva el pixel art nitido */
+  background: rgba(0, 0, 40, 0.55);
+  border: 1px solid var(--c-medio);
+  box-shadow: 0 0 10px rgba(var(--c-medio-rgb), 0.5);
+}
+
+.mensaje {
+  flex: 1;
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.4;
+}
+
+.mensaje strong {
+  display: block;
+  color: var(--texto-cian);
+  text-shadow: var(--brillo-cian);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.contacto {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+  padding: 10px 16px;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--texto-base);
+  text-decoration: none;
+  border: 1px solid var(--c-medio);
+  background: rgba(0, 0, 40, 0.55);
+  transition: background-color 0.2s ease;
+}
+
+.contacto:hover,
+.contacto:focus-visible {
+  background: rgba(var(--c-medio-rgb), 0.45);
+  outline: none;
+}
+
+/* Led cian: su brillo parpadea suavemente (solo opacity). */
+.led {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--c-claro);
+  box-shadow: 0 0 8px 2px rgba(var(--c-claro-rgb), 0.8);
+}
+
+.led::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid var(--c-claro);
+  opacity: 0;
+  animation: led-pulso 2s ease-out infinite;
+}
+
+@keyframes led-pulso {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.6);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.8);
+  }
+}

@@ -1,0 +1,40 @@
+<section
+  class="experiencia"
+  [class.visible]="scroll.stage() === 3"
+  [class.pasado]="scroll.stage() > 3"
+>
+  <app-copiar-datos [texto]="markdown" />
+  <h2>EXPERIENCIA PROFESIONAL</h2>
+  <div class="vista" #vista>
+    <div class="contenido" #contenido>
+      @for (puesto of puestos; track puesto.empresa) {
+        <article class="puesto">
+          <div class="contexto">
+            <p class="empresa">{{ puesto.empresa }}</p>
+            <p class="sector">{{ puesto.sector }}</p>
+            <p class="pais">{{ puesto.pais }}</p>
+            <p class="periodo">{{ puesto.periodo }}</p>
+          </div>
+          <div class="detalle">
+            <h3>{{ puesto.cargo }}</h3>
+            <ul class="tareas">
+              @for (tarea of puesto.tareas; track tarea) {
+                <li>{{ tarea }}</li>
+              }
+            </ul>
+            @if (puesto.logros) {
+              <div class="logros">
+                <h4>Logros destacados</h4>
+                <ul>
+                  @for (logro of puesto.logros; track logro) {
+                    <li>{{ logro }}</li>
+                  }
+                </ul>
+              </div>
+            }
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

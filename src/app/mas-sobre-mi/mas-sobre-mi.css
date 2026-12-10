@@ -1,0 +1,126 @@
+:host {
+  display: block;
+}
+
+.mas-sobre-mi {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 16px 24px 20px;
+  color: var(--texto-base);
+  font-family: system-ui, sans-serif;
+  background: rgba(0, 0, 40, 0.55);
+  border: 1px solid var(--c-medio);
+  box-shadow:
+    0 0 16px rgba(var(--c-medio-rgb), 0.5),
+    var(--sombra-solida);
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+  transition:
+    opacity 0.45s ease,
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mas-sobre-mi.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+  transition:
+    opacity 0.8s ease 0.65s,
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.65s;
+}
+
+h2 {
+  margin: 0 0 16px;
+  text-align: center;
+  font-size: 1.05rem;
+  letter-spacing: 0.15em;
+  color: var(--texto-cian);
+  text-shadow: var(--brillo-cian);
+}
+
+h2 span {
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  color: var(--texto-base);
+  text-shadow: none;
+}
+
+ul {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.icono {
+  width: 40px;
+  height: 40px;
+  overflow: visible;
+  color: var(--texto-cian);
+  filter: drop-shadow(0 0 4px rgba(var(--c-claro-rgb), 0.6));
+}
+
+.icono * {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.texto {
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+}
+
+/* Un movimiento propio por icono, solo transform (se pausa si el panel no se ve). */
+.joystick .palanca {
+  transform-origin: 50% 100%;
+  animation: palanca 2.4s ease-in-out infinite;
+}
+.cocina .vapor {
+  animation: vapor 2.2s ease-in-out infinite;
+}
+.musica .nota {
+  animation: nota 1.8s ease-in-out infinite;
+}
+.arte .pincel {
+  animation: pincel 2.6s ease-in-out infinite;
+}
+
+.mas-sobre-mi:not(.visible) .icono * {
+  animation-play-state: paused;
+}
+
+@keyframes palanca {
+  0%, 100% { transform: rotate(0); }
+  30% { transform: rotate(-14deg); }
+  70% { transform: rotate(14deg); }
+}
+@keyframes vapor {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+@keyframes nota {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-2px) rotate(-4deg); }
+}
+@keyframes pincel {
+  0%, 100% { transform: rotate(0); }
+  50% { transform: rotate(-8deg) translateY(-1px); }
+}
+
+@media (max-width: 640px) {
+  ul {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

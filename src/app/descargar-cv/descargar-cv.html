@@ -1,0 +1,19 @@
+<div class="contenedor">
+  <button
+    type="button"
+    class="descargar"
+    [class.lateral]="scroll.stage() === 1"
+    [class.esquina]="scroll.stage() >= 2"
+    [style.--h.px]="layout.resumenHeight()"
+    [attr.aria-label]="texto()"
+    [attr.title]="texto()"
+    (click)="descargar()"
+  >
+    <span class="fondo"></span>
+    <span class="contenido">
+      <svg class="icono i-descargar" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g class="flecha"><path d="M12 3v11"/><path d="M7 10l5 5 5-5"/></g><path d="M4 20h16"/></svg>
+      <span class="texto">{{ texto() }}</span>
+      <span class="corto">{{ estado() === 'no-disponible' ? 'No disponible' : 'Descargar CV' }}</span>
+    </span>
+  </button>
+</div>

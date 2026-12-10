@@ -1,0 +1,4 @@
+<div class="field">
+  <label for="grid-size">Tamano cuadricula: {{ settings.size() }}px</label>
+  <input id="grid-size" type="range" min="8" max="100" step="1" [value]="settings.size()" (input)="onInput($event)" />
+</div>

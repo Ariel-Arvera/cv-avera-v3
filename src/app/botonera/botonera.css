@@ -1,0 +1,128 @@
+:host {
+  display: block;
+}
+
+.botonera {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+  transition:
+    opacity 0.45s ease,
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.botonera.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+  transition:
+    opacity 0.8s ease 0.45s,
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.45s;
+}
+
+.botonera.pasado {
+  transform: translateY(-16px);
+}
+
+.fila {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  font-family: system-ui, sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #fff;
+  background: rgba(0, 0, 40, 0.55);
+  border: 1px solid var(--c-medio);
+  box-shadow: 0 0 10px rgba(var(--c-medio-rgb), 0.4);
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.boton:hover,
+.boton:focus-visible {
+  background: rgba(var(--c-medio-rgb), 0.45);
+  outline: none;
+}
+
+/* Fila principal: naranja (mismo tono que el ultimo punto del indice). */
+.boton.principal {
+  font-weight: 700;
+  color: #00001f;
+  background: #ff9f1a;
+  border-color: #ff9f1a;
+  box-shadow: 0 0 12px rgba(255, 140, 0, 0.5);
+}
+
+.boton.principal:hover,
+.boton.principal:focus-visible {
+  background: #ffb347;
+  border-color: #ffb347;
+}
+
+/* Iconos: solo transform/opacity, se animan mientras la botonera esta visible. */
+.icono {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  overflow: visible;
+}
+
+.icono * {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.botonera:not(.visible) .icono * {
+  animation-play-state: paused !important;
+}
+
+.i-contactos .solapa {
+  animation: solapa 2.4s ease-in-out infinite;
+}
+.i-competencias .izq {
+  animation: izq 2s ease-in-out infinite;
+}
+.i-competencias .der {
+  animation: der 2s ease-in-out infinite;
+}
+.i-experiencia .asa {
+  animation: asa 2.4s ease-in-out infinite;
+}
+.i-formacion .birrete {
+  animation: birrete 2.2s ease-in-out infinite;
+}
+
+@keyframes solapa {
+  0%, 60%, 100% { transform: translateY(0); }
+  80% { transform: translateY(-2px); }
+}
+@keyframes izq {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(-2px); }
+}
+@keyframes der {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(2px); }
+}
+@keyframes asa {
+  0%, 60%, 100% { transform: translateY(0); }
+  80% { transform: translateY(-2px); }
+}
+@keyframes birrete {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-2px) rotate(-4deg); }
+}

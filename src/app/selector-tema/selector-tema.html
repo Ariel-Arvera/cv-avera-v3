@@ -1,0 +1,9 @@
+<div class="selector" role="group" aria-label="Color de la web">
+  <button type="button" (click)="tema.anterior()" aria-label="Color anterior">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+  </button>
+  <span class="nombre">{{ temas[tema.indice()].nombre }}</span>
+  <button type="button" (click)="tema.siguiente()" aria-label="Color siguiente">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+  </button>
+</div>

@@ -1,3 +1,4 @@
+import { HudMarca } from '../hud-marca/hud-marca';
 import { AfterViewInit, Component, ElementRef, OnDestroy, inject, viewChild } from '@angular/core';
 import { ScrollState } from '../scroll-state';
 import { CopiarDatos } from '../copiar-datos/copiar-datos';
@@ -15,7 +16,7 @@ interface Puesto {
 }
 
 @Component({
-  imports: [CopiarDatos],
+  imports: [HudMarca, CopiarDatos],
   selector: 'app-experiencia-profesional',
   templateUrl: './experiencia-profesional.html',
   styleUrl: './experiencia-profesional.css',

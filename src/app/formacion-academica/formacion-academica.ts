@@ -1,3 +1,4 @@
+import { HudMarca } from '../hud-marca/hud-marca';
 import { Component, inject } from '@angular/core';
 import { ScrollState } from '../scroll-state';
 import { CopiarDatos } from '../copiar-datos/copiar-datos';
@@ -19,7 +20,7 @@ interface Idioma {
 }
 
 @Component({
-  imports: [CopiarDatos],
+  imports: [HudMarca, CopiarDatos],
   selector: 'app-formacion-academica',
   templateUrl: './formacion-academica.html',
   styleUrl: './formacion-academica.css',

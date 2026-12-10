@@ -1,3 +1,4 @@
+import { HudMarca } from '../hud-marca/hud-marca';
 import { Component, inject } from '@angular/core';
 import { ScrollState } from '../scroll-state';
 
@@ -9,20 +10,26 @@ interface Tecnologia {
 
 interface Grupo {
   nombre: string;
+  /** Nivel orientativo (0 a 100) que dibuja la barra segmentada; editar a mano. */
+  nivel: number;
   items: Tecnologia[];
 }
 
 @Component({
+  imports: [HudMarca],
   selector: 'app-competencias-tecnicas',
   templateUrl: './competencias-tecnicas.html',
   styleUrl: './competencias-tecnicas.css',
 })
 export class CompetenciasTecnicas {
   protected readonly scroll = inject(ScrollState);
+  /** Segmentos de la barra de nivel. */
+  protected readonly segmentos = Array.from({ length: 10 }, (_, i) => i);
 
   protected readonly grupos: Grupo[] = [
     {
       nombre: 'Frontend',
+      nivel: 90,
       items: [
         { nombre: 'JavaScript', icono: 'javascript' },
         { nombre: 'TypeScript', icono: 'typescript' },
@@ -36,6 +43,7 @@ export class CompetenciasTecnicas {
     },
     {
       nombre: 'Backend',
+      nivel: 80,
       items: [
         { nombre: 'Java', icono: 'openjdk' },
         { nombre: 'Spring Boot', icono: 'springboot' },
@@ -49,6 +57,7 @@ export class CompetenciasTecnicas {
     },
     {
       nombre: 'Bases de Datos',
+      nivel: 70,
       items: [
         { nombre: 'SQL Server', icono: 'g-database' },
         { nombre: 'SQLite', icono: 'sqlite' },
@@ -57,6 +66,7 @@ export class CompetenciasTecnicas {
     },
     {
       nombre: 'IA aplicada al desarrollo',
+      nivel: 85,
       items: [
         { nombre: 'OpenAI Codex', icono: 'g-terminal' },
         { nombre: 'Claude Code', icono: 'claude' },
@@ -72,6 +82,7 @@ export class CompetenciasTecnicas {
     },
     {
       nombre: 'DevOps & Herramientas',
+      nivel: 75,
       items: [
         { nombre: 'Git', icono: 'git' },
         { nombre: 'GitHub', icono: 'github' },
@@ -90,6 +101,7 @@ export class CompetenciasTecnicas {
     },
     {
       nombre: 'IDE & Diseño',
+      nivel: 70,
       items: [
         { nombre: 'Visual Studio', icono: 'g-ide' },
         { nombre: 'Visual Studio Code', icono: 'g-ide' },

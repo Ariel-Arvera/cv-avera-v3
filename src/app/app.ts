@@ -1,5 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { AvisoBloqueo } from './aviso-bloqueo/aviso-bloqueo';
+import { Arranque } from './arranque/arranque';
 import { Siguiente } from './siguiente/siguiente';
 import { SelectorTema } from './selector-tema/selector-tema';
 import { Botonera } from './botonera/botonera';
@@ -26,6 +27,7 @@ import { ScrollState } from './scroll-state';
     Botonera,
     SelectorTema,
     Siguiente,
+    Arranque,
     AvisoBloqueo,
     Disponibilidad,
     MasSobreMi,

@@ -83,3 +83,13 @@
   45% { opacity: var(--opacidad, 0.7); }
   70% { opacity: 0.3; }
 }
+
+/* Codigo de error tipo consola sobre el mensaje. */
+.codigo {
+  margin: 0 0 10px;
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-align: center;
+  color: #ff4d4d;
+}

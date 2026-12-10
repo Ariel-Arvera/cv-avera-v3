@@ -1,8 +1,19 @@
 <section class="competencias" [class.visible]="scroll.stage() === 2" [class.pasado]="scroll.stage() > 2">
+  <app-hud-marca codigo="SYS.03" etiqueta="COMPETENCIAS" />
   <h2>COMPETENCIAS TÉCNICAS</h2>
   @for (grupo of grupos; track grupo.nombre) {
     <div class="grupo">
-      <h3>{{ grupo.nombre }}</h3>
+      <div class="cabecera">
+        <h3>{{ grupo.nombre }}</h3>
+        <div class="nivel" [attr.aria-label]="'Nivel orientativo ' + grupo.nivel + '%'">
+          <span class="segs" aria-hidden="true">
+            @for (s of segmentos; track s) {
+              <span class="seg" [class.on]="s < grupo.nivel / 10"></span>
+            }
+          </span>
+          <span class="pct">{{ grupo.nivel }}%</span>
+        </div>
+      </div>
       <ul>
         @for (item of grupo.items; track item.nombre) {
           <li>

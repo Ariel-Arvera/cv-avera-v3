@@ -1,3 +1,4 @@
+import { HudMarca } from '../hud-marca/hud-marca';
 import { Component, ElementRef, OnDestroy, OnInit, inject } from '@angular/core';
 import { PerfilLayout } from '../perfil-layout';
 import { ScrollState } from '../scroll-state';
@@ -6,6 +7,7 @@ import { ScrollState } from '../scroll-state';
 const TITULAR_SEPARACION = 12;
 
 @Component({
+  imports: [HudMarca],
   selector: 'app-resumen-perfil',
   templateUrl: './resumen-perfil.html',
   styleUrl: './resumen-perfil.css',

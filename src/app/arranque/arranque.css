@@ -1,0 +1,269 @@
+:host {
+  display: contents;
+}
+
+/* Capa a pantalla completa; solo se anima opacity (salida). */
+.arranque {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: var(--c-claro);
+  background: #05060c;
+  font-family: Consolas, 'Courier New', monospace;
+  opacity: 1;
+  transition: opacity 0.15s ease;
+  cursor: pointer;
+}
+
+.arranque.saliendo {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* El marco ocupa toda la pantalla: cabecera arriba, contenido centrado y pie abajo. */
+.marco {
+  position: absolute;
+  inset: 14px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 22px clamp(18px, 4vw, 56px) 22px;
+  text-align: center;
+}
+
+/* Contenido central reducido al 50% (centrado respecto a su propio centro); solo transform. */
+.centro {
+  width: min(880px, 100%);
+  margin: 0 auto;
+  transform: scale(0.5);
+}
+
+@media (max-width: 768px) {
+  /* En telefono un 50% quedaria ilegible: se reduce menos. */
+  .centro {
+    transform: scale(0.8);
+  }
+}
+
+.esq {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border: 0 solid var(--c-claro);
+}
+.tl { top: 0; left: 0; border-top-width: 2px; border-left-width: 2px; }
+.tr { top: 0; right: 0; border-top-width: 2px; border-right-width: 2px; }
+.bl { bottom: 0; left: 0; border-bottom-width: 2px; border-left-width: 2px; }
+.br { bottom: 0; right: 0; border-bottom-width: 2px; border-right-width: 2px; }
+
+.cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: clamp(0.7rem, 1.4vw, 0.95rem);
+  letter-spacing: 0.12em;
+}
+
+.mira {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: var(--c-claro);
+  stroke-width: 1;
+}
+
+.titulo {
+  margin: 0;
+  font-size: clamp(1.6rem, 6vw, 4rem);
+  font-weight: 400;
+  letter-spacing: 0.1em;
+}
+
+.llave {
+  margin: 0 8px;
+  opacity: 0.8;
+}
+
+/* Linea divisoria con punto central y titulo entre lineas. */
+.divisor {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 0;
+  font-size: clamp(0.62rem, 1.2vw, 0.85rem);
+  letter-spacing: 0.14em;
+}
+
+.divisor span {
+  flex: 1;
+  height: 1px;
+  background: var(--c-claro);
+  opacity: 0.6;
+}
+
+.divisor i {
+  width: 4px;
+  height: 4px;
+  background: var(--c-claro);
+  transform: rotate(45deg);
+}
+
+.divisor b {
+  font-weight: 400;
+}
+
+/* Recuadro biselado del porcentaje: dos capas con el mismo clip-path. */
+.numero {
+  position: relative;
+  margin: 18px 0 0;
+  padding: 1px;
+  background: var(--c-claro);
+  clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px);
+}
+
+.numero span {
+  display: block;
+  padding: 14px 0;
+  font-size: clamp(2.8rem, 12vw, 7rem);
+  letter-spacing: 0.04em;
+  background: #05060c;
+  clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px);
+}
+
+.cargando {
+  margin: 18px 0 10px;
+  font-size: clamp(0.8rem, 1.5vw, 1rem);
+  letter-spacing: 0.3em;
+}
+
+.barra-fila {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.barra {
+  display: flex;
+  flex: 1;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--c-claro);
+}
+
+.seg {
+  flex: 1;
+  height: clamp(16px, 3vh, 30px);
+  background: var(--c-claro);
+  opacity: 0.12;
+}
+
+.seg.on {
+  opacity: 1;
+}
+
+.valor {
+  min-width: 44px;
+  font-size: clamp(0.65rem, 1.2vw, 0.9rem);
+  text-align: left;
+}
+
+.modulos {
+  height: clamp(120px, 20vh, 190px);
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+  font-size: clamp(0.78rem, 1.5vw, 1.05rem);
+}
+
+.modulos li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 0;
+  border-bottom: 1px solid rgba(var(--c-claro-rgb), 0.35);
+}
+
+.modulos li.error {
+  color: #ff4d4d;
+  border-bottom-color: transparent;
+}
+
+.ico {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nombre {
+  flex: 1;
+}
+
+.consola {
+  margin-top: 8px;
+}
+
+.diagnostico {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 12px;
+  border: 1px solid var(--c-claro);
+}
+
+.diagnostico div {
+  padding: 12px 4px;
+}
+
+.diagnostico div + div {
+  border-left: 1px solid var(--c-claro);
+}
+
+.diagnostico small {
+  display: block;
+  font-size: clamp(0.55rem, 1vw, 0.75rem);
+  letter-spacing: 0.1em;
+}
+
+.diagnostico b {
+  display: block;
+  margin-top: 6px;
+  font-size: clamp(0.65rem, 1.2vw, 0.95rem);
+  font-weight: 400;
+}
+
+.pie {
+  margin: 0;
+  font-size: clamp(0.7rem, 1.3vw, 0.95rem);
+  letter-spacing: 0.16em;
+  line-height: 1.6;
+}
+
+.saltar {
+  position: absolute;
+  right: clamp(18px, 4vw, 56px);
+  bottom: 22px;
+  padding: 3px 8px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  color: var(--c-claro);
+  background: transparent;
+  border: 1px solid rgba(var(--c-claro-rgb), 0.6);
+}
+
+@media (max-height: 700px) {
+  .modulos { height: 92px; }
+  .numero span { padding: 4px 0; font-size: clamp(2.2rem, 10vw, 4rem); }
+  .cargando { margin: 8px 0 6px; }
+}

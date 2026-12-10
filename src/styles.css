@@ -247,6 +247,16 @@ app-foto-perfil .foto { animation: glitch-sombra 12s steps(1, end) -3.5s infinit
   }
 }
 
+/* Referencia de posicion para el microtexto HUD de los paneles. */
+.resumen,
+.competencias,
+.experiencia,
+.formacion,
+.contactos,
+.disponibilidad {
+  position: relative;
+}
+
 /* ---------------------------------------------------------------------------------------------
    Telefono (hasta 768px): mismo scroll por pasos que en escritorio (deslizar el dedo hacia arriba
    equivale al scroll). Al entrar solo se ve "inicio"; cada paso muestra un panel. Aqui solo se

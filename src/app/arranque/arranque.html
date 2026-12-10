@@ -1,0 +1,77 @@
+@if (visible()) {
+  <div
+    class="arranque"
+    [class.saliendo]="saliendo()"
+    role="dialog"
+    aria-label="Cargando"
+    (wheel)="$event.preventDefault()"
+    (touchmove)="$event.preventDefault()"
+    (click)="saltar()"
+  >
+    <div class="marco">
+      <span class="esq tl"></span><span class="esq tr"></span><span class="esq bl"></span><span class="esq br"></span>
+
+      <div class="cabecera">
+        <span>SYS.01</span>
+        <svg class="mira" viewBox="0 0 14 14" aria-hidden="true">
+          <circle cx="7" cy="7" r="3" />
+          <path d="M7 0v4M7 10v4M0 7h4M10 7h4" />
+        </svg>
+        <span>VER.2.5.7</span>
+      </div>
+
+      <div class="centro">
+      <h1 class="titulo"><span class="llave">[</span>INITIALIZING<span class="llave">]</span></h1>
+      <div class="divisor"><span></span><i></i><b>SYSTEM BOOT SEQUENCE</b><i></i><span></span></div>
+
+      <div class="numero"><span>{{ porcentaje() }}%</span></div>
+
+      <p class="cargando">&bull; LOADING &bull;</p>
+      <div class="barra-fila">
+        <div class="barra" aria-hidden="true">
+          @for (s of segmentos; track s) {
+            <span class="seg" [class.on]="s < porcentaje() * 0.3"></span>
+          }
+        </div>
+        <span class="valor">{{ porcentaje() }}%</span>
+      </div>
+
+      <ul class="modulos">
+        @for (m of modulos(); track m.texto) {
+          <li [class.error]="m.estado === 'error'">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+              @switch (m.icono) {
+                @case ('dll') {
+                  <path d="M6 3h8l4 4v14H6z" /><path d="M14 3v4h4M9 12h6M9 16h6" />
+                }
+                @case ('cafe') {
+                  <path d="M5 10h11v4a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z" /><path d="M16 11h2a2 2 0 0 1 0 4h-2M8 3v3M12 3v3" />
+                }
+                @case ('maletin') {
+                  <rect x="3" y="8" width="18" height="12" rx="1" /><path d="M9 8V5h6v3M3 13h18" />
+                }
+                @case ('alerta') {
+                  <path d="M12 3l10 18H2z" /><path d="M12 10v5M12 18h.01" />
+                }
+              }
+            </svg>
+            <span class="nombre">{{ m.texto }}</span>
+            <span class="estado">[ {{ m.estado === 'ok' ? 'OK' : 'ERROR' }} ]</span>
+          </li>
+        }
+      </ul>
+
+      <div class="divisor consola"><span></span><b>DIAGNOSTIC CONSOLE</b><span></span></div>
+      <div class="diagnostico">
+        <div><small>MEMORY STATUS</small><b>NORMAL</b></div>
+        <div><small>CPU LOAD</small><b>{{ cpu() }}%</b></div>
+        <div><small>TEMP</small><b>36.7&deg;C</b></div>
+      </div>
+
+      </div>
+
+      <p class="pie">ARIEL VERA<br />VERSION 2.5.7</p>
+      <button type="button" class="saltar" (click)="saltar(); $event.stopPropagation()">SKIP &gt;</button>
+    </div>
+  </div>
+}

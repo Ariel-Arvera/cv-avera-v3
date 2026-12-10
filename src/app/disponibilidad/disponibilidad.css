@@ -159,3 +159,21 @@
     padding: 8px 16px;
   }
 }
+
+/* Estado tipo consola en la esquina de la tarjeta. */
+.estado-ok {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  line-height: 1;
+  color: var(--c-claro);
+  opacity: 0.85;
+}
+
+.estado-ok b {
+  font-weight: 400;
+  color: #00ff41;
+}

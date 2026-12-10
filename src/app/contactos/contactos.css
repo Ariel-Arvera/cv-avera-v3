@@ -90,3 +90,70 @@ a:hover {
   opacity: 0.6;
   font-style: italic;
 }
+
+/* Datos a la izquierda y consola de diagnostico a la derecha (solo con ancho suficiente). */
+.diagnostico {
+  display: none;
+}
+
+@media (min-width: 1000px) {
+  .cuerpo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 40px;
+    align-items: start;
+  }
+
+  .diagnostico {
+    display: block;
+    font-family: Consolas, 'Courier New', monospace;
+    color: var(--c-claro);
+  }
+
+  .divisor {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+  }
+
+  .divisor span {
+    flex: 1;
+    height: 1px;
+    background: var(--c-claro);
+    opacity: 0.6;
+  }
+
+  .divisor b {
+    font-weight: 400;
+  }
+
+  .celdas {
+    margin-top: 12px;
+    border: 1px solid rgba(var(--c-claro-rgb), 0.7);
+  }
+
+  .celdas > div {
+    padding: 10px 14px;
+  }
+
+  .celdas > div + div {
+    border-top: 1px solid rgba(var(--c-claro-rgb), 0.7);
+  }
+
+  .celdas small {
+    display: block;
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    opacity: 0.8;
+  }
+
+  .celdas b {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+  }
+}

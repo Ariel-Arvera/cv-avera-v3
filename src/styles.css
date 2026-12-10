@@ -347,8 +347,7 @@ app-foto-perfil .foto { animation: glitch-sombra 12s steps(1, end) -3.5s infinit
   .selector {
     top: 14px !important;
     bottom: auto !important;
-    left: 192px !important;
-    transform: translateX(-50%) scale(0.65) !important;
+    transform: translateX(-50%) scale(0.85) !important;
   }
 
   /* El selector de color solo se ve en inicio. */

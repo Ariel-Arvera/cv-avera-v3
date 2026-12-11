@@ -117,9 +117,13 @@ a:focus-visible {
     font-size: 0.55rem;
   }
 
+  .filas {
+    gap: 3px;
+  }
+
   .fila {
-    grid-template-columns: 64px minmax(0, 1fr);
-    gap: 6px;
+    grid-template-columns: 82px minmax(0, 1fr);
+    gap: 10px;
     font-size: 0.68rem;
     line-height: 1.25;
   }

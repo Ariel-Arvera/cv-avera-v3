@@ -1,4 +1,4 @@
-import { Component, ElementRef, effect, inject, viewChild } from '@angular/core';
+import { Component, DestroyRef, ElementRef, afterNextRender, effect, inject, viewChild } from '@angular/core';
 import { FlechasClic } from '../flechas-clic/flechas-clic';
 import { PerfilLayout } from '../perfil-layout';
 import { ScrollState } from '../scroll-state';
@@ -27,23 +27,33 @@ export class FotoPerfil {
   protected readonly scroll = inject(ScrollState);
   protected readonly layout = inject(PerfilLayout);
   private readonly tema = inject(Tema);
+  private readonly destroyRef = inject(DestroyRef);
   protected readonly modal = inject(PerfilModalEstado);
 
+  private readonly caja = viewChild.required<ElementRef<HTMLElement>>('caja');
   private readonly img = viewChild.required<ElementRef<HTMLImageElement>>('img');
   private readonly base = viewChild.required<ElementRef<HTMLCanvasElement>>('base');
   private readonly brillo = viewChild.required<ElementRef<HTMLCanvasElement>>('brillo');
 
   constructor() {
-    // Se redibuja al cambiar el tema (color del fosforo) o el alto del recuadro (proporcion).
+    // Se redibuja al cambiar el tema (color del fosforo) o el alto del perfil.
     effect(() => {
       this.tema.indice();
-      const alto = this.layout.resumenHeight();
-      queueMicrotask(() => this.dibujar(alto));
+      this.layout.resumenHeight();
+      queueMicrotask(() => this.dibujar());
+    });
+
+    // La caja real puede diferir del alto publicado (en telefono el CSS fija 276 px): se observa
+    // su tamano para que el filtro conserve la proporcion de la fotografia.
+    afterNextRender(() => {
+      const ro = new ResizeObserver(() => this.dibujar());
+      ro.observe(this.caja().nativeElement);
+      this.destroyRef.onDestroy(() => ro.disconnect());
     });
   }
 
   protected alCargar(): void {
-    this.dibujar(this.layout.resumenHeight());
+    this.dibujar();
   }
 
   /**
@@ -51,7 +61,8 @@ export class FotoPerfil {
    * posterizacion, tinte del color principal del tema, grano y pixelacion por escala. La imagen
    * original no se modifica.
    */
-  private dibujar(altoCaja: number): void {
+  private dibujar(): void {
+    const altoCaja = this.caja().nativeElement.offsetHeight;
     const img = this.img().nativeElement;
     if (!img.complete || !img.naturalWidth || !altoCaja) {
       return;

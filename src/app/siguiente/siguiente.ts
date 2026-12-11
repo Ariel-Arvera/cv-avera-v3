@@ -10,6 +10,9 @@ const ULTIMO_PASO = 5;
 @Component({
   selector: 'app-siguiente',
   template: `
+    @if (scroll.stage() === 0) {
+      <p class="aviso" aria-hidden="true">Desliza suavemente</p>
+    }
     @if (visible()) {
       <button type="button" class="siguiente" aria-label="Siguiente" (click)="avanzar()">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" /></svg>
@@ -21,7 +24,7 @@ const ULTIMO_PASO = 5;
   styleUrl: './siguiente.css',
 })
 export class Siguiente {
-  private readonly scroll = inject(ScrollState);
+  protected readonly scroll = inject(ScrollState);
   protected readonly visible = computed(() => this.scroll.stage() < ULTIMO_PASO);
 
   protected inicio(): void {

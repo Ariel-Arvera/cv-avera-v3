@@ -4,7 +4,8 @@
 
 /* Solo en telefono; en escritorio se navega con la rueda y el indice. */
 .siguiente,
-.home {
+.home,
+.aviso {
   display: none;
 }
 
@@ -27,6 +28,26 @@
     border: 1px solid var(--c-medio);
     box-shadow: 0 0 12px rgba(var(--c-medio-rgb), 0.5);
     animation: rebote 1.6s ease-in-out infinite;
+  }
+
+  /* Mensaje intermitente justo encima de la flecha, solo en la pantalla de inicio */
+  .aviso {
+    position: fixed;
+    z-index: 30;
+    left: 0;
+    right: 0;
+    bottom: 54px;
+    display: block;
+    margin: 0;
+    text-align: center;
+    pointer-events: none;
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--c-claro);
+    text-shadow: 0 0 8px rgba(var(--c-claro-rgb), 0.8);
+    animation: intermitente 1.6s ease-in-out infinite; /* solo opacity */
   }
 
   .home {
@@ -61,4 +82,9 @@
 @keyframes rebote {
   0%, 100% { transform: translate(-50%, 0); }
   50% { transform: translate(-50%, 4px); }
+}
+
+@keyframes intermitente {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 1; }
 }

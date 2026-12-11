@@ -1,0 +1,204 @@
+:host {
+  display: contents;
+}
+
+.capa {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: clamp(8px, 2.5vh, 32px) clamp(8px, 3vw, 32px);
+  background: rgba(0, 0, 0, 0.78);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  /* Salida rapida */
+  transition:
+    opacity 0.2s ease,
+    visibility 0s linear 0.2s;
+}
+
+.capa.visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 0.3s ease;
+}
+
+.modal {
+  position: relative;
+  box-sizing: border-box;
+  width: min(1120px, 100%);
+  max-height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(5px, 1.3vh, 12px);
+  padding: clamp(10px, 2vh, 18px) clamp(14px, 3vw, 32px) clamp(8px, 1.5vh, 12px);
+  font-family: system-ui, sans-serif;
+  color: var(--texto-base);
+  background-color: #000;
+  background-image: linear-gradient(var(--panel-bg), var(--panel-bg));
+  border: 1px solid color-mix(in srgb, var(--c-medio) 55%, var(--c-claro));
+  box-shadow: var(--sombra-solida);
+  transform: translateY(18px) scale(0.97);
+  transition: transform 0.2s ease;
+}
+
+.visible .modal {
+  transform: none;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: entrada 0.45s steps(1, end) both;
+}
+
+/* Entrada con un breve glitch de recorte */
+@keyframes entrada {
+  0% { clip-path: inset(45% 0 45% 0); }
+  30% { clip-path: inset(10% 0 55% 0); }
+  60% { clip-path: inset(0 0 20% 0); }
+  100% { clip-path: inset(0); }
+}
+
+/* Borde animado: resplandor que respira (solo opacidad) */
+.resplandor {
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  box-shadow:
+    0 0 18px rgba(var(--c-medio-rgb), 0.6),
+    inset 0 0 22px rgba(var(--c-medio-rgb), 0.2);
+  opacity: 0.6;
+}
+
+.visible .resplandor {
+  animation: respirar 3.2s ease-in-out infinite;
+}
+
+/* Rieles superior e inferior con un destello que los recorre (solo transform) */
+.riel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  overflow: hidden;
+  pointer-events: none;
+  background: rgba(var(--c-medio-rgb), 0.5);
+}
+
+.riel::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 30%;
+  background: linear-gradient(to right, transparent, var(--c-claro), transparent);
+  transform: translateX(-100%);
+}
+
+.visible .riel::after {
+  animation: recorrer 3.6s linear infinite;
+}
+
+.riel-sup { top: 0; }
+.riel-inf { bottom: 0; }
+.riel-inf::after { animation-delay: 1.8s; }
+
+@keyframes recorrer {
+  to { transform: translateX(340%); }
+}
+
+@keyframes respirar {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+
+.esquina {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+  border: 0 solid var(--texto-naranja);
+}
+
+.visible .esquina {
+  animation: respirar 2.8s ease-in-out infinite;
+}
+
+.e1 { top: -3px; left: -3px; border-top-width: 2px; border-left-width: 2px; }
+.e2 { top: -3px; right: -3px; border-top-width: 2px; border-right-width: 2px; }
+.e3 { bottom: -3px; left: -3px; border-bottom-width: 2px; border-left-width: 2px; }
+.e4 { bottom: -3px; right: -3px; border-bottom-width: 2px; border-right-width: 2px; }
+
+.cabecera,
+.pie {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  color: var(--c-medio);
+}
+
+.cerrar {
+  padding: 2px 6px;
+  font: inherit;
+  color: var(--texto-cian);
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.cerrar:hover,
+.cerrar:focus-visible {
+  border-color: var(--c-claro);
+  outline: none;
+}
+
+.online b {
+  color: var(--c-claro);
+}
+
+/* Hero: tarjeta de datos a la izquierda, foto a la derecha y habilidades debajo (sin scroll) */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(190px, 0.75fr);
+  grid-template-areas:
+    'datos foto'
+    'skills skills';
+  align-items: stretch;
+  gap: clamp(8px, 2vh, 18px) clamp(14px, 3vw, 32px);
+  min-height: 0;
+}
+
+.hero app-hero-datos { grid-area: datos; }
+.hero app-hero-foto { grid-area: foto; }
+.hero app-hero-skills { grid-area: skills; }
+
+@media (max-width: 768px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'datos'
+      'skills';
+  }
+
+  /* En telefono la foto no se muestra en el modal */
+  .hero app-hero-foto {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .visible .modal,
+  .visible .resplandor,
+  .visible .riel::after,
+  .visible .esquina {
+    animation: none;
+  }
+}

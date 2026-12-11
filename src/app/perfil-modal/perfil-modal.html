@@ -1,0 +1,42 @@
+<div
+  class="capa"
+  [class.visible]="estado.abierto()"
+  [attr.inert]="estado.abierto() ? null : ''"
+  (click)="alPulsarFondo($event)"
+  (wheel)="$event.preventDefault()"
+  (touchmove)="$event.preventDefault()"
+>
+  <section
+    class="modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="perfil-titulo"
+    [attr.aria-hidden]="!estado.abierto()"
+  >
+    <span class="resplandor" aria-hidden="true"></span>
+    <span class="riel riel-sup" aria-hidden="true"></span>
+    <span class="riel riel-inf" aria-hidden="true"></span>
+    <span class="esquina e1" aria-hidden="true"></span>
+    <span class="esquina e2" aria-hidden="true"></span>
+    <span class="esquina e3" aria-hidden="true"></span>
+    <span class="esquina e4" aria-hidden="true"></span>
+
+    <header class="cabecera">
+      <span class="marca">SYS.ID // PERFIL</span>
+      <button #cerrarBtn type="button" class="cerrar" aria-label="Cerrar" (click)="estado.cerrar()">
+        [ X ]
+      </button>
+    </header>
+
+    <div class="hero">
+      <app-hero-datos />
+      <app-hero-foto />
+      <app-hero-skills />
+    </div>
+
+    <footer class="pie">
+      <span>ESC // CERRAR</span>
+      <span class="online">[ <b>OK</b> ] ONLINE</span>
+    </footer>
+  </section>
+</div>

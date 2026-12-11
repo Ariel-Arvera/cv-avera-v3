@@ -44,6 +44,7 @@
   aspect-ratio: 1 / 1;
   object-fit: cover;
   image-rendering: pixelated; /* conserva el pixel art nitido */
+  cursor: pointer;
   animation: levitar 3s ease-in-out infinite; /* solo transform */
 }
 

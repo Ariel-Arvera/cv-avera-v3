@@ -1,5 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { AvisoBloqueo } from './aviso-bloqueo/aviso-bloqueo';
+import { PerfilModal } from './perfil-modal/perfil-modal';
 import { Arranque } from './arranque/arranque';
 import { Siguiente } from './siguiente/siguiente';
 import { SelectorTema } from './selector-tema/selector-tema';
@@ -29,6 +30,7 @@ import { ScrollState } from './scroll-state';
     Siguiente,
     Arranque,
     AvisoBloqueo,
+    PerfilModal,
     Disponibilidad,
     MasSobreMi,
     Citas,

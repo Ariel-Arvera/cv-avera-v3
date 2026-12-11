@@ -5,7 +5,21 @@
     [class.esquina]="scroll.stage() >= 2"
     [style.height.px]="layout.resumenHeight()"
     [style.--t.px]="layout.titularHeight()"
+    [attr.role]="scroll.stage() >= 1 ? 'button' : null"
+    [attr.tabindex]="scroll.stage() >= 1 ? 0 : null"
+    [attr.aria-label]="scroll.stage() >= 1 ? 'Ver perfil' : null"
+    (click)="modal.abrir()"
+    (keydown.enter)="modal.abrir()"
   >
-    <img src="perfil.png" alt="Foto de perfil" />
+    <img #img src="perfil.png" alt="Foto de perfil" (load)="alCargar()" />
+
+    <!-- Filtro CRT: solo en la posicion superior; la fotografia original no se modifica -->
+    <div class="crt" aria-hidden="true">
+      <canvas #base class="capa base"></canvas>
+      <canvas #brillo class="capa brillo"></canvas>
+      <div class="lineas"></div>
+      <div class="barrido"></div>
+      <div class="vineta"></div>
+    </div>
   </div>
 </div>

@@ -1,4 +1,5 @@
 import { Component, inject } from '@angular/core';
+import { PerfilModalEstado } from '../perfil-modal-estado';
 import { ScrollState } from '../scroll-state';
 
 /** Tarjeta de disponibilidad laboral, debajo del panel de contactos. */
@@ -9,4 +10,5 @@ import { ScrollState } from '../scroll-state';
 })
 export class Disponibilidad {
   protected readonly scroll = inject(ScrollState);
+  protected readonly modal = inject(PerfilModalEstado);
 }

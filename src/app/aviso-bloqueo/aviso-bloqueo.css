@@ -151,6 +151,48 @@
   to { transform: translateX(39.6px); }
 }
 
+/* Vibracion de alerta: rafagas cortas de temblor del marco completo (solo transform) */
+.visible .marco {
+  animation:
+    vibracion-entrada 0.6s linear 0.3s 1 both,
+    vibracion 4.5s linear 1.5s infinite;
+}
+
+@keyframes vibracion-entrada {
+  0%, 100% { transform: none; }
+  10% { transform: translate(-6px, 2px); }
+  20% { transform: translate(5px, -3px); }
+  30% { transform: translate(-4px, -2px); }
+  40% { transform: translate(6px, 3px); }
+  50% { transform: translate(-5px, 1px); }
+  60% { transform: translate(3px, -2px); }
+  70% { transform: translate(-3px, 2px); }
+  80% { transform: translate(2px, -1px); }
+  90% { transform: translate(-1px, 1px); }
+}
+
+@keyframes vibracion {
+  0%, 88%, 100% { transform: none; }
+  89% { transform: translate(-4px, 1px); }
+  91% { transform: translate(4px, -2px); }
+  93% { transform: translate(-3px, -1px); }
+  95% { transform: translate(3px, 2px); }
+  97% { transform: translate(-1px, 0); }
+}
+
+/* Glitch del panel: cortes horizontales desplazados, desfasado respecto a la vibracion */
+.visible .panel {
+  animation: glitch-panel 5.5s steps(1, end) 2.6s infinite;
+}
+
+@keyframes glitch-panel {
+  0%, 92%, 100% { transform: none; clip-path: inset(0); }
+  93% { transform: translateX(-8px); clip-path: inset(12% 0 62% 0); }
+  94.5% { transform: translateX(7px); clip-path: inset(58% 0 14% 0); }
+  96% { transform: translateX(-4px); clip-path: inset(30% 0 40% 0); }
+  97.5% { transform: translateX(3px); clip-path: inset(0); }
+}
+
 .franja-pie {
   margin-top: auto;
 }
@@ -384,6 +426,8 @@
   .visible .panel::before,
   .visible .icono,
   .visible .titulo,
+  .visible .marco,
+  .visible .panel,
   .visible .escritura,
   .visible .cursor {
     animation: none;

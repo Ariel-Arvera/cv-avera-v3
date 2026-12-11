@@ -1,0 +1,32 @@
+<div class="tarjeta">
+  <app-copiar-datos [texto]="markdown" />
+  <header class="encabezado">
+    <h2 id="perfil-titulo" class="nombre">{{ nombre }}</h2>
+    <p class="rol">{{ rol }}</p>
+  </header>
+
+  @for (g of grupos; track g.titulo) {
+    <section class="grupo">
+      <h3 class="grupo-titulo">[ {{ g.titulo }} ]</h3>
+      <dl class="filas">
+        @for (f of g.filas; track f.etiqueta) {
+          <div class="fila">
+            <dt>{{ f.etiqueta }}</dt>
+            <dd>
+              @if (f.href) {
+                <a
+                  [href]="f.href"
+                  [attr.target]="f.externo ? '_blank' : null"
+                  [attr.rel]="f.externo ? 'noopener noreferrer' : null"
+                  >{{ f.valor }}</a
+                >
+              } @else {
+                {{ f.valor }}
+              }
+            </dd>
+          </div>
+        }
+      </dl>
+    </section>
+  }
+</div>

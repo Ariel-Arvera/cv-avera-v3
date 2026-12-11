@@ -62,3 +62,124 @@ img {
   height: 100%;
   object-fit: cover;
 }
+
+/* ---------- Filtro fotografico CRT (solo en la posicion superior) ---------- */
+.crt {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease; /* salida rapida */
+}
+
+.esquina .crt {
+  opacity: 1;
+  transition: opacity 0.8s ease 0.35s;
+}
+
+.capa {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+.base {
+  background: #000;
+  animation: luminosidad 5s ease-in-out infinite;
+}
+
+/* Bloom: copia desenfocada que solo aclara las zonas luminosas */
+.brillo {
+  filter: blur(2px);
+  mix-blend-mode: screen;
+  opacity: 0.15;
+}
+
+/* Scanlines al 15% */
+.lineas {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.15) 0,
+    rgba(0, 0, 0, 0.15) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+/* Barra de barrido que recorre la foto verticalmente (solo transform) */
+.barrido {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -25%;
+  height: 20%;
+  background: linear-gradient(to bottom, transparent, rgba(var(--c-claro-rgb), 0.12), transparent);
+  animation: barrido 6s linear infinite;
+}
+
+/* Viñeteado suave al 20% */
+.vineta {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.2) 100%);
+}
+
+/* Marco luminoso con parpadeo moderado: solo cambia la opacidad de una capa de resplandor */
+.foto.esquina::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 14px rgba(var(--c-claro-rgb), 0.55),
+    0 0 12px rgba(var(--c-claro-rgb), 0.5);
+  animation: marco 3.4s ease-in-out infinite;
+}
+
+/* Interferencia ocasional y corta (0,25 s cada 9 s) */
+.esquina .base {
+  animation:
+    luminosidad 5s ease-in-out infinite,
+    interferencia 9s steps(1, end) infinite;
+}
+
+@keyframes luminosidad {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.9; }
+}
+
+@keyframes barrido {
+  to { transform: translateY(650%); }
+}
+
+@keyframes marco {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+@keyframes interferencia {
+  0%, 95%, 100% { transform: none; clip-path: inset(0); }
+  96% { transform: translateX(-4px); clip-path: inset(20% 0 55% 0); }
+  98% { transform: translateX(3px); clip-path: inset(60% 0 15% 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .base,
+  .esquina .base,
+  .barrido,
+  .foto.esquina::after {
+    animation: none;
+  }
+}
+
+/* Clic en la foto: abre el modal de perfil */
+.foto.lateral,
+.foto.esquina {
+  pointer-events: auto;
+  cursor: pointer;
+}

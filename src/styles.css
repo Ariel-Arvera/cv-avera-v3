@@ -312,6 +312,12 @@ app-foto-perfil .foto { animation: glitch-sombra 12s steps(1, end) -3.5s infinit
     margin-left: calc((100vw - 32px) / -2) !important;
   }
 
+  /* Citas largas: texto algo menor para que cite y autor quepan en pantallas bajas. */
+  .citas .texto {
+    font-size: 0.9rem !important;
+    line-height: 1.4 !important;
+  }
+
   /* Foto y boton de descarga: desde el perfil en adelante van en la esquina superior derecha,
      reducidos (en escritorio van al lado del perfil). El "O tambien... LinkedIn" no se muestra. */
   app-foto-perfil .contenedor,

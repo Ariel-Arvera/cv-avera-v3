@@ -38,6 +38,10 @@ export class Citas implements OnInit, OnDestroy {
       text: 'Siempre programa como si la persona que va a mantener tu código fuera un psicópata violento que sabe dónde vives.',
       author: 'Martin Golding',
     },
+    {
+      text: 'Cuando la gente me pregunta si la hermenéutica telúrica incaica transtrueca la peripatética anotrética de la filosofía aristotélica, por la inicuidad fáctica de los diálogos socráticos no dogmáticos. Yo siempre les respondo que no…',
+      author: 'Daniel Rabinovich',
+    },
   ];
 
   protected readonly actual = signal<Cita>(this.citas[INICIO]);

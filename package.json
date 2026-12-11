@@ -5,6 +5,9 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
+    "postbuild": "node scripts/postbuild.mjs",
+    "validate:build": "node scripts/validar-build.mjs",
+    "serve:prod": "node scripts/servir-prod.mjs",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
   },

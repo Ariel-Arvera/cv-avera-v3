@@ -26,7 +26,6 @@ yarn-error.log
 !.vscode/tasks.json
 !.vscode/launch.json
 !.vscode/extensions.json
-!.vscode/mcp.json
 .history/*
 
 # Miscellaneous
@@ -44,3 +43,35 @@ __screenshots__/
 Thumbs.db
 .claude
 CLAUDE.md
+
+# Secretos y configuracion local (nunca versionar)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.local
+.amplify/
+amplify/team-provider-info.json
+amplify/.config/local-*
+.vscode/mcp.json
+.mcp.json
+.cursor/
+.windsurf/
+.codex/
+.aider*
+
+# Copias de seguridad, registros y temporales
+*.bak
+*.orig
+*.tmp
+*.log
+*~
+
+# Documentacion interna y auditorias (no se publican)
+/docs/interno/
+/ANALISIS_*.md
+/AUDITORIA_*.md

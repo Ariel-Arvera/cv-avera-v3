@@ -1,38 +1,54 @@
-import { Injectable, signal } from '@angular/core';
+import { DestroyRef, Injectable, inject, signal } from '@angular/core';
 
 /** Tiempo (ms) que permanece visible el aviso tras una accion bloqueada. */
 const AVISO_MS = 2500;
 
-/** Cada cuanto (ms) se comprueba si las herramientas de desarrollo estan abiertas. */
-const SONDEO_MS = 1000;
+/** Cada cuanto (ms) se comprueba el tamano de la ventana mientras la pestana esta visible. */
+const SONDEO_MS = 2000;
+
+/** Espera (ms) tras un cambio de tamano antes de confirmar la deteccion (descarta redimensionados puntuales). */
+const CONFIRMACION_MS = 600;
 
 /** Diferencia (px) entre ventana exterior e interior a partir de la cual se asume un panel acoplado. */
 const UMBRAL_PX = 200;
 
-/** Comprobaciones consecutivas necesarias para cambiar de estado (evita parpadeos). */
-const CONFIRMACIONES = 2;
+/** Acciones normales del navegador que no se interceptan (cambiar a true para volver a bloquearlas). */
+const BLOQUEAR_MENU_CONTEXTUAL = false;
+const BLOQUEAR_GUARDAR = false;
 
 /**
- * Bloquea los accesos habituales a las herramientas de desarrollo del navegador (F12,
- * Ctrl/Cmd + Shift + I / J / C, Ctrl/Cmd + U, Ctrl/Cmd + S y el clic derecho) y detecta si el
- * panel de herramientas esta abierto y acoplado a la ventana. En ambos casos se muestra el aviso.
+ * Barrera disuasoria frente a la apertura de las herramientas de desarrollo del navegador.
  *
- * Es una barrera disuasoria, no una medida de seguridad: el navegador siempre puede abrir las
- * herramientas desde su propio menu o en una ventana aparte, y el codigo que se sirve al cliente
- * nunca puede ocultarse del todo. La deteccion por tamano de ventana puede dar falsos positivos
- * o negativos (zoom, paneles flotantes, Firefox).
+ * - Bloquea los atajos de inspeccion (F12, Ctrl/Cmd + Shift + I / J / C, Ctrl/Cmd + U).
+ * - Detecta un panel acoplado a la ventana por la diferencia entre el tamano exterior e interior,
+ *   normalizada por el zoom del navegador, y exige que la condicion se mantenga tras una espera.
+ * - Se recupera sola al cesar la causa y el visitante puede descartar el aviso (falso positivo):
+ *   el descarte vale mientras dure esa misma condicion y no se guarda en ningun almacenamiento.
+ *
+ * No es una medida de seguridad: el navegador siempre puede abrir las herramientas desde su propio
+ * menu o en una ventana aparte, y el codigo que se sirve al cliente nunca puede ocultarse del todo.
+ * Puede dar falsos positivos o negativos (paneles laterales del navegador, Firefox, zoom previo a
+ * la carga). No recopila datos ni realiza peticiones.
  */
 @Injectable({ providedIn: 'root' })
 export class ProteccionDevtools {
   /** true mientras se muestra el aviso por una accion bloqueada. */
   readonly aviso = signal(false);
-  /** true mientras se detecta el panel de herramientas abierto. */
+  /** true mientras se detecta el panel de herramientas abierto (y no se ha descartado). */
   readonly abierto = signal(false);
 
   private activa = false;
-  private timer?: ReturnType<typeof setTimeout>;
+  private detectado = false;
+  private descartado = false;
+  private dprBase = 1;
+  private temporizadorAviso?: ReturnType<typeof setTimeout>;
+  private temporizadorConfirmar?: ReturnType<typeof setTimeout>;
   private sondeo?: ReturnType<typeof setInterval>;
-  private contador = 0;
+
+  constructor() {
+    // Libera listeners y temporizadores si el injector raiz se destruye.
+    inject(DestroyRef).onDestroy(() => this.desactivar());
+  }
 
   private readonly alMenuContextual = (e: Event) => {
     e.preventDefault();
@@ -46,7 +62,8 @@ export class ProteccionDevtools {
       e.key === 'F12' ||
       (mod && e.shiftKey && ['i', 'j', 'c'].includes(tecla)) ||
       (e.metaKey && e.altKey && ['i', 'j', 'c', 'u'].includes(tecla)) ||
-      (mod && ['u', 's'].includes(tecla));
+      (mod && tecla === 'u') ||
+      (BLOQUEAR_GUARDAR && mod && tecla === 's');
     if (bloqueada) {
       e.preventDefault();
       e.stopPropagation();
@@ -54,18 +71,31 @@ export class ProteccionDevtools {
     }
   };
 
-  private readonly alRedimensionar = () => this.comprobar();
+  private readonly alRedimensionar = () => this.programarConfirmacion();
+
+  private readonly alCambiarVisibilidad = () => {
+    if (document.visibilityState === 'visible') {
+      this.iniciarSondeo();
+      this.programarConfirmacion();
+    } else {
+      this.detenerSondeo();
+    }
+  };
 
   activar(): void {
     if (this.activa) {
       return;
     }
     this.activa = true;
-    document.addEventListener('contextmenu', this.alMenuContextual, true);
+    this.dprBase = window.devicePixelRatio || 1;
+    if (BLOQUEAR_MENU_CONTEXTUAL) {
+      document.addEventListener('contextmenu', this.alMenuContextual, true);
+    }
     document.addEventListener('keydown', this.alTeclear, true);
+    document.addEventListener('visibilitychange', this.alCambiarVisibilidad);
     window.addEventListener('resize', this.alRedimensionar);
-    if (!this.esMovil()) {
-      this.sondeo = setInterval(() => this.comprobar(), SONDEO_MS);
+    if (document.visibilityState === 'visible') {
+      this.iniciarSondeo();
     }
   }
 
@@ -77,11 +107,37 @@ export class ProteccionDevtools {
     this.activa = false;
     document.removeEventListener('contextmenu', this.alMenuContextual, true);
     document.removeEventListener('keydown', this.alTeclear, true);
+    document.removeEventListener('visibilitychange', this.alCambiarVisibilidad);
     window.removeEventListener('resize', this.alRedimensionar);
-    clearInterval(this.sondeo);
-    clearTimeout(this.timer);
+    this.detenerSondeo();
+    clearTimeout(this.temporizadorAviso);
+    clearTimeout(this.temporizadorConfirmar);
+    this.temporizadorConfirmar = undefined;
+    this.detectado = false;
+    this.descartado = false;
     this.abierto.set(false);
     this.aviso.set(false);
+  }
+
+  /** El visitante cierra el aviso (por ejemplo, ante un falso positivo). */
+  descartar(): void {
+    clearTimeout(this.temporizadorAviso);
+    this.aviso.set(false);
+    if (this.detectado) {
+      this.descartado = true;
+      this.abierto.set(false);
+    }
+  }
+
+  private iniciarSondeo(): void {
+    if (this.sondeo === undefined && !this.esMovil()) {
+      this.sondeo = setInterval(() => this.programarConfirmacion(), SONDEO_MS);
+    }
+  }
+
+  private detenerSondeo(): void {
+    clearInterval(this.sondeo);
+    this.sondeo = undefined;
   }
 
   /** Dispositivos tactiles o de pantalla pequena: sin deteccion, para evitar falsos positivos. */
@@ -92,29 +148,46 @@ export class ProteccionDevtools {
     );
   }
 
-  private comprobar(): void {
+  /** Mide si hay un panel acoplado, compensando el zoom respecto al que habia al activar. */
+  private medir(): boolean {
     if (this.esMovil()) {
-      this.contador = 0;
-      this.abierto.set(false);
+      return false;
+    }
+    const zoom = (window.devicePixelRatio || 1) / this.dprBase;
+    return (
+      window.outerWidth - window.innerWidth * zoom > UMBRAL_PX ||
+      window.outerHeight - window.innerHeight * zoom > UMBRAL_PX
+    );
+  }
+
+  /**
+   * Si la medicion difiere del estado actual, se espera y se vuelve a medir: solo cambia si la
+   * condicion se mantiene. No se encadenan temporizadores mientras haya uno pendiente.
+   */
+  private programarConfirmacion(): void {
+    if (!this.activa || this.temporizadorConfirmar !== undefined || this.medir() === this.detectado) {
       return;
     }
-    const acoplado =
-      window.outerWidth - window.innerWidth > UMBRAL_PX ||
-      window.outerHeight - window.innerHeight > UMBRAL_PX;
-    if (acoplado === this.abierto()) {
-      this.contador = 0;
-      return;
-    }
-    this.contador++;
-    if (this.contador >= CONFIRMACIONES) {
-      this.contador = 0;
-      this.abierto.set(acoplado);
-    }
+    this.temporizadorConfirmar = setTimeout(() => {
+      this.temporizadorConfirmar = undefined;
+      if (!this.activa) {
+        return;
+      }
+      const ahora = this.medir();
+      if (ahora === this.detectado) {
+        return;
+      }
+      this.detectado = ahora;
+      if (!ahora) {
+        this.descartado = false; // la causa cesa: se rearma la deteccion
+      }
+      this.abierto.set(ahora && !this.descartado);
+    }, CONFIRMACION_MS);
   }
 
   private mostrarAviso(): void {
     this.aviso.set(true);
-    clearTimeout(this.timer);
-    this.timer = setTimeout(() => this.aviso.set(false), AVISO_MS);
+    clearTimeout(this.temporizadorAviso);
+    this.temporizadorAviso = setTimeout(() => this.aviso.set(false), AVISO_MS);
   }
 }

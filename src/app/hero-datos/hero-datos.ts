@@ -13,8 +13,11 @@ interface Grupo {
   filas: Fila[];
 }
 
-/** Fecha de nacimiento (3 de marzo de 1995); la edad se calcula al abrir el modal. */
-const NACIMIENTO = { anio: 1995, mes: 3, dia: 3 };
+/**
+ * Referencia para calcular la edad: solo ano y mes, sin el dia, para que no pueda reconstruirse la fecha
+ * de nacimiento completa. La edad cambia al iniciarse el mes del cumpleanos.
+ */
+const NACIMIENTO = { anio: 1995, mes: 3 };
 
 /** Columna izquierda del hero: datos personales en formato tarjeta. */
 @Component({
@@ -83,16 +86,10 @@ export class HeroDatos {
     return lineas.join('\n') + '\n';
   }
 
-  /** Edad cumplida a la fecha actual. */
+  /** Edad a la fecha actual, con precision de mes. */
   private edad(): number {
     const hoy = new Date();
-    let edad = hoy.getFullYear() - NACIMIENTO.anio;
-    const aunNoCumple =
-      hoy.getMonth() + 1 < NACIMIENTO.mes ||
-      (hoy.getMonth() + 1 === NACIMIENTO.mes && hoy.getDate() < NACIMIENTO.dia);
-    if (aunNoCumple) {
-      edad--;
-    }
-    return edad;
+    const meses = (hoy.getFullYear() - NACIMIENTO.anio) * 12 + (hoy.getMonth() + 1 - NACIMIENTO.mes);
+    return Math.floor(meses / 12);
   }
 }

@@ -13,9 +13,8 @@
   .siguiente {
     position: fixed;
     z-index: 30;
-    left: 50%;
+    right: 12px;
     bottom: 8px;
-    transform: translateX(-50%);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -34,19 +33,21 @@
   .aviso {
     position: fixed;
     z-index: 30;
-    left: 0;
-    right: 0;
-    bottom: 54px;
+    right: 12px;
+    bottom: 52px;
     display: block;
     margin: 0;
-    text-align: center;
+    text-align: right;
     pointer-events: none;
     font-family: Consolas, 'Courier New', monospace;
     font-size: 0.8rem;
     letter-spacing: 0.18em;
     text-transform: uppercase;
+    padding: 4px 10px;
     color: var(--c-claro);
     text-shadow: 0 0 8px rgba(var(--c-claro-rgb), 0.8);
+    background: var(--panel-bg);
+    border: 1px solid var(--c-medio);
     animation: intermitente 1.6s ease-in-out infinite; /* solo opacity */
   }
 
@@ -80,8 +81,8 @@
 }
 
 @keyframes rebote {
-  0%, 100% { transform: translate(-50%, 0); }
-  50% { transform: translate(-50%, 4px); }
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
 }
 
 @keyframes intermitente {

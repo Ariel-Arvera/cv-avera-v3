@@ -124,6 +124,11 @@ li {
 }
 
 @media (max-width: 768px) {
+  /* Telefono: el pie no se muestra (la pantalla de contactos no cabe completa con el) */
+  :host {
+    display: none;
+  }
+
   ul {
     grid-template-columns: repeat(2, 1fr);
   }

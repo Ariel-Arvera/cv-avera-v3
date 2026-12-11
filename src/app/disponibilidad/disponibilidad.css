@@ -212,3 +212,17 @@
   top: 50%;
   margin-top: -6px;
 }
+
+/* Telefono: la tarjeta ocupa todo el ancho disponible, igual que el panel de contactos */
+@media (max-width: 768px) {
+  .disponibilidad {
+    width: 100%;
+  }
+}
+
+/* Flechas del lado contrario: simetricas, apuntan hacia la foto desde la derecha (<<<) */
+.flechas.espejo {
+  right: auto;
+  left: calc(100% + 8px);
+  transform: scaleX(-1);
+}

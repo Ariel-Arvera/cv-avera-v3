@@ -84,14 +84,14 @@ export const TEMAS: TemaColor[] = [
     compRgb: '255, 159, 26',
     compTexto: '#00001f',
   },
-  crearTema('Verde v2', '#00ff66', '#cc0000', '#061510'),
-  crearTema('Cian', '#00e5ff', '#ff6a00', '#06141e'),
+  crearTema('Verde v2', '#00ff66', '#ffd400', '#061510'),
+  crearTema('Cian', '#00e5ff', '#ff00cc', '#06141e'),
   crearTema('Magenta', '#ff00cc', '#00ff33', '#190b20'),
-  crearTema('Naranja', '#ff9e00', '#0061ff', '#191109'),
-  crearTema('Blanco', '#ffffff', '#94a3b8', '#0b0b12'),
+  crearTema('Naranja', '#ff9e00', '#ffe600', '#191109'),
+  crearTema('Blanco', '#ffffff', '#ff3b3b', '#0b0b12'),
   // Negro: bordes, sombras y texto exterior en #111111 sobre fondo claro. Los paneles se oscurecen, asi que
   // los acentos de dentro (claro) pasan a casi blanco para leerse.
-  crearTema('Negro', '#111111', '#777777', '#f5f5f5', {
+  crearTema('Negro', '#111111', '#00d84a', '#f5f5f5', {
     claro: '#f5f5f5',
     claroRgb: '245, 245, 245',
     medio: '#111111',

@@ -1,14 +1,17 @@
 <section class="disponibilidad" [class.visible]="scroll.stage() >= 5">
   <span class="estado-ok" aria-hidden="true">[ <b>OK</b> ] ONLINE</span>
-  <img
-    class="foto"
-    src="head.png"
-    alt="Foto de perfil"
-    role="button"
-    tabindex="0"
-    (click)="modal.abrir()"
-    (keydown.enter)="modal.abrir()"
-  />
+  <span class="foto-click">
+    <app-flechas-clic class="flechas" />
+    <img
+      class="foto"
+      src="head.png"
+      alt="Foto de perfil"
+      role="button"
+      tabindex="0"
+      (click)="modal.abrir()"
+      (keydown.enter)="modal.abrir()"
+    />
+  </span>
   <p class="mensaje">
     Abierto a nuevas propuestas
     <strong>Laborales</strong>

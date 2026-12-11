@@ -178,3 +178,17 @@
   font-weight: 400;
   color: #00ff41;
 }
+
+/* Foto con flechas a su izquierda que invitan a pulsarla */
+.foto-click {
+  position: relative;
+  display: flex;
+  flex: none;
+}
+
+.flechas {
+  position: absolute;
+  right: calc(100% + 8px);
+  top: 50%;
+  margin-top: -6px;
+}

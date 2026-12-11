@@ -1,4 +1,5 @@
 import { Component, ElementRef, effect, inject, viewChild } from '@angular/core';
+import { FlechasClic } from '../flechas-clic/flechas-clic';
 import { PerfilLayout } from '../perfil-layout';
 import { ScrollState } from '../scroll-state';
 import { PerfilModalEstado } from '../perfil-modal-estado';
@@ -17,6 +18,7 @@ const RUIDO = 0.05;
 const POSICION_Y = 0.15;
 
 @Component({
+  imports: [FlechasClic],
   selector: 'app-foto-perfil',
   templateUrl: './foto-perfil.html',
   styleUrl: './foto-perfil.css',

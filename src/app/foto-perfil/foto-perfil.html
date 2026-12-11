@@ -22,4 +22,7 @@
       <div class="vineta"></div>
     </div>
   </div>
+
+  <!-- Invita a pulsar la foto cuando esta en la posicion superior -->
+  <app-flechas-clic class="flechas" [class.visible]="scroll.stage() >= 2" [style.--h.px]="layout.resumenHeight()" />
 </div>

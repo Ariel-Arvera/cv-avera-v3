@@ -135,22 +135,23 @@ li:hover .icono {
   display: flex;
   gap: 2px;
   padding: 2px;
-  border: 1px solid rgba(var(--c-claro-rgb), 0.6);
+  border: 1px solid rgba(var(--comp-rgb, 255, 140, 0), 0.6);
 }
 
 .seg {
   width: 6px;
   height: 9px;
-  background: var(--c-claro);
+  background: var(--texto-naranja);
   opacity: 0.15;
 }
 
 .seg.on {
   opacity: 1;
+  box-shadow: 0 0 6px rgba(var(--comp-rgb, 255, 140, 0), 0.7);
 }
 
 .pct {
   font-family: Consolas, 'Courier New', monospace;
   font-size: 0.65rem;
-  color: var(--c-claro);
+  color: var(--texto-naranja);
 }

@@ -56,10 +56,56 @@ export class ScrollState {
     });
 
     window.addEventListener('scroll', () => this.onScroll(), { passive: true });
+    this.bloquearDeslizamiento();
     this.movil.addEventListener('change', () => {
       this.applyTotal();
       this.publish(window.scrollY);
     });
+  }
+
+  /**
+   * Telefono: deslizar no cambia de pantalla (solo los botones). Dentro de un panel con contenido
+   * que sobra se sigue pudiendo desplazar.
+   */
+  private bloquearDeslizamiento(): void {
+    let inicioY = 0;
+    window.addEventListener('touchstart', (e) => (inicioY = e.touches[0].clientY), { passive: true });
+    window.addEventListener(
+      'touchmove',
+      (e) => {
+        if (!this.movil.matches || e.touches.length > 1) {
+          return;
+        }
+        const bajando = e.touches[0].clientY < inicioY;
+        if (!this.hayScrollPropio(e.target, bajando)) {
+          e.preventDefault();
+        }
+      },
+      { passive: false },
+    );
+    window.addEventListener(
+      'wheel',
+      (e) => {
+        if (this.movil.matches && !this.hayScrollPropio(e.target, e.deltaY > 0)) {
+          e.preventDefault();
+        }
+      },
+      { passive: false },
+    );
+  }
+
+  /** true si algun contenedor del elemento (sin contar la pagina) puede desplazarse en ese sentido. */
+  private hayScrollPropio(destino: EventTarget | null, bajando: boolean): boolean {
+    let el = destino instanceof Element ? destino : null;
+    for (; el && el !== document.body && el !== document.documentElement; el = el.parentElement) {
+      const sobra = el.scrollHeight - el.clientHeight;
+      if (sobra > 1 && /auto|scroll/.test(getComputedStyle(el).overflowY)) {
+        if (bajando ? el.scrollTop < sobra - 1 : el.scrollTop > 0) {
+          return true;
+        }
+      }
+    }
+    return false;
   }
 
   /**
@@ -108,11 +154,27 @@ export class ScrollState {
    */
   next(): void {
     if (this.stage() === FORMACION_STAGE && this.movil.matches && this.pagina() < FORMACION_PAGES - 1) {
-      const top = this.stageStart(FORMACION_STAGE) + (this.pagina() + 1) * STEP_PX + 10;
-      window.scrollTo({ top, behavior: 'smooth' });
+      this.irAPaginaFormacion(this.pagina() + 1);
       return;
     }
     this.goTo(this.stage() + 1);
+  }
+
+  /** Retrocede una pantalla (boton de flecha arriba en telefono). */
+  previous(): void {
+    const stage = this.stage();
+    if (stage === FORMACION_STAGE && this.movil.matches && this.pagina() > 0) {
+      this.irAPaginaFormacion(this.pagina() - 1);
+    } else if (stage === FORMACION_STAGE + 1 && this.movil.matches) {
+      this.irAPaginaFormacion(FORMACION_PAGES - 1);
+    } else {
+      this.goTo(stage - 1);
+    }
+  }
+
+  private irAPaginaFormacion(pagina: number): void {
+    const top = this.stageStart(FORMACION_STAGE) + pagina * STEP_PX + 10;
+    window.scrollTo({ top, behavior: 'smooth' });
   }
 
   private publish(y: number): void {

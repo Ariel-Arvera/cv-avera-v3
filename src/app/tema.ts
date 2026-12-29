@@ -21,6 +21,9 @@ export interface TemaColor {
   /** Texto y acento fuera de los paneles (citas, titular); si faltan, los claros por defecto. */
   textoExt?: string;
   acentoExt?: string;
+  /** Degradado de la pantalla de inicio; si faltan, se derivan del color del tema. */
+  inicioColor?: string;
+  inicioOscuro?: string;
 }
 
 function rgb(hex: string): [number, number, number] {
@@ -100,6 +103,9 @@ export const TEMAS: TemaColor[] = [
     panel: 'rgba(17, 17, 17, 0.94)',
     textoExt: '#111111',
     acentoExt: '#111111',
+    // Texto exterior oscuro: el inicio degrada de blanco a gris para que se lea.
+    inicioColor: '#f5f5f5',
+    inicioOscuro: '#8c8c8c',
   }),
 ];
 
@@ -170,5 +176,13 @@ export class Tema {
     s.setProperty('--panel-bg', t.panel ?? PANEL_POR_DEFECTO);
     s.setProperty('--texto-ext', t.textoExt ?? 'var(--texto-base)');
     s.setProperty('--acento-ext', t.acentoExt ?? 'var(--c-claro)');
+    if (t.inicioColor && t.inicioOscuro) {
+      s.setProperty('--inicio-color', t.inicioColor);
+      s.setProperty('--inicio-oscuro', t.inicioOscuro);
+    } else {
+      // Vuelve a los valores de styles.css (derivados del color del tema).
+      s.removeProperty('--inicio-color');
+      s.removeProperty('--inicio-oscuro');
+    }
   }
 }

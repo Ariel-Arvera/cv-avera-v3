@@ -54,7 +54,10 @@ export class ExperienciaProfesional implements AfterViewInit, OnDestroy {
 
   /** Cuanto contenido sobra por encima del alto visible: es lo que hay que recorrer con el scroll. */
   private medir(): void {
-    this.sobra = Math.max(0, this.contenido().nativeElement.offsetHeight - this.vista().nativeElement.clientHeight);
+    // En telefono la ventana tiene su propio scroll: la pagina no desplaza el contenido.
+    this.sobra = window.matchMedia('(max-width: 768px)').matches
+      ? 0
+      : Math.max(0, this.contenido().nativeElement.offsetHeight - this.vista().nativeElement.clientHeight);
     this.scroll.setExtra(this.sobra);
     this.mover();
   }

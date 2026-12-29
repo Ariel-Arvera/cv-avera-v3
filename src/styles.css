@@ -28,6 +28,9 @@
   --grid-play: running;
   --grid-dx: 1;
   --grid-dy: -1;
+  /* Fondo de la pantalla de inicio: color del tema que se degrada a oscuro. */
+  --inicio-color: color-mix(in srgb, var(--c-medio) 75%, black);
+  --inicio-oscuro: #000;
 }
 
 html,
@@ -68,6 +71,31 @@ body::before {
   will-change: transform;
   animation: grid-scroll var(--grid-duration) linear infinite;
   animation-play-state: var(--grid-play);
+}
+
+/* Pantalla de inicio: sin cuadricula, solo el degradado del tema. Se cruza con opacity. */
+body::before {
+  transition: opacity 0.6s ease;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background: linear-gradient(135deg, var(--inicio-color) 0%, var(--inicio-oscuro) 30%);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+html.en-inicio body::before {
+  opacity: 0;
+  animation-play-state: paused;
+}
+
+html.en-inicio body::after {
+  opacity: 1;
 }
 
 @keyframes grid-scroll {

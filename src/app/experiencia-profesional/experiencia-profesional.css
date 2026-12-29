@@ -46,6 +46,14 @@
   will-change: transform;
 }
 
+/* Telefono: deslizar no cambia de pantalla; el contenido se desplaza dentro del panel. */
+@media (max-width: 768px) {
+  .vista {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
 h2 {
   color: var(--texto-cian);
   text-shadow: var(--brillo-cian);

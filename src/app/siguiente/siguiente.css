@@ -29,6 +29,11 @@
     animation: rebote 1.6s ease-in-out infinite;
   }
 
+  .siguiente.anterior {
+    right: 64px;
+    animation: none;
+  }
+
   /* Mensaje intermitente justo encima de la flecha, solo en la pantalla de inicio */
   .aviso {
     position: fixed;

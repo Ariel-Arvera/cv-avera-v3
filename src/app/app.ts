@@ -8,7 +8,6 @@ import { Botonera } from './botonera/botonera';
 import { CompetenciasTecnicas } from './competencias-tecnicas/competencias-tecnicas';
 import { DescargarCv } from './descargar-cv/descargar-cv';
 import { Citas } from './citas/citas';
-import { Disponibilidad } from './disponibilidad/disponibilidad';
 import { MasSobreMi } from './mas-sobre-mi/mas-sobre-mi';
 import { Contactos } from './contactos/contactos';
 import { ExperienciaProfesional } from './experiencia-profesional/experiencia-profesional';
@@ -33,7 +32,7 @@ import { ScrollState } from './scroll-state';
     Arranque,
     AvisoBloqueo,
     PerfilModal,
-    Disponibilidad,
+   
     MasSobreMi,
     Citas,
     DescargarCv,

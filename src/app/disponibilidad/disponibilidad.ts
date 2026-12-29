@@ -3,7 +3,7 @@ import { FlechasClic } from '../flechas-clic/flechas-clic';
 import { PerfilModalEstado } from '../perfil-modal-estado';
 import { ScrollState } from '../scroll-state';
 
-/** Tarjeta de disponibilidad laboral, debajo del panel de contactos. */
+/** Disponibilidad laboral, en el centro del pie ("mas sobre mi"). */
 @Component({
   imports: [FlechasClic],
   selector: 'app-disponibilidad',

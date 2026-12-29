@@ -23,6 +23,19 @@
   gap: 16px;
 }
 
+/* Telefono: el paso de contactos se puede desplazar para ver todo su contenido. */
+@media (max-width: 768px) {
+  .paso-contactos {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .paso-contactos > * {
+    flex-shrink: 0;
+  }
+}
+
 /* "Mas sobre mi" baja hasta el borde inferior de la pantalla (nivel del pie). */
 .paso-contactos app-mas-sobre-mi {
   margin-top: auto;

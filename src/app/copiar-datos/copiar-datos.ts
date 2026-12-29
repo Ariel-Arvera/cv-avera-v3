@@ -1,6 +1,17 @@
 import { Component, OnDestroy, input, signal } from '@angular/core';
 
-/** Boton "copiar datos": copia al portapapeles el texto (Markdown) del componente que lo contiene. */
+/** Quita las marcas de Markdown. De un enlace se conserva la URL solo si el texto no la muestra ya. */
+export function aTextoPlano(md: string): string {
+  return md
+    .replace(/\[([^\]]*)\]\(([^)]*)\)/g, (_, valor: string, href: string) => {
+      const destino = href.replace(/^(mailto:|tel:|https?:\/\/(www\.)?)/, '').replace(/\/$/, '');
+      return valor.replace(/\s/g, '').includes(destino) ? valor : `${valor} (${href})`;
+    })
+    .replace(/^#+ /gm, '')
+    .replace(/\*\*/g, '');
+}
+
+/** Boton "copiar datos": copia al portapapeles, en texto plano, los datos del componente que lo contiene. */
 @Component({
   selector: 'app-copiar-datos',
   templateUrl: './copiar-datos.html',
@@ -14,7 +25,7 @@ export class CopiarDatos implements OnDestroy {
 
   protected async copiar(): Promise<void> {
     try {
-      await navigator.clipboard.writeText(this.texto());
+      await navigator.clipboard.writeText(aTextoPlano(this.texto()));
       this.estado.set('copiado');
     } catch {
       this.estado.set('error');

@@ -2,39 +2,17 @@
   display: block;
 }
 
-/* Tarjeta compacta y centrada: foto, mensaje y boton en columna. */
+/* Bloque centrado dentro del pie: foto, mensaje y boton en columna. El panel lo pone "mas sobre mi". */
 .disponibilidad {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14px;
+  gap: 18px;
   box-sizing: border-box;
-  width: min(100%, 320px);
-  margin: 28px auto 0; /* separada del panel de contactos */
-  padding: 20px 24px;
+  padding: 0 24px;
   text-align: center;
   color: var(--texto-base);
   font-family: system-ui, sans-serif;
-  background: var(--panel-bg);
-  border: 1px solid var(--c-medio);
-  box-shadow:
-    0 0 16px rgba(var(--c-medio-rgb), 0.5),
-    var(--sombra-solida);
-  opacity: 0;
-  transform: translateY(16px);
-  pointer-events: none;
-  transition:
-    opacity 0.45s ease,
-    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.disponibilidad.visible {
-  opacity: 1;
-  transform: translateY(0);
-  pointer-events: auto;
-  transition:
-    opacity 0.8s ease 0.45s,
-    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.45s;
 }
 
 /* Foto de perfil 1:1 */
@@ -76,6 +54,7 @@
 }
 
 .contacto {
+  font-weight: 700;
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -113,55 +92,15 @@
   text-shadow: 0 0 6px rgba(var(--comp-rgb, 255, 140, 0), 0.6);
 }
 
-/* Led verde: late (escala y brillo) y emite un anillo de pulsacion. Verde fijo, no depende del tema. */
-.led {
-  position: relative;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #00ff41;
-  box-shadow: 0 0 8px 2px rgba(0, 255, 65, 0.8);
-  animation: led-latido 1.2s ease-in-out infinite;
-}
-
-.led::after {
-  content: '';
-  position: absolute;
-  inset: -4px;
-  border-radius: 50%;
-  border: 1px solid #00ff41;
-  opacity: 0;
-  animation: led-pulso 1.2s ease-out infinite;
-}
-
-@keyframes led-latido {
-  0%, 100% {
-    transform: scale(0.85);
-    opacity: 0.8;
-  }
-  50% {
-    transform: scale(1.15);
-    opacity: 1;
-  }
-}
-
-@keyframes led-pulso {
-  0% {
-    opacity: 0.9;
-    transform: scale(0.6);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(2);
-  }
+.invitacion {
+  margin: 0;
+  font-size: 0.85rem;
 }
 
 /* Pantallas bajas (laptops): tarjeta mas compacta para que el paso de contactos quepa entero. */
 @media (min-width: 769px) and (max-height: 860px) {
   .disponibilidad {
-    gap: 8px;
-    padding: 12px 24px;
-    margin-top: 12px;
+    gap: 14px;
   }
 
   .foto {
@@ -181,24 +120,6 @@
   }
 }
 
-/* Estado tipo consola en la esquina de la tarjeta. */
-.estado-ok {
-  position: absolute;
-  top: 8px;
-  right: 10px;
-  font-family: Consolas, 'Courier New', monospace;
-  font-size: 0.6rem;
-  letter-spacing: 0.1em;
-  line-height: 1;
-  color: var(--c-claro);
-  opacity: 0.85;
-}
-
-.estado-ok b {
-  font-weight: 400;
-  color: #00ff41;
-}
-
 /* Foto con flechas a su izquierda que invitan a pulsarla */
 .foto-click {
   position: relative;
@@ -211,13 +132,6 @@
   right: calc(100% + 8px);
   top: 50%;
   margin-top: -6px;
-}
-
-/* Telefono: la tarjeta ocupa todo el ancho disponible, igual que el panel de contactos */
-@media (max-width: 768px) {
-  .disponibilidad {
-    width: 100%;
-  }
 }
 
 /* Flechas del lado contrario: simetricas, apuntan hacia la foto desde la derecha (<<<) */

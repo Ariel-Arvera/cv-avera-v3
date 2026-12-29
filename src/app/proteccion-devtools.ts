@@ -12,14 +12,14 @@ const CONFIRMACION_MS = 600;
 /** Diferencia (px) entre ventana exterior e interior a partir de la cual se asume un panel acoplado. */
 const UMBRAL_PX = 200;
 
-/** Acciones normales del navegador que no se interceptan (cambiar a true para volver a bloquearlas). */
-const BLOQUEAR_MENU_CONTEXTUAL = false;
+/** Acciones normales del navegador que se interceptan (true) o se permiten (false). */
+const BLOQUEAR_MENU_CONTEXTUAL = true;
 const BLOQUEAR_GUARDAR = false;
 
 /**
  * Barrera disuasoria frente a la apertura de las herramientas de desarrollo del navegador.
  *
- * - Bloquea los atajos de inspeccion (F12, Ctrl/Cmd + Shift + I / J / C, Ctrl/Cmd + U).
+ * - Bloquea el clic derecho y los atajos de inspeccion (F12, Ctrl/Cmd + Shift + I / J / C, Ctrl/Cmd + U).
  * - Detecta un panel acoplado a la ventana por la diferencia entre el tamano exterior e interior,
  *   normalizada por el zoom del navegador, y exige que la condicion se mantenga tras una espera.
  * - Se recupera sola al cesar la causa y el visitante puede descartar el aviso (falso positivo):

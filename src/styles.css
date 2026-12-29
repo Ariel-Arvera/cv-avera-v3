@@ -175,7 +175,6 @@ html.en-inicio body::after {
 .experiencia::before,
 .formacion::before,
 .contactos::before,
-.disponibilidad::before,
 .mas-sobre-mi::before,
 app-foto-perfil .foto::before {
   content: '';
@@ -191,7 +190,6 @@ app-foto-perfil .foto::before {
   animation: glitch-borde 6s steps(1, end) infinite;
 }
 
-.disponibilidad,
 .mas-sobre-mi {
   position: relative;
 }
@@ -202,7 +200,6 @@ app-foto-perfil .foto::before {
 .experiencia::before { animation-duration: 11.5s; animation-delay: -3s; }
 .formacion::before { animation-duration: 12.5s; animation-delay: -4s; }
 .contactos::before { animation-duration: 14s; animation-delay: -5s; }
-.disponibilidad::before { animation-duration: 13.5s; animation-delay: -2.5s; }
 .mas-sobre-mi::before { animation-duration: 12.5s; animation-delay: -1.5s; }
 app-foto-perfil .foto::before { animation-duration: 12s; animation-delay: -3.5s; }
 
@@ -211,7 +208,6 @@ app-foto-perfil .foto::before { animation-duration: 12s; animation-delay: -3.5s;
 .experiencia:not(.visible)::before,
 .formacion:not(.visible)::before,
 .contactos:not(.visible)::before,
-.disponibilidad:not(.visible)::before,
 .mas-sobre-mi:not(.visible)::before {
   animation-play-state: paused;
 }
@@ -247,7 +243,6 @@ app-foto-perfil .foto::before { animation-duration: 12s; animation-delay: -3.5s;
 .experiencia { animation: glitch-sombra 11.5s steps(1, end) -3s infinite; }
 .formacion { animation: glitch-sombra 12.5s steps(1, end) -4s infinite; }
 .contactos { animation: glitch-sombra 14s steps(1, end) -5s infinite; }
-.disponibilidad { animation: glitch-sombra 13.5s steps(1, end) -2.5s infinite; }
 .mas-sobre-mi { animation: glitch-sombra 12.5s steps(1, end) -1.5s infinite; }
 app-foto-perfil .foto { animation: glitch-sombra 12s steps(1, end) -3.5s infinite; }
 
@@ -256,7 +251,6 @@ app-foto-perfil .foto { animation: glitch-sombra 12s steps(1, end) -3.5s infinit
 .experiencia:not(.visible),
 .formacion:not(.visible),
 .contactos:not(.visible),
-.disponibilidad:not(.visible),
 .mas-sobre-mi:not(.visible) {
   animation-play-state: paused;
 }
@@ -298,8 +292,7 @@ app-foto-perfil .foto { animation: glitch-sombra 12s steps(1, end) -3.5s infinit
 .competencias,
 .experiencia,
 .formacion,
-.contactos,
-.disponibilidad {
+.contactos {
   position: relative;
 }
 
@@ -487,16 +480,6 @@ app-foto-perfil .foto { animation: glitch-sombra 12s steps(1, end) -3.5s infinit
   .experiencia {
     max-height: calc(100vh - 160px - 52px) !important;
     padding: 14px 16px !important;
-  }
-
-  /* "Mas sobre mi": solo iconos, en una fila. */
-  .mas-sobre-mi .texto {
-    display: none !important;
-  }
-
-  .mas-sobre-mi ul {
-    grid-template-columns: repeat(5, 1fr) !important;
-    justify-items: center;
   }
 
   /* Formacion academica: una pantalla por bloque (data-p); el scroll/flecha cambia data-pagina. */

@@ -6,11 +6,13 @@
 }
 
 .copiar {
-  padding: 6px 12px;
-  font-family: system-ui, sans-serif;
-  font-size: 0.7rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 50%;
   color: #fff;
   background: rgba(0, 0, 40, 0.8);
   border: 1px solid var(--c-medio);
@@ -39,9 +41,7 @@
   clip-path: inset(50%);
 }
 
-/* El icono solo se muestra en telefono (ver styles.css). */
 .icono-copiar {
-  display: none;
   width: 18px;
   height: 18px;
 }

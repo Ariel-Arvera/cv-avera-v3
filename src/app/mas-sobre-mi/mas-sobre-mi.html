@@ -1,6 +1,6 @@
 <section class="mas-sobre-mi" [class.visible]="scroll.stage() >= 5">
   <div class="otra-web">
-    <p class="invitacion">Visita mi otra Web...</p>
+    <h2>VISITA MI OTRA WEB...</h2>
     <div class="con-flechas">
       <app-flechas-clic />
       <a class="retrato" [attr.href]="urlOtraWeb || null" target="_blank" rel="noopener noreferrer">
@@ -11,7 +11,7 @@
     </div>
   </div>
   <div class="aficiones">
-  <h2>Y POR ÚLTIMO, MÁS SOBRE MÍ...</h2>
+  <h3>Y POR ÚLTIMO, MÁS SOBRE MÍ...</h3>
   <ul>
     @for (a of aficiones; track a.icono) {
       <li>

@@ -11,8 +11,10 @@
     <app-botonera />
   </div>
   <app-competencias-tecnicas />
-  <app-experiencia-profesional />
-  <app-formacion-academica />
+  <div class="paso-carrera" [class.visible]="scroll.stage() === 3">
+    <app-experiencia-profesional />
+    <app-formacion-academica />
+  </div>
   <div class="paso-contactos">
     <app-contactos />
     <app-mas-sobre-mi />

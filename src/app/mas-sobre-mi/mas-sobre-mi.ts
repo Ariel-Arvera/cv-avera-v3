@@ -8,8 +8,8 @@ interface Afición {
   texto: string;
 }
 
-/** Direccion de la otra web. De momento, el perfil de Instagram. */
-const URL_OTRA_WEB = 'https://www.instagram.com/doom__ink';
+/** Direccion de la otra web. Portafolio de ilustracion. */
+const URL_OTRA_WEB = 'https://portafolio-doom__ink.amplify.app/';
 
 /** "Mas sobre mi": pie con la otra web y las aficiones. */
 @Component({

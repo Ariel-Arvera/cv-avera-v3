@@ -77,7 +77,7 @@ function crearTema(
 
 export const TEMAS: TemaColor[] = [
   {
-    nombre: 'Verde',
+    nombre: 'Verde neón',
     claro: '#00ff41',
     medio: '#008000',
     medio2: '#00b300',
@@ -87,7 +87,7 @@ export const TEMAS: TemaColor[] = [
     compRgb: '255, 159, 26',
     compTexto: '#00001f',
   },
-  crearTema('Verde v2', '#00ff66', '#ffd400', '#061510'),
+  crearTema('Verde esmeralda', '#00ff66', '#ffd400', '#061510'),
   crearTema('Cian', '#00e5ff', '#ff00cc', '#06141e'),
   crearTema('Magenta', '#ff00cc', '#00ff33', '#190b20'),
   crearTema('Naranja', '#ff9e00', '#ffe600', '#191109'),

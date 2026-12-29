@@ -41,6 +41,14 @@
   margin-top: auto;
 }
 
+/* Pie de borde a borde: compensa los margenes de .stage. */
+@media (min-width: 769px) {
+  .paso-contactos app-mas-sobre-mi {
+    margin-inline: -96px -24px;
+    margin-bottom: -24px;
+  }
+}
+
 /* Los componentes de cada paso comparten la misma celda: uno reemplaza al otro. */
 .stage > * {
   grid-area: 1 / 1;
@@ -60,5 +68,33 @@
 @media (min-width: 769px) and (max-height: 860px) {
   .paso-contactos {
     gap: 12px;
+  }
+}
+
+/* Telefono: pie de borde a borde y hasta abajo; el boton HOME queda encima de su margen inferior.
+   El margen negativo va en el contenedor con scroll para que no recorte el pie. */
+@media (max-width: 768px) {
+  .paso-contactos {
+    margin: 0 -12px -52px;
+    padding-inline: 12px;
+  }
+
+  .paso-contactos app-mas-sobre-mi {
+    margin-inline: -12px;
+  }
+}
+
+/* Escritorio: el contenedor de experiencia y formacion no existe a efectos de maquetacion. */
+.paso-carrera {
+  display: contents;
+}
+
+.paso-carrera > * {
+  grid-area: 1 / 1;
+}
+
+@media (max-width: 768px) {
+  .paso-carrera {
+    display: block;
   }
 }

@@ -18,19 +18,33 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 44px;
-    height: 36px;
+    width: 40px;
+    height: 40px;
     padding: 0;
     cursor: pointer;
-    color: var(--c-claro);
-    background: var(--panel-bg);
-    border: 1px solid var(--c-medio);
-    box-shadow: 0 0 12px rgba(var(--c-medio-rgb), 0.5);
+    /* Mismo aspecto que el boton de descargar CV. */
+    border-radius: 50%;
+    color: var(--comp-texto, #00001f);
+    background: var(--texto-naranja);
+    border: 0;
+    box-shadow: 0 0 12px rgba(var(--comp-rgb, 255, 140, 0), 0.5);
     animation: rebote 1.6s ease-in-out infinite;
   }
 
+  /* Flecha de la pantalla de inicio y boton de inicio: un 50% mas grandes. */
+  .siguiente.grande {
+    width: 60px;
+    height: 60px;
+  }
+
+  .siguiente.grande svg,
+  .home svg {
+    width: 33px;
+    height: 33px;
+  }
+
   .siguiente.anterior {
-    right: 64px;
+    right: 62px;
     animation: none;
   }
 
@@ -39,7 +53,7 @@
     position: fixed;
     z-index: 30;
     right: 12px;
-    bottom: 52px;
+    bottom: 76px;
     display: block;
     margin: 0;
     text-align: right;
@@ -61,17 +75,18 @@
     z-index: 30;
     right: 12px;
     bottom: 8px;
-    display: block;
-    height: 36px;
-    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    padding: 0;
     cursor: pointer;
-    font-family: Consolas, monospace;
-    font-size: 0.8rem;
-    letter-spacing: 0.12em;
-    color: var(--c-claro);
-    background: var(--panel-bg);
-    border: 1px solid var(--c-medio);
-    box-shadow: 0 0 12px rgba(var(--c-medio-rgb), 0.5);
+    border-radius: 50%;
+    color: var(--comp-texto, #00001f);
+    background: var(--texto-naranja);
+    border: 0;
+    box-shadow: 0 0 12px rgba(var(--comp-rgb, 255, 140, 0), 0.5);
   }
 
   .siguiente svg {

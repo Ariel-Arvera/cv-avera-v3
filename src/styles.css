@@ -176,7 +176,6 @@ html.en-inicio body::after {
 .experiencia::before,
 .formacion::before,
 .contactos::before,
-.mas-sobre-mi::before,
 app-foto-perfil .foto::before {
   content: '';
   position: absolute;
@@ -201,15 +200,13 @@ app-foto-perfil .foto::before {
 .experiencia::before { animation-duration: 11.5s; animation-delay: -3s; }
 .formacion::before { animation-duration: 12.5s; animation-delay: -4s; }
 .contactos::before { animation-duration: 14s; animation-delay: -5s; }
-.mas-sobre-mi::before { animation-duration: 12.5s; animation-delay: -1.5s; }
 app-foto-perfil .foto::before { animation-duration: 12s; animation-delay: -3.5s; }
 
 .resumen:not(.visible)::before,
 .competencias:not(.visible)::before,
 .experiencia:not(.visible)::before,
 .formacion:not(.visible)::before,
-.contactos:not(.visible)::before,
-.mas-sobre-mi:not(.visible)::before {
+.contactos:not(.visible)::before {
   animation-play-state: paused;
 }
 
@@ -244,15 +241,13 @@ app-foto-perfil .foto::before { animation-duration: 12s; animation-delay: -3.5s;
 .experiencia { animation: glitch-sombra 11.5s steps(1, end) -3s infinite; }
 .formacion { animation: glitch-sombra 12.5s steps(1, end) -4s infinite; }
 .contactos { animation: glitch-sombra 14s steps(1, end) -5s infinite; }
-.mas-sobre-mi { animation: glitch-sombra 12.5s steps(1, end) -1.5s infinite; }
 app-foto-perfil .foto { animation: glitch-sombra 12s steps(1, end) -3.5s infinite; }
 
 .resumen:not(.visible),
 .competencias:not(.visible),
 .experiencia:not(.visible),
 .formacion:not(.visible),
-.contactos:not(.visible),
-.mas-sobre-mi:not(.visible) {
+.contactos:not(.visible) {
   animation-play-state: paused;
 }
 
@@ -364,8 +359,12 @@ app-foto-perfil .foto { animation: glitch-sombra 12s steps(1, end) -3.5s infinit
   }
 
   app-descargar-cv .descargar.lateral .fondo,
-  app-descargar-cv .descargar.esquina .fondo {
-    transform: scaleX(0.2);
+  app-descargar-cv .descargar.esquina .fondo,
+  app-descargar-cv .descargar.esquina:hover .fondo,
+  app-descargar-cv .descargar.esquina:focus-visible .fondo {
+    width: 40px;
+    border-radius: 50%;
+    transform: none !important;
   }
 
   app-descargar-cv .descargar.lateral .contenido,
@@ -414,19 +413,6 @@ app-foto-perfil .foto { animation: glitch-sombra 12s steps(1, end) -3.5s infinit
 
   .selector {
     transition: opacity 0.3s ease;
-  }
-
-  /* "Copiar datos": solo el icono. */
-  .copiar .etiqueta {
-    display: none !important;
-  }
-
-  .copiar .icono-copiar {
-    display: block !important;
-  }
-
-  .copiar {
-    padding: 8px 10px !important;
   }
 
   /* Perfil: texto y titular mas compactos; botonera en 2 columnas. */
@@ -483,28 +469,56 @@ app-foto-perfil .foto { animation: glitch-sombra 12s steps(1, end) -3.5s infinit
     padding: 14px 16px !important;
   }
 
-  /* Formacion academica: una pantalla por bloque (data-p); el scroll/flecha cambia data-pagina. */
-  .formacion [data-p] {
-    display: none !important;
+  /* Experiencia y formacion en un unico panel con scroll propio. */
+  .paso-carrera {
+    position: relative;
+    align-self: start;
+    max-height: calc(100vh - 160px - 52px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--panel-bg);
+    border: 1px solid var(--c-medio);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.45s ease;
   }
 
-  .formacion[data-pagina='0'] [data-p~='0'],
-  .formacion[data-pagina='1'] [data-p~='1'],
-  .formacion[data-pagina='2'] [data-p~='2'],
-  .formacion[data-pagina='3'] [data-p~='3'] {
-    display: block !important;
+  .paso-carrera.visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .paso-carrera .experiencia,
+  .paso-carrera .formacion {
+    max-height: none !important;
+    overflow: visible !important;
+    opacity: 1 !important;
+    transform: none !important;
+    pointer-events: inherit !important;
+    background: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .paso-carrera .experiencia::before,
+  .paso-carrera .experiencia::after,
+  .paso-carrera .formacion::before,
+  .paso-carrera .formacion::after {
+    display: none;
   }
 }
 
-/* Contactos: "copiar datos" es solo un icono en la esquina del panel. */
-.contactos .copiar {
-  padding: 8px 10px;
-}
-
-.contactos .copiar .etiqueta {
+/* Contactos: sin la mira del borde superior (caia sobre la barra divisoria). */
+.contactos .mira {
   display: none;
 }
 
-.contactos .copiar .icono-copiar {
-  display: block;
+/* Telefono: la ventana de experiencia no es un contenedor de scroll propio; si lo fuera, retendria
+   el gesto y el panel unico no se desplazaria al deslizar sobre ella. */
+@media (max-width: 768px) {
+  .paso-carrera .experiencia .vista {
+    overflow: visible;
+  }
 }

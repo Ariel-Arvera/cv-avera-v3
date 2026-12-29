@@ -16,12 +16,10 @@
   font-family: system-ui, sans-serif;
   color: var(--c-claro);
   background: rgba(0, 0, 40, 0.8);
-  border: 1px solid var(--c-medio);
-  box-shadow: 0 0 10px rgba(var(--c-medio-rgb), 0.5);
 }
 
 .nombre {
-  min-width: 72px;
+  min-width: 140px; /* ancho fijo: las flechas no se mueven al cambiar de nombre */
   text-align: center;
   font-size: 0.7rem;
   letter-spacing: 0.15em;

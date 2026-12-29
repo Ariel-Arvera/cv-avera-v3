@@ -13,9 +13,8 @@ const HOLD_START_PX = 260;
 const HOLD_END_PX = 100;
 /** Tiempo (ms) que se retiene al usuario en el primer paso antes de dejarle avanzar mas. */
 const FIRST_STAGE_DWELL_MS = 900;
-/** Paso de formacion academica: en telefono se reparte en varias pantallas (ver paginas). */
+/** Paso de formacion academica: en telefono se muestra junto a experiencia, sin paso propio. */
 const FORMACION_STAGE = 4;
-const FORMACION_PAGES = 4;
 /** Ancho maximo (px) considerado telefono. */
 const MOVIL_QUERY = '(max-width: 768px)';
 /** Scroll total (px) de la pagina con todos los pasos de largo STEP_PX. */
@@ -26,8 +25,6 @@ export class ScrollState {
   /** 0 = inicio; cada paso de scroll agrega un componente nuevo. */
   readonly stage = signal(0);
 
-  /** Pantalla actual dentro de formacion academica (solo telefono; 0 en el resto de casos). */
-  readonly pagina = signal(0);
   private readonly movil = window.matchMedia(MOVIL_QUERY);
 
   /** Scroll extra (px) que necesita el paso largo para recorrer todo su contenido. */
@@ -148,44 +145,20 @@ export class ScrollState {
     return Math.min(1, Math.max(0, (y - start) / this.extra));
   }
 
-  /**
-   * Avanza al siguiente componente; dentro de formacion academica (telefono) antes pasa por
-   * sus pantallas internas.
-   */
+  /** Avanza al siguiente componente (en telefono, formacion va incluida en experiencia). */
   next(): void {
-    if (this.stage() === FORMACION_STAGE && this.movil.matches && this.pagina() < FORMACION_PAGES - 1) {
-      this.irAPaginaFormacion(this.pagina() + 1);
-      return;
-    }
-    this.goTo(this.stage() + 1);
+    const siguiente = this.stage() + 1;
+    this.goTo(this.movil.matches && siguiente === FORMACION_STAGE ? siguiente + 1 : siguiente);
   }
 
-  /** Retrocede una pantalla (boton de flecha arriba en telefono). */
+  /** Retrocede un componente (boton de flecha arriba en telefono). */
   previous(): void {
-    const stage = this.stage();
-    if (stage === FORMACION_STAGE && this.movil.matches && this.pagina() > 0) {
-      this.irAPaginaFormacion(this.pagina() - 1);
-    } else if (stage === FORMACION_STAGE + 1 && this.movil.matches) {
-      this.irAPaginaFormacion(FORMACION_PAGES - 1);
-    } else {
-      this.goTo(stage - 1);
-    }
-  }
-
-  private irAPaginaFormacion(pagina: number): void {
-    const top = this.stageStart(FORMACION_STAGE) + pagina * STEP_PX + 10;
-    window.scrollTo({ top, behavior: 'smooth' });
+    const anterior = this.stage() - 1;
+    this.goTo(this.movil.matches && anterior === FORMACION_STAGE ? anterior - 1 : anterior);
   }
 
   private publish(y: number): void {
-    const stage = this.stageFor(y);
-    this.stage.set(stage);
-    const dentro = y - this.stageStart(FORMACION_STAGE);
-    this.pagina.set(
-      stage === FORMACION_STAGE && this.movil.matches
-        ? Math.min(FORMACION_PAGES - 1, Math.max(0, Math.floor(dentro / STEP_PX)))
-        : 0,
-    );
+    this.stage.set(this.stageFor(y));
   }
 
   /** Desplaza la pagina (con animacion) hasta el paso indicado. */
@@ -193,13 +166,24 @@ export class ScrollState {
     // Navegar a proposito (boton o punto del indice) no se limita al primer paso.
     this.unlocked = true;
     clearTimeout(this.unlockTimer);
+    if (this.movil.matches && (stage === LONG_STAGE || stage === FORMACION_STAGE)) {
+      this.mostrarEnCarrera(stage === FORMACION_STAGE);
+      stage = LONG_STAGE;
+    }
     const top = stage <= 0 ? 0 : this.stageStart(stage) + 10;
     window.scrollTo({ top, behavior: 'smooth' });
   }
 
+  /** Telefono: coloca el panel unico en experiencia (arriba) o en formacion academica. */
+  private mostrarEnCarrera(formacion: boolean): void {
+    const panel = document.querySelector<HTMLElement>('.paso-carrera');
+    const destino = panel?.querySelector<HTMLElement>('app-formacion-academica');
+    panel?.scrollTo({ top: formacion && destino ? destino.offsetTop : 0 });
+  }
+
   private stageLength(stage: number): number {
     if (stage === FORMACION_STAGE && this.movil.matches) {
-      return FORMACION_PAGES * STEP_PX;
+      return 0;
     }
     return stage === LONG_STAGE ? HOLD_START_PX + this.extra + HOLD_END_PX : STEP_PX;
   }

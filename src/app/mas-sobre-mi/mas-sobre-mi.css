@@ -9,11 +9,8 @@
   padding: 12px 24px 12px;
   color: var(--texto-base);
   font-family: system-ui, sans-serif;
+  /* Pie estandar: sin bordes ni sombra, solo el fondo. */
   background: var(--panel-bg);
-  border: 1px solid var(--c-medio);
-  box-shadow:
-    0 0 16px rgba(var(--c-medio-rgb), 0.5),
-    var(--sombra-solida);
   opacity: 0;
   transform: translateY(16px);
   pointer-events: none;
@@ -40,6 +37,15 @@ h2 {
   letter-spacing: 0.15em;
   color: var(--texto-cian);
   text-shadow: var(--brillo-cian);
+}
+
+/* Subtitulo con el mismo formato que los nombres de empresa. */
+h3 {
+  margin: 0 0 8px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--texto-naranja);
 }
 
 /* Aficiones en una fila horizontal. */
@@ -69,20 +75,14 @@ li {
 
 .aficiones {
   padding-top: 14px;
-  border-top: 1px solid var(--c-medio);
 }
 
 .otra-web {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   gap: 18px;
-  text-align: center;
-}
-
-.invitacion {
-  margin: 0;
-  font-size: 0.85rem;
+  text-align: left;
 }
 
 .con-flechas {
@@ -115,7 +115,10 @@ li {
   animation: levitar 3s ease-in-out infinite; /* solo transform */
   image-rendering: pixelated;
   border: 1px solid var(--c-medio);
-  box-shadow: 0 0 12px rgba(var(--c-medio-rgb), 0.6);
+  /* Sombra solida desplazada, como la de los paneles. */
+  box-shadow:
+    0 0 12px rgba(var(--c-medio-rgb), 0.6),
+    var(--sombra-solida);
 }
 
 
@@ -136,7 +139,6 @@ li {
   white-space: nowrap;
   color: #fff;
   background: rgba(0, 0, 40, 0.92);
-  border: 1px solid var(--c-medio);
   pointer-events: none;
   opacity: 0;
   transform: translate(-50%, 4px);
@@ -241,5 +243,52 @@ li {
 @media (max-width: 768px) {
   .aficiones {
     display: none;
+  }
+}
+
+/* Telefono: el titulo y el retrato de la otra web van centrados. */
+@media (max-width: 768px) {
+  .otra-web {
+    align-items: center;
+    text-align: center;
+  }
+
+  .otra-web h2 {
+    text-align: center;
+  }
+}
+
+/* El retrato y sus flechas van centrados en el pie; el titulo queda a la izquierda. */
+.otra-web .con-flechas {
+  align-self: center;
+}
+
+/* Tooltip estilo consola: fuente monoespaciada, "> " inicial, cursor intermitente y puntero. */
+.globo {
+  font-family: Consolas, 'Courier New', monospace;
+  color: var(--c-claro);
+  text-shadow: 0 0 8px rgba(var(--c-claro-rgb), 0.8);
+  background: repeating-linear-gradient(rgba(0, 0, 0, 0.94) 0 2px, rgba(var(--c-medio-rgb), 0.22) 2px 3px), #000;
+}
+
+.globo::before {
+  content: '> ';
+}
+
+.globo::after {
+  content: '_';
+  animation: cursor 1s steps(1, end) infinite; /* solo opacity */
+}
+
+@keyframes cursor {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Telefono: margen inferior para el boton HOME. Va aqui y no en el host, que se ve en todos los pasos. */
+@media (max-width: 768px) {
+  .mas-sobre-mi {
+    padding-bottom: 60px;
   }
 }

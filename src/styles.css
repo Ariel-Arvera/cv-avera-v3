@@ -424,7 +424,7 @@ app-foto-perfil .foto { animation: glitch-sombra 12s steps(1, end) -3.5s infinit
   .resumen {
     padding: 10px 16px !important;
     line-height: 1.4 !important;
-    max-height: calc(100vh - 160px - 52px - 150px) !important;
+    max-height: calc(100dvh - 160px - 52px - 150px) !important;
   }
 
   .resumen p {
@@ -460,12 +460,12 @@ app-foto-perfil .foto { animation: glitch-sombra 12s steps(1, end) -3.5s infinit
   /* Paneles con scroll propio: caben en la zona disponible. */
   .competencias,
   .formacion {
-    max-height: calc(100vh - 160px - 52px) !important;
+    max-height: calc(100dvh - 160px - 52px) !important;
     padding: 14px 16px !important;
   }
 
   .experiencia {
-    max-height: calc(100vh - 160px - 52px) !important;
+    max-height: calc(100dvh - 160px - 52px) !important;
     padding: 14px 16px !important;
   }
 
@@ -473,7 +473,7 @@ app-foto-perfil .foto { animation: glitch-sombra 12s steps(1, end) -3.5s infinit
   .paso-carrera {
     position: relative;
     align-self: start;
-    max-height: calc(100vh - 160px - 52px);
+    max-height: calc(100dvh - 160px - 52px);
     overflow-y: auto;
     overscroll-behavior: contain;
     background: var(--panel-bg);
@@ -529,5 +529,23 @@ app-foto-perfil .foto { animation: glitch-sombra 12s steps(1, end) -3.5s infinit
   .competencias::before,
   .competencias::after {
     display: none;
+  }
+}
+
+/* Telefono: la fila de .stage mide lo que la zona visible (no lo que el panel mas alto), y el paso
+   de contactos se desplaza entero hasta el final del pie. Los alto maximos usan dvh, que descuenta
+   las barras del navegador. */
+@media (max-width: 768px) {
+  .stage {
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .paso-contactos .contactos {
+    max-height: none !important;
+    overflow: visible;
+  }
+
+  .paso-contactos .mas-sobre-mi {
+    padding-bottom: 80px;
   }
 }

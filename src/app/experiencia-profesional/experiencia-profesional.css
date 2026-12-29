@@ -6,7 +6,7 @@
   position: relative;
   box-sizing: border-box;
   width: 100%;
-  max-height: calc(100vh - 204px);
+  max-height: calc(100dvh - 204px);
   display: flex;
   flex-direction: column;
   overflow: hidden;

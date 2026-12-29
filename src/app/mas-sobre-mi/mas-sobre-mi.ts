@@ -1,5 +1,4 @@
 import { Component, inject } from '@angular/core';
-import { Disponibilidad } from '../disponibilidad/disponibilidad';
 import { FlechasClic } from '../flechas-clic/flechas-clic';
 import { ScrollState } from '../scroll-state';
 
@@ -9,12 +8,12 @@ interface Afición {
   texto: string;
 }
 
-/** Direccion de la otra web. Vacia: el retrato se muestra sin enlace. */
-const URL_OTRA_WEB = '';
+/** Direccion de la otra web. De momento, el perfil de Instagram. */
+const URL_OTRA_WEB = 'https://www.instagram.com/doom__ink';
 
-/** "Mas sobre mi": pie con la otra web, la disponibilidad laboral y las aficiones. */
+/** "Mas sobre mi": pie con la otra web y las aficiones. */
 @Component({
-  imports: [Disponibilidad, FlechasClic],
+  imports: [FlechasClic],
   selector: 'app-mas-sobre-mi',
   templateUrl: './mas-sobre-mi.html',
   styleUrl: './mas-sobre-mi.css',

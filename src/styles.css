@@ -62,6 +62,7 @@ body::before {
   /* Un margen de una celda en cada lado: al desplazar la capa nunca se ve el borde. */
   inset: calc(var(--grid-size) * -1);
   pointer-events: none;
+  opacity: 0.4; /* 60% de transparencia */
   background-image:
     linear-gradient(var(--grid-color) 1px, transparent 1px),
     linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
@@ -493,4 +494,17 @@ app-foto-perfil .foto { animation: glitch-sombra 12s steps(1, end) -3.5s infinit
   .formacion[data-pagina='3'] [data-p~='3'] {
     display: block !important;
   }
+}
+
+/* Contactos: "copiar datos" es solo un icono en la esquina del panel. */
+.contactos .copiar {
+  padding: 8px 10px;
+}
+
+.contactos .copiar .etiqueta {
+  display: none;
+}
+
+.contactos .copiar .icono-copiar {
+  display: block;
 }

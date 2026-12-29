@@ -1,15 +1,14 @@
 <section class="mas-sobre-mi" [class.visible]="scroll.stage() >= 5">
-  <app-disponibilidad />
   <div class="otra-web">
-    <p class="invitacion">O también puedes seguirme en...</p>
+    <p class="invitacion">Visita mi otra Web...</p>
     <div class="con-flechas">
       <app-flechas-clic />
       <a class="retrato" [attr.href]="urlOtraWeb || null" target="_blank" rel="noopener noreferrer">
         <img src="otra-web.png" width="96" height="96" alt="Ir a mi otra web" />
+        <span class="globo" role="tooltip">DOOM__INK</span>
       </a>
       <app-flechas-clic class="espejo" />
     </div>
-    <a class="marca" href="https://www.instagram.com/doom__ink" target="_blank" rel="noopener noreferrer">DOOM__INK</a>
   </div>
   <div class="aficiones">
   <h2>Y POR ÚLTIMO, MÁS SOBRE MÍ...</h2>

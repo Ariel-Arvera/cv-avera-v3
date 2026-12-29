@@ -41,6 +41,36 @@ h2 {
   letter-spacing: 0.15em;
 }
 
+/* Dos bloques uno al lado del otro: datos de contacto y contacto directo. */
+.cuerpo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+}
+
+.directo {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-left: 1px solid var(--c-medio);
+}
+
+/* Telefono: un bloque debajo del otro. */
+@media (max-width: 768px) {
+  .cuerpo {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .directo {
+    border-left: 0;
+    border-top: 1px solid var(--c-medio);
+    padding-top: 16px;
+  }
+}
+
 dl {
   display: grid;
   grid-template-columns: max-content 1fr;

@@ -1,3 +1,4 @@
+import { Disponibilidad } from '../disponibilidad/disponibilidad';
 import { HudMarca } from '../hud-marca/hud-marca';
 import { Component, inject } from '@angular/core';
 import { ScrollState } from '../scroll-state';
@@ -13,7 +14,7 @@ interface Contacto {
 }
 
 @Component({
-  imports: [HudMarca, CopiarDatos],
+  imports: [HudMarca, CopiarDatos, Disponibilidad],
   selector: 'app-contactos',
   templateUrl: './contactos.html',
   styleUrl: './contactos.css',

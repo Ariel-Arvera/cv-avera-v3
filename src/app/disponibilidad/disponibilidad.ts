@@ -3,7 +3,7 @@ import { FlechasClic } from '../flechas-clic/flechas-clic';
 import { PerfilModalEstado } from '../perfil-modal-estado';
 import { ScrollState } from '../scroll-state';
 
-/** Disponibilidad laboral, en el centro del pie ("mas sobre mi"). */
+/** Contacto directo (foto y boton), dentro del panel de contactos. */
 @Component({
   imports: [FlechasClic],
   selector: 'app-disponibilidad',

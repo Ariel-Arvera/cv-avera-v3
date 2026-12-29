@@ -1,6 +1,8 @@
 <section class="contactos" [class.visible]="scroll.stage() >= 5">
   <app-hud-marca codigo="SYS.06" etiqueta="CONTACTOS" />
   <app-copiar-datos [texto]="markdown" />
+  <div class="cuerpo">
+  <div class="datos">
   <h2>CONTACTOS</h2>
   <dl>
     @for (c of contactos; track c.etiqueta) {
@@ -22,4 +24,9 @@
       </dd>
     }
   </dl>
+  </div>
+  <div class="directo">
+    <app-disponibilidad />
+  </div>
+  </div>
 </section>

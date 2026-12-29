@@ -60,24 +60,14 @@ li {
   gap: 10px;
 }
 
-/* Arriba disponibilidad y otra web, separadas por una barra; debajo, las aficiones a todo el ancho. */
+/* Arriba la otra web; debajo, las aficiones a todo el ancho. */
 .mas-sobre-mi {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr);
   row-gap: 18px;
-  align-items: center;
-}
-
-app-disponibilidad {
-  align-self: stretch;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  border-right: 1px solid var(--c-medio);
 }
 
 .aficiones {
-  grid-column: 1 / -1;
   padding-top: 14px;
   border-top: 1px solid var(--c-medio);
 }
@@ -120,8 +110,8 @@ app-disponibilidad {
 
 .retrato img {
   display: block;
-  width: 72px;
-  height: 72px;
+  width: 130px;
+  height: 130px;
   animation: levitar 3s ease-in-out infinite; /* solo transform */
   image-rendering: pixelated;
   border: 1px solid var(--c-medio);
@@ -129,8 +119,39 @@ app-disponibilidad {
 }
 
 
-/* Mismo aspecto de boton que "Contactame". */
-/* Mismos tamano y levitacion que la cabeza de la tarjeta de disponibilidad. */
+/* Nombre al pasar el puntero o enfocar el retrato. */
+.retrato {
+  position: relative;
+}
+
+.globo {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  z-index: 3;
+  padding: 6px 10px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  white-space: nowrap;
+  color: #fff;
+  background: rgba(0, 0, 40, 0.92);
+  border: 1px solid var(--c-medio);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 4px);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.retrato:hover .globo,
+.retrato:focus-visible .globo {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Misma levitacion que la cabeza de la tarjeta de disponibilidad. */
 .mas-sobre-mi:not(.visible) .retrato img {
   animation-play-state: paused;
 }
@@ -146,28 +167,11 @@ app-disponibilidad {
 
 @media (min-width: 769px) and (max-height: 860px) {
   .retrato img {
-    width: 56px;
-    height: 56px;
+    width: 112px;
+    height: 112px;
   }
 }
 
-.marca {
-  padding: 10px 16px;
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.15em;
-  color: var(--texto-base);
-  text-decoration: none;
-  border: 1px solid var(--c-medio);
-  background: var(--panel-bg);
-  transition: background-color 0.2s ease;
-}
-
-.marca:hover,
-.marca:focus-visible {
-  background: rgba(var(--c-medio-rgb), 0.45);
-  outline: none;
-}
 
 .icono {
   width: 28px;
@@ -233,19 +237,8 @@ app-disponibilidad {
   50% { transform: rotate(-8deg) translateY(-1px); }
 }
 
-/* Telefono: disponibilidad arriba y la otra web debajo, con barra horizontal; sin aficiones. */
+/* Telefono: solo la otra web; las aficiones no se muestran. */
 @media (max-width: 768px) {
-  .mas-sobre-mi {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
-  }
-
-  app-disponibilidad {
-    padding-bottom: 12px;
-    border: 0;
-    border-bottom: 1px solid var(--c-medio);
-  }
-
   .aficiones {
     display: none;
   }

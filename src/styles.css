@@ -522,3 +522,12 @@ app-foto-perfil .foto { animation: glitch-sombra 12s steps(1, end) -3.5s infinit
     overflow: visible;
   }
 }
+
+/* Telefono: competencias se desplaza por dentro, y las capas de pulso y glitch (del alto visible)
+   subian con el contenido como un marco suelto a media lista. */
+@media (max-width: 768px) {
+  .competencias::before,
+  .competencias::after {
+    display: none;
+  }
+}
